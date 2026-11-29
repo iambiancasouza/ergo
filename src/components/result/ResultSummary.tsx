@@ -46,7 +46,7 @@ function ScoreRing({ correct, total, percent }: Pick<SessionStats, "correct" | "
       </svg>
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <p className="font-display text-4xl font-bold tracking-tight">
+        <p className="text-4xl font-semibold tracking-[-0.02em] tabular-nums">
           {correct}
           <span className="text-fg-subtle">/{total}</span>
         </p>
@@ -64,20 +64,20 @@ export function ResultSummary({ description, stats, targetSeconds }: ResultSumma
       <ScoreRing correct={stats.correct} total={stats.total} percent={stats.percent} />
 
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-3xl font-bold">{resultHeadline(stats.percent)}</h1>
+        <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{resultHeadline(stats.percent)}</h1>
         <p className="leading-relaxed text-fg-muted">{description}</p>
       </div>
 
       <dl className="grid w-full grid-cols-2 gap-3 text-left">
         <div className="glass flex flex-col gap-1 rounded-3xl px-5 py-4">
           <dt className="text-sm text-fg-muted">média por questão · meta {formatDuration(targetSeconds * 1000)}</dt>
-          <dd className="order-first font-display text-2xl font-bold tabular-nums">
+          <dd className="order-first text-2xl font-medium tabular-nums">
             <span className={isAverageOverTarget ? "text-danger" : "text-fg"}>{formatDuration(stats.averageMs)}</span>
           </dd>
         </div>
         <div className="glass flex flex-col gap-1 rounded-3xl px-5 py-4">
           <dt className="text-sm text-fg-muted">tempo total</dt>
-          <dd className="order-first font-display text-2xl font-bold tabular-nums">{formatDuration(stats.totalMs)}</dd>
+          <dd className="order-first text-2xl font-medium tabular-nums">{formatDuration(stats.totalMs)}</dd>
         </div>
       </dl>
     </section>

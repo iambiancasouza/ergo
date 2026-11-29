@@ -28,7 +28,7 @@
     {
       "id": "vm-02",
       "difficulty": 2,
-      "statement": "Em uma ilha, cavaleiros sempre dizem a verdade e valetes sempre mentem. A diz: “Pelo menos um de nós dois é valete.”",
+      "statement": "Em uma ilha, cavaleiros sempre dizem a verdade e valetes sempre mentem. Há duas pessoas, A e B, e A diz: “Pelo menos um de nós dois é valete.”",
       "prompt": "O que são A e B?",
       "options": [
         "A é cavaleiro e B é valete",
@@ -100,6 +100,203 @@
         "Bruno: “Não fui eu.”",
         "Cecília: “Foi o André.”"
       ]
+    },
+    {
+      "id": "vm-06",
+      "difficulty": 1,
+      "statement": "Um de três colegas pegou a caneta da professora. Apenas um deles mente.",
+      "premises": [
+        "Davi: “Foi o Fábio.”",
+        "Elis: “Foi o Fábio.”",
+        "Fábio: “Foi a Elis.”"
+      ],
+      "prompt": "Quem pegou a caneta?",
+      "options": [
+        "Davi",
+        "Elis",
+        "Davi ou Elis",
+        "Não é possível saber",
+        "Fábio"
+      ],
+      "correct_index": 4,
+      "explanation": "Se foi Davi, os três mentiriam. Se foi Elis, Davi e Elis mentiriam. Só se foi Fábio há exatamente uma mentira (a dele)."
+    },
+    {
+      "id": "vm-07",
+      "difficulty": 2,
+      "statement": "Em uma ilha, cavaleiros sempre dizem a verdade e valetes sempre mentem. Há duas pessoas, A e B, e A diz: “Nós dois somos valetes.”",
+      "prompt": "O que são A e B?",
+      "options": [
+        "A é valete e B é cavaleiro",
+        "A é cavaleiro e B é valete",
+        "Os dois são cavaleiros",
+        "Os dois são valetes",
+        "Não é possível saber"
+      ],
+      "correct_index": 0,
+      "explanation": "Um cavaleiro não diria que é valete, então A é valete e a frase é falsa. Se não são os dois valetes, B é cavaleiro."
+    },
+    {
+      "id": "vm-08",
+      "difficulty": 2,
+      "statement": "Uma de três amigas comeu o último biscoito. Apenas uma delas diz a verdade.",
+      "premises": [
+        "Gina: “Não fui eu.”",
+        "Hilda: “Foi a Gina.”",
+        "Íris: “Não foi a Hilda.”"
+      ],
+      "prompt": "Quem comeu o biscoito?",
+      "options": [
+        "Gina",
+        "Hilda",
+        "Íris",
+        "Gina ou Íris",
+        "Não é possível saber"
+      ],
+      "correct_index": 1,
+      "explanation": "Se foi Gina, Hilda e Íris diriam a verdade (duas). Se foi Íris, Gina e Íris diriam a verdade (duas). Só se foi Hilda há uma única frase verdadeira, a de Gina."
+    },
+    {
+      "id": "vm-09",
+      "difficulty": 3,
+      "statement": "Um de quatro colegas apagou o quadro. Apenas um deles diz a verdade.",
+      "premises": [
+        "Júlio: “Foi a Kátia.”",
+        "Kátia: “Foi a Mira.”",
+        "Lauro: “Não fui eu.”",
+        "Mira: “A Kátia mentiu.”"
+      ],
+      "prompt": "Quem apagou o quadro?",
+      "options": [
+        "Júlio",
+        "Kátia",
+        "Lauro",
+        "Mira",
+        "Não é possível saber"
+      ],
+      "correct_index": 2,
+      "explanation": "Teste cada hipótese. Se foi Lauro, só a frase de Mira é verdadeira (Kátia de fato mentiu). Em todas as outras, há duas ou três frases verdadeiras."
+    },
+    {
+      "id": "vm-10",
+      "difficulty": 2,
+      "statement": "Cada pessoa abaixo sempre diz a verdade ou sempre mente.",
+      "premises": [
+        "Nico: “Olga mente.”",
+        "Olga: “Nico e eu dizemos a verdade.”"
+      ],
+      "prompt": "Quem diz a verdade?",
+      "options": [
+        "Apenas Olga",
+        "Os dois",
+        "Nenhum dos dois",
+        "Não é possível saber",
+        "Apenas Nico"
+      ],
+      "correct_index": 4,
+      "explanation": "Se Olga dissesse a verdade, Nico também diria, mas Nico afirma que Olga mente: contradição. Então Olga mente, e a frase de Nico é verdadeira."
+    },
+    {
+      "id": "vm-11",
+      "difficulty": 3,
+      "statement": "Cada pessoa abaixo sempre diz a verdade ou sempre mente.",
+      "premises": [
+        "Pedro: “Exatamente um de nós mente.”",
+        "Quim: “Exatamente dois de nós mentem.”",
+        "Rosa: “Nós três mentimos.”"
+      ],
+      "prompt": "Quem diz a verdade?",
+      "options": [
+        "Apenas Quim",
+        "Apenas Pedro",
+        "Apenas Rosa",
+        "Pedro e Quim",
+        "Ninguém"
+      ],
+      "correct_index": 0,
+      "explanation": "Rosa não pode dizer a verdade (ela mesma mentiria). Se Pedro dissesse a verdade, só Rosa mentiria, e Quim diria a verdade, contradizendo Pedro. Com Quim verdadeiro, mentem Pedro e Rosa: exatamente dois, como ele diz."
+    },
+    {
+      "id": "vm-12",
+      "difficulty": 2,
+      "statement": "Um de quatro irmãos quebrou a janela. Apenas um deles mente.",
+      "premises": [
+        "Sara: “Foi o Tiago.”",
+        "Tiago: “Foi o Ugo.”",
+        "Ugo: “O Tiago está mentindo.”",
+        "Vítor: “Não fui eu.”"
+      ],
+      "prompt": "Quem quebrou a janela?",
+      "options": [
+        "Sara",
+        "Tiago",
+        "Ugo",
+        "Vítor",
+        "Não é possível saber"
+      ],
+      "correct_index": 1,
+      "explanation": "Se foi Tiago, só ele mente. Nas outras hipóteses, mentem dois ou três."
+    },
+    {
+      "id": "vm-13",
+      "difficulty": 3,
+      "statement": "Em uma ilha, cavaleiros sempre dizem a verdade e valetes sempre mentem. Três pessoas falam.",
+      "premises": [
+        "A: “B é valete.”",
+        "B: “C é valete.”",
+        "C: “A e B são do mesmo tipo.”"
+      ],
+      "prompt": "Quem é cavaleiro?",
+      "options": [
+        "Apenas A",
+        "Apenas C",
+        "Apenas B",
+        "A e C",
+        "Nenhum dos três"
+      ],
+      "correct_index": 2,
+      "explanation": "Se A fosse cavaleiro, B seria valete e C cavaleiro, mas aí A e B seriam de tipos diferentes e C estaria mentindo: contradição. Então A é valete, B é cavaleiro, C é valete, e a frase de C é de fato falsa."
+    },
+    {
+      "id": "vm-14",
+      "difficulty": 2,
+      "statement": "Uma de três caixas tem um prêmio. Cada caixa tem uma frase, e apenas uma das frases é verdadeira.",
+      "premises": [
+        "Caixa 1: “O prêmio não está aqui.”",
+        "Caixa 2: “O prêmio está na caixa 1.”",
+        "Caixa 3: “O prêmio não está na caixa 2.”"
+      ],
+      "prompt": "Em qual caixa está o prêmio?",
+      "options": [
+        "Caixa 1",
+        "Caixa 3",
+        "Caixa 1 ou 3",
+        "Caixa 2",
+        "Não é possível saber"
+      ],
+      "correct_index": 3,
+      "explanation": "Com o prêmio na caixa 1 ou na 3, duas frases seriam verdadeiras. Só com o prêmio na caixa 2 há uma única frase verdadeira, a da caixa 1."
+    },
+    {
+      "id": "vm-15",
+      "difficulty": 3,
+      "statement": "Um de quatro amigos levou o guarda-chuva por engano. Exatamente dois deles mentem.",
+      "premises": [
+        "Wil: “Foi a Xênia ou o Yuri.”",
+        "Xênia: “Fui eu.”",
+        "Yuri: “Foi a Xênia.”",
+        "Zeca: “O Wil disse a verdade.”"
+      ],
+      "prompt": "Quem levou o guarda-chuva?",
+      "options": [
+        "Wil",
+        "Xênia",
+        "Zeca",
+        "Não é possível saber",
+        "Yuri"
+      ],
+      "correct_index": 4,
+      "explanation": "Se foi Yuri, mentem Xênia e Yuri: exatamente dois. Se foi Xênia, ninguém mente; se foi Wil ou Zeca, os quatro mentem."
     }
   ]
 }

@@ -6,13 +6,25 @@ type TrainingHeaderProps = {
   title: string;
   exitHref: string;
   position: number;
-  total: number;
+  /** Dificuldade de cada questão do treino, na ordem (o tamanho é o total). */
+  difficulties: number[];
   elapsedMs: number;
   targetSeconds: number;
 };
 
-export function TrainingHeader({ title, exitHref, position, total, elapsedMs, targetSeconds }: TrainingHeaderProps) {
+// Tons de lilás (tokens do globals.css): verde e laranja já querem dizer acerto e erro.
+const difficultyColor: Record<number, string> = {
+  1: "bg-difficulty-easy",
+  2: "bg-difficulty-medium",
+  3: "bg-difficulty-hard",
+};
+
+const difficultyLabel: Record<number, string> = { 1: "fácil", 2: "média", 3: "difícil" };
+
+export function TrainingHeader({ title, exitHref, position, difficulties, elapsedMs, targetSeconds }: TrainingHeaderProps) {
   const isOverTarget = elapsedMs > targetSeconds * 1000;
+  const total = difficulties.length;
+  const currentLabel = difficultyLabel[difficulties[position - 1]];
 
   return (
     <header className="flex flex-col gap-3">
@@ -39,8 +51,9 @@ export function TrainingHeader({ title, exitHref, position, total, elapsedMs, ta
         {/* flex-1 + min-w-0: o meio ocupa o espaço entre o × e o cronômetro, e o título longo corta com "…". */}
         <div className="flex min-w-0 flex-1 flex-col text-center">
           <p className="truncate text-sm text-fg-muted">{title}</p>
-          <p className="truncate font-display font-semibold">
+          <p className="truncate font-semibold">
             Questão {position} de {total}
+            {currentLabel ? <span className="sr-only">, dificuldade {currentLabel}</span> : null}
           </p>
         </div>
 
@@ -52,18 +65,23 @@ export function TrainingHeader({ title, exitHref, position, total, elapsedMs, ta
         </p>
       </div>
 
+      {/* Um pedaço por questão: os já alcançados ganham a cor da dificuldade da sua questão. */}
       <div
         role="progressbar"
         aria-label="Progresso do treino"
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={position}
-        className="h-1.5 overflow-hidden rounded-full bg-white/10"
+        className="flex gap-1"
       >
-        <div
-          className="h-full rounded-full bg-accent transition-[width] duration-300"
-          style={{ width: `${(position / total) * 100}%` }}
-        />
+        {difficulties.map((difficulty, index) => (
+          <span
+            key={index}
+            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+              index < position ? (difficultyColor[difficulty] ?? "bg-accent") : "bg-white/10"
+            }`}
+          />
+        ))}
       </div>
     </header>
   );

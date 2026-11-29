@@ -6,6 +6,8 @@ export type TrainingQuestion = {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /** 1 (fácil) a 3 (difícil). */
+  difficulty: number;
   /** Só no treino do dia, que mistura temas. */
   topicName?: string;
 };

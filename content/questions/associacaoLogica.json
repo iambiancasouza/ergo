@@ -88,6 +88,229 @@
         "Edu não vai na segunda.",
         "Gil não vai na terça."
       ]
+    },
+    {
+      "id": "assoc-05",
+      "difficulty": 1,
+      "statement": "Davi, Eva e Fábio têm, cada um, um animal diferente: gato, cão e coelho.",
+      "premises": [
+        "Davi não tem o gato.",
+        "Eva tem o coelho."
+      ],
+      "prompt": "Quem tem o gato?",
+      "options": [
+        "Davi",
+        "Eva",
+        "Davi ou Fábio",
+        "Fábio",
+        "Não é possível determinar"
+      ],
+      "correct_index": 3,
+      "explanation": "Eva tem o coelho. Davi não tem o gato, então tem o cão. Sobra o gato para Fábio."
+    },
+    {
+      "id": "assoc-06",
+      "difficulty": 2,
+      "statement": "Igor, Júlia, Kátia e Léo estão sentados em quatro cadeiras numeradas de 1 a 4, da esquerda para a direita.",
+      "premises": [
+        "Júlia está na cadeira 1.",
+        "Léo está ao lado de Júlia.",
+        "Kátia não está na cadeira 4."
+      ],
+      "prompt": "Quem está na cadeira 4?",
+      "options": [
+        "Júlia",
+        "Kátia",
+        "Léo",
+        "Não é possível determinar",
+        "Igor"
+      ],
+      "correct_index": 4,
+      "explanation": "Júlia está na 1, e Léo, ao lado dela, só pode estar na 2. Kátia não está na 4, então está na 3. Sobra a 4 para Igor."
+    },
+    {
+      "id": "assoc-07",
+      "difficulty": 2,
+      "statement": "Três irmãs, Bia, Cris e Duda, têm 10, 12 e 15 anos, não necessariamente nessa ordem.",
+      "premises": [
+        "Bia é mais velha que Cris.",
+        "Cris não tem 12 anos.",
+        "Duda é mais nova que Bia."
+      ],
+      "prompt": "Quantos anos tem Duda?",
+      "options": [
+        "12",
+        "10",
+        "15",
+        "10 ou 12",
+        "Não é possível determinar"
+      ],
+      "correct_index": 0,
+      "explanation": "Cris é mais nova que Bia, então não tem 15; e não tem 12: tem 10. Duda é mais nova que Bia, então Bia tem 15 e Duda, 12."
+    },
+    {
+      "id": "assoc-08",
+      "difficulty": 3,
+      "statement": "Gabriel, Helena e Ícaro são advogado, dentista e chef, e moram em Recife, Natal e Belém, um em cada cidade e cada um com uma profissão.",
+      "premises": [
+        "O advogado mora em Natal.",
+        "Helena não mora em Natal nem em Belém.",
+        "Ícaro é dentista.",
+        "Gabriel não mora em Belém."
+      ],
+      "prompt": "Onde mora o chef?",
+      "options": [
+        "Natal",
+        "Recife",
+        "Belém",
+        "Recife ou Belém",
+        "Não é possível determinar"
+      ],
+      "correct_index": 1,
+      "explanation": "Helena mora em Recife. Gabriel não mora em Belém, então mora em Natal, e Ícaro em Belém. O advogado mora em Natal: é Gabriel. Ícaro é dentista, então Helena é a chef, em Recife."
+    },
+    {
+      "id": "assoc-09",
+      "difficulty": 2,
+      "statement": "Cinco livros, um de cada cor (azul, verde, vermelho, amarelo e preto), estão em uma prateleira, nas posições 1 a 5, da esquerda para a direita.",
+      "premises": [
+        "O vermelho está no meio.",
+        "O azul está imediatamente à esquerda do vermelho.",
+        "O preto está na ponta da direita.",
+        "O verde não está ao lado do vermelho."
+      ],
+      "prompt": "Qual livro está na posição 4?",
+      "options": [
+        "O verde",
+        "O azul",
+        "O amarelo",
+        "O preto",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "O vermelho está na 3, o azul na 2 e o preto na 5. Verde e amarelo ficam com a 1 e a 4. Como o verde não pode ficar ao lado do vermelho, ele vai para a 1, e o amarelo para a 4."
+    },
+    {
+      "id": "assoc-10",
+      "difficulty": 2,
+      "statement": "Vera faz natação, inglês e piano, cada atividade em um dia diferente: segunda, quarta e sexta.",
+      "premises": [
+        "O inglês não é na quarta.",
+        "A natação é depois do inglês.",
+        "O piano não é na segunda nem na sexta."
+      ],
+      "prompt": "Em que dia é a natação?",
+      "options": [
+        "Segunda",
+        "Quarta",
+        "Segunda ou sexta",
+        "Não é possível determinar",
+        "Sexta"
+      ],
+      "correct_index": 4,
+      "explanation": "O piano só pode ser na quarta. O inglês fica com a segunda ou a sexta; como a natação vem depois dele, o inglês é na segunda e a natação na sexta."
+    },
+    {
+      "id": "assoc-11",
+      "difficulty": 2,
+      "statement": "Alice, Beto, Ciro e Dora pediram, cada um, uma bebida diferente: café, chá, suco e água.",
+      "premises": [
+        "Alice não pediu café nem chá.",
+        "Beto pediu suco.",
+        "Ciro não pediu café."
+      ],
+      "prompt": "Quem pediu café?",
+      "options": [
+        "Dora",
+        "Alice",
+        "Beto",
+        "Ciro",
+        "Não é possível determinar"
+      ],
+      "correct_index": 0,
+      "explanation": "Beto pediu suco. Alice não pediu café nem chá, então pediu água. Ciro não pediu café, então pediu chá. Sobra o café para Dora."
+    },
+    {
+      "id": "assoc-12",
+      "difficulty": 2,
+      "statement": "Edu, Flora, Gui e Hana sentam-se em volta de uma mesa quadrada, um de cada lado.",
+      "premises": [
+        "Edu está de frente para Flora.",
+        "Gui está à esquerda de Edu."
+      ],
+      "prompt": "Quem está de frente para Gui?",
+      "options": [
+        "Edu",
+        "Hana",
+        "Flora",
+        "Edu ou Hana",
+        "Não é possível determinar"
+      ],
+      "correct_index": 1,
+      "explanation": "Edu e Flora ocupam dois lados opostos. Os outros dois lados também são opostos entre si, e são de Gui e Hana. A posição de Gui à esquerda de Edu não muda isso."
+    },
+    {
+      "id": "assoc-13",
+      "difficulty": 3,
+      "statement": "Ivo, Juca, Kiko, Lino e Moa têm alturas diferentes.",
+      "premises": [
+        "Ivo é mais alto que Juca.",
+        "Kiko é mais baixo que Juca.",
+        "Lino é mais alto que Ivo.",
+        "Moa é mais baixo que Kiko."
+      ],
+      "prompt": "Quem é o terceiro mais alto?",
+      "options": [
+        "Ivo",
+        "Kiko",
+        "Juca",
+        "Lino",
+        "Moa"
+      ],
+      "correct_index": 2,
+      "explanation": "Juntando as comparações: Lino > Ivo > Juca > Kiko > Moa. O terceiro da lista é Juca."
+    },
+    {
+      "id": "assoc-14",
+      "difficulty": 3,
+      "statement": "Nádia, Otto e Pia moram, cada um, em um andar diferente de um prédio (1º, 2º e 3º) e têm carros de cores diferentes: prata, preto e branco.",
+      "premises": [
+        "Quem tem o carro preto mora no 1º andar.",
+        "Nádia mora abaixo de Otto.",
+        "Pia tem o carro branco.",
+        "Otto não mora no 3º andar."
+      ],
+      "prompt": "Qual é a cor do carro de Otto?",
+      "options": [
+        "Preto",
+        "Branco",
+        "Preto ou prata",
+        "Prata",
+        "Não é possível determinar"
+      ],
+      "correct_index": 3,
+      "explanation": "Otto não mora no 3º, e Nádia mora abaixo dele: Nádia no 1º, Otto no 2º e Pia no 3º. Quem tem o preto mora no 1º, então é Nádia. Pia tem o branco, e sobra o prata para Otto."
+    },
+    {
+      "id": "assoc-15",
+      "difficulty": 3,
+      "statement": "Rui, Sueli, Tânia e Ulisses são, em alguma ordem, piloto, chef, médico(a) e pintor(a).",
+      "premises": [
+        "Rui não é piloto nem chef.",
+        "Sueli é médica ou pintora.",
+        "Tânia é piloto.",
+        "Rui é vizinho de quem é médico."
+      ],
+      "prompt": "Qual é a profissão de Ulisses?",
+      "options": [
+        "Piloto",
+        "Médico",
+        "Pintor",
+        "Não é possível determinar",
+        "Chef"
+      ],
+      "correct_index": 4,
+      "explanation": "Tânia é piloto. Rui não é piloto nem chef, e também não é médico, já que é vizinho de quem é médico: então é pintor. Sueli é médica ou pintora: fica médica. Sobra chef para Ulisses."
     }
   ]
 }

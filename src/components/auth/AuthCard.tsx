@@ -31,7 +31,7 @@ export function AuthCard({ title, subtitle, children }: AuthCardProps) {
       </Link>
 
       <header className="flex flex-col items-center gap-2 px-12 pt-1.5 text-center">
-        <h1 className="text-2xl leading-tight font-bold tracking-tight">{title}</h1>
+        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.02em]">{title}</h1>
         <p className="text-fg-muted">{subtitle}</p>
       </header>
 

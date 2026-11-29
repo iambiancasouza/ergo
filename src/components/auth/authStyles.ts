@@ -7,5 +7,6 @@ export const secondaryButton = `${pillBase} border-white/12 bg-surface text-acce
 
 export const googleButton = `${pillBase} gap-3 border-white/14 bg-surface-raised text-fg shadow-[0_6px_20px_rgb(0_0_0/0.25),inset_0_1px_0_rgb(255_255_255/0.16)]`;
 
+// 16 px no mínimo: abaixo disso, o Safari do iPhone amplia a tela sozinho ao tocar no campo.
 export const inputClass =
-  "h-12 w-full rounded-2xl border border-white/12 bg-surface px-4 text-[15px] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] outline-none transition-colors placeholder:text-fg-subtle focus:border-accent/60 focus:bg-surface-raised aria-invalid:border-danger/70";
+  "h-12 w-full rounded-2xl border border-white/12 bg-surface px-4 text-base text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] outline-none transition-colors placeholder:text-fg-subtle focus:border-accent/60 focus:bg-surface-raised aria-invalid:border-danger/70";

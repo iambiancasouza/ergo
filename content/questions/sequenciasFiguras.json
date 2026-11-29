@@ -94,6 +94,141 @@
       ],
       "correct_index": 2,
       "explanation": "Em cada par a segunda seta aponta para o lado oposto da primeira, e a primeira seta gira 90° no sentido horário de um par para o outro: ↑, →, ↓, ←."
+    },
+    {
+      "id": "fig-07",
+      "difficulty": 1,
+      "statement": "Observe: ● ○ ○ ● ○ ○ ● ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "●",
+        "■",
+        "□",
+        "○",
+        "◆"
+      ],
+      "correct_index": 3,
+      "explanation": "O grupo ● ○ ○ se repete. A 8ª figura é a 2ª do grupo: ○."
+    },
+    {
+      "id": "fig-08",
+      "difficulty": 1,
+      "statement": "Observe: ▲ ▲ ■ ■ ● ● ▲ ▲ ■ ?",
+      "prompt": "Qual figura completa a sequência?",
+      "options": [
+        "▲",
+        "●",
+        "◆",
+        "□",
+        "■"
+      ],
+      "correct_index": 4,
+      "explanation": "Cada figura aparece duas vezes seguidas, na ordem ▲, ■, ●. Depois do primeiro ■ vem outro ■."
+    },
+    {
+      "id": "fig-09",
+      "difficulty": 2,
+      "statement": "Observe: ◐ ◓ ◑ ◒ ◐ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "◓",
+        "◑",
+        "◒",
+        "◐",
+        "○"
+      ],
+      "correct_index": 0,
+      "explanation": "A metade escura gira 90° no sentido horário: esquerda, cima, direita, baixo, e de novo esquerda. Depois vem a de cima: ◓."
+    },
+    {
+      "id": "fig-10",
+      "difficulty": 3,
+      "statement": "Observe: ↑ ↘ ← ↗ ↓ ?",
+      "prompt": "Qual é a próxima seta?",
+      "options": [
+        "↙",
+        "→",
+        "↖",
+        "↑",
+        "↗"
+      ],
+      "correct_index": 2,
+      "explanation": "A seta gira 135° no sentido horário a cada passo: ↑ (0°), ↘ (135°), ← (270°), ↗ (45°), ↓ (180°). A próxima fica em 315°: ↖."
+    },
+    {
+      "id": "fig-11",
+      "difficulty": 1,
+      "statement": "Observe: ■□□□  |  □■□□  |  □□■□  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "■□□□",
+        "□□■□",
+        "□■□□",
+        "□□□■",
+        "■■□□"
+      ],
+      "correct_index": 3,
+      "explanation": "O quadrado preto anda uma casa para a direita a cada figura. Na próxima, ele chega à última casa."
+    },
+    {
+      "id": "fig-12",
+      "difficulty": 2,
+      "statement": "Observe: ●  |  ■■  |  ▲▲▲  |  ●●●●  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "▲▲▲▲▲",
+        "●●●●●",
+        "■■■■",
+        "▲▲▲▲",
+        "■■■■■"
+      ],
+      "correct_index": 4,
+      "explanation": "Duas regras: a forma segue círculo, quadrado, triângulo, e a quantidade cresce de 1 em 1. A 5ª figura tem 5 quadrados."
+    },
+    {
+      "id": "fig-13",
+      "difficulty": 3,
+      "statement": "Observe: ▲ ▶ ▼ ◀ △ ▷ ▽ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "◁",
+        "◀",
+        "△",
+        "▲",
+        "▽"
+      ],
+      "correct_index": 0,
+      "explanation": "O triângulo gira 90° no sentido horário (cima, direita, baixo, esquerda) e, a cada volta completa, troca de cheio para vazio. A 8ª figura aponta para a esquerda e é vazia: ◁."
+    },
+    {
+      "id": "fig-14",
+      "difficulty": 2,
+      "statement": "Observe os pares: [↑ ●]  [→ ○]  [↓ ●]  [? ?]",
+      "prompt": "Qual par vem a seguir?",
+      "options": [
+        "← ●",
+        "← ○",
+        "↑ ○",
+        "→ ●",
+        "↓ ○"
+      ],
+      "correct_index": 1,
+      "explanation": "Duas regras: a seta gira 90° no sentido horário (↑, →, ↓, ←) e o círculo alterna cheio e vazio. No 4º par: ← e ○."
+    },
+    {
+      "id": "fig-15",
+      "difficulty": 3,
+      "statement": "Uma seta começa apontando para cima (↑) e, a cada nova figura, gira 90° no sentido horário: ↑ → ↓ ← ↑ …",
+      "prompt": "Para onde aponta a seta na 23ª figura?",
+      "options": [
+        "↑",
+        "→",
+        "↓",
+        "←",
+        "↗"
+      ],
+      "correct_index": 2,
+      "explanation": "A seta volta à posição inicial a cada 4 figuras. 23 = 4 × 5 + 3, então a 23ª é igual à 3ª: ↓."
     }
   ]
 }

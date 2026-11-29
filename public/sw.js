@@ -1,5 +1,6 @@
-// Troque ao mudar a estratégia de cache: o activate apaga os caches antigos.
-const VERSION = "v1";
+// Troque ao mudar a estratégia de cache ou um arquivo pré-guardado (ex.: offline.html): o activate
+// apaga os caches antigos. Sem isso, quem já instalou continua com a versão velha do arquivo.
+const VERSION = "v3";
 const STATIC_CACHE = `ergo-static-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
 

@@ -124,6 +124,111 @@
       ],
       "correct_index": 4,
       "explanation": "A condicional promete que, se p acontecer, q acontece. Ela só é quebrada quando p acontece e q não."
+    },
+    {
+      "id": "prop-09",
+      "difficulty": 1,
+      "statement": "Considere a proposição: “Ana canta ou dança.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Ana não canta ou não dança.",
+        "Ana canta e dança.",
+        "Se Ana canta, então não dança.",
+        "Ana não canta e dança.",
+        "Ana não canta e não dança."
+      ],
+      "correct_index": 4,
+      "explanation": "Pela lei de De Morgan, ¬(p ∨ q) = ¬p ∧ ¬q: para negar “canta ou dança”, ela não pode fazer nenhuma das duas."
+    },
+    {
+      "id": "prop-10",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Se o time vence, então a torcida comemora.”",
+      "prompt": "Qual proposição é equivalente a ela?",
+      "options": [
+        "O time vence e a torcida comemora.",
+        "O time não vence ou a torcida comemora.",
+        "Se a torcida comemora, então o time vence.",
+        "O time vence ou a torcida não comemora.",
+        "O time não vence e a torcida comemora."
+      ],
+      "correct_index": 1,
+      "explanation": "A condicional p → q equivale a ¬p ∨ q: ou a primeira parte não acontece, ou a segunda acontece."
+    },
+    {
+      "id": "prop-11",
+      "difficulty": 2,
+      "statement": "Sabe-se que p é falsa, q é verdadeira e r é falsa.",
+      "prompt": "Qual é o valor lógico de (p ∨ q) ∧ (q → r)?",
+      "options": [
+        "Verdadeiro",
+        "Depende de p",
+        "Falso",
+        "Depende de r",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "p ∨ q é F ∨ V, verdadeiro. q → r é V → F, falso. Verdadeiro ∧ falso = falso."
+    },
+    {
+      "id": "prop-12",
+      "difficulty": 1,
+      "statement": "Considere a proposição: “Algum aluno faltou.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Algum aluno não faltou.",
+        "Todo aluno faltou.",
+        "Pelo menos um aluno faltou.",
+        "Nenhum aluno faltou.",
+        "Só um aluno faltou."
+      ],
+      "correct_index": 3,
+      "explanation": "Para desmentir “algum aluno faltou”, nenhum aluno pode ter faltado. A negação de “algum” é “nenhum”."
+    },
+    {
+      "id": "prop-13",
+      "difficulty": 3,
+      "statement": "Uma contradição é uma proposição sempre falsa, qualquer que seja o valor de suas partes.",
+      "prompt": "Qual das opções é uma contradição?",
+      "options": [
+        "p ∨ ¬p",
+        "p → ¬p",
+        "(p ∧ q) → q",
+        "p ↔ ¬q",
+        "(p → q) ∧ (p ∧ ¬q)"
+      ],
+      "correct_index": 4,
+      "explanation": "p ∧ ¬q é exatamente a negação de p → q. Uma proposição e a sua negação nunca são verdadeiras juntas, então a conjunção é sempre falsa."
+    },
+    {
+      "id": "prop-14",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Paulo é alto se, e somente se, joga basquete.”",
+      "prompt": "Em qual situação ela é VERDADEIRA?",
+      "options": [
+        "Paulo não é alto e não joga basquete.",
+        "Paulo é alto e não joga basquete.",
+        "Paulo não é alto e joga basquete.",
+        "Ela nunca é verdadeira.",
+        "Ela é sempre verdadeira."
+      ],
+      "correct_index": 0,
+      "explanation": "A bicondicional é verdadeira quando as duas partes têm o mesmo valor: as duas verdadeiras ou as duas falsas."
+    },
+    {
+      "id": "prop-15",
+      "difficulty": 3,
+      "statement": "Considere a proposição: “Vou à festa se, e somente se, Lia for.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Não vou à festa e Lia não vai.",
+        "Vou à festa ou Lia vai, mas não os dois.",
+        "Se Lia não for, não vou à festa.",
+        "Vou à festa e Lia vai.",
+        "Se eu for à festa, Lia vai."
+      ],
+      "correct_index": 1,
+      "explanation": "A bicondicional é falsa quando as partes têm valores diferentes: exatamente uma das duas acontece."
     }
   ]
 }

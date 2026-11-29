@@ -6,21 +6,28 @@ type DailySummary = {
   weakestHasData: boolean;
 };
 
-// Ex.: "6 revisões de questões que você errou + 4 novas, com foco em associação lógica, seu tema mais fraco."
-export function describeDailyPlan({ reviewCount, newCount, repeatCount, weakestTopicName, weakestHasData }: DailySummary) {
-  const parts: string[] = [];
-  if (reviewCount > 0) {
-    parts.push(reviewCount === 1 ? "1 revisão de questão que você errou" : `${reviewCount} revisões de questões que você errou`);
-  }
-  if (newCount > 0) parts.push(newCount === 1 ? "1 nova" : `${newCount} novas`);
-  if (repeatCount > 0) parts.push(`${repeatCount} para repetir`);
+export type DailyMixKind = "review" | "new" | "repeat";
 
-  let text = parts.join(" + ");
-  // "Tema mais fraco" só com dados (5+ tentativas); sem eles, a escolha é só a ordem dos temas.
-  if (newCount > 0 && weakestTopicName && weakestHasData) {
-    text += `, com foco em ${weakestTopicName.toLocaleLowerCase("pt-BR")}, seu tema mais fraco`;
-  } else if (newCount > 0) {
-    text += ", de vários temas";
-  }
-  return `${text}.`;
+type DailyMixPart = {
+  kind: DailyMixKind;
+  count: number;
+  label: string;
+};
+
+export type DailyMix = {
+  parts: DailyMixPart[];
+  /** Tema das novas, só quando ele é de fato o mais fraco (5+ tentativas). */
+  focusTopicName: string | null;
+};
+
+// Ex.: 6 revisões + 4 novas de associação lógica → a barra e a legenda "6 revisões · 4 novas · Associação lógica".
+export function describeDailyMix({ reviewCount, newCount, repeatCount, weakestTopicName, weakestHasData }: DailySummary): DailyMix {
+  const parts: DailyMixPart[] = [];
+  if (reviewCount > 0) parts.push({ kind: "review", count: reviewCount, label: reviewCount === 1 ? "revisão" : "revisões" });
+  if (newCount > 0) parts.push({ kind: "new", count: newCount, label: newCount === 1 ? "nova" : "novas" });
+  if (repeatCount > 0) parts.push({ kind: "repeat", count: repeatCount, label: "para repetir" });
+
+  // Sem dados suficientes, a escolha do tema é só a ordem dos temas: não vale chamá-lo de foco.
+  const focusTopicName = newCount > 0 && weakestHasData ? weakestTopicName : null;
+  return { parts, focusTopicName };
 }

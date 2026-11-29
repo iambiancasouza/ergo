@@ -94,6 +94,141 @@
       ],
       "correct_index": 2,
       "explanation": "Em decimal: 3/4 = 0,75; 5/7 ≈ 0,714; 7/9 ≈ 0,778; 2/3 ≈ 0,667; 11/15 ≈ 0,733. A maior é 7/9."
+    },
+    {
+      "id": "frac-07",
+      "difficulty": 1,
+      "statement": "Uma pizza foi dividida em 8 fatias iguais. Ana comeu 3 fatias e Beto comeu 2.",
+      "prompt": "Que fração da pizza sobrou?",
+      "options": [
+        "3/8",
+        "5/8",
+        "1/2",
+        "1/4",
+        "2/5"
+      ],
+      "correct_index": 0,
+      "explanation": "Foram comidas 5 de 8 fatias. Sobraram 3 fatias: 3/8."
+    },
+    {
+      "id": "frac-08",
+      "difficulty": 1,
+      "statement": "Calcule 2/3 de 3/4.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "5/7",
+        "1/2",
+        "6/7",
+        "1/3",
+        "8/9"
+      ],
+      "correct_index": 1,
+      "explanation": "“De” indica multiplicação: 2/3 × 3/4 = 6/12 = 1/2."
+    },
+    {
+      "id": "frac-09",
+      "difficulty": 2,
+      "statement": "Um tanque está com 3/5 da capacidade. Colocando mais 40 litros, ele fica cheio.",
+      "prompt": "Qual é a capacidade do tanque?",
+      "options": [
+        "60 litros",
+        "80 litros",
+        "100 litros",
+        "120 litros",
+        "200 litros"
+      ],
+      "correct_index": 2,
+      "explanation": "Faltavam 2/5 do tanque, que correspondem a 40 litros. Então 1/5 é 20 litros, e o tanque todo tem 100 litros."
+    },
+    {
+      "id": "frac-10",
+      "difficulty": 2,
+      "statement": "Em uma turma, 3/4 dos alunos foram à excursão. Dos que foram, 2/3 levaram lanche.",
+      "prompt": "Que fração da turma levou lanche?",
+      "options": [
+        "5/7",
+        "1/4",
+        "2/3",
+        "5/12",
+        "1/2"
+      ],
+      "correct_index": 4,
+      "explanation": "2/3 de 3/4 = 2/3 × 3/4 = 6/12 = 1/2 da turma."
+    },
+    {
+      "id": "frac-11",
+      "difficulty": 2,
+      "statement": "Uma corda de 36 metros foi cortada em duas partes. A menor tem 4/5 do tamanho da maior.",
+      "prompt": "Quanto mede a parte maior?",
+      "options": [
+        "20 metros",
+        "16 metros",
+        "18 metros",
+        "24 metros",
+        "30 metros"
+      ],
+      "correct_index": 0,
+      "explanation": "A maior vale 5/5 e a menor 4/5 dela: juntas, 9/5 da maior = 36 m. Então 1/5 é 4 m, e a maior mede 20 m."
+    },
+    {
+      "id": "frac-12",
+      "difficulty": 3,
+      "statement": "Considere as frações 1/3 e 1/2.",
+      "prompt": "Qual fração está exatamente no meio delas?",
+      "options": [
+        "2/5",
+        "5/12",
+        "3/7",
+        "5/6",
+        "1/4"
+      ],
+      "correct_index": 1,
+      "explanation": "O ponto do meio é a média: (1/3 + 1/2) ÷ 2 = (2/6 + 3/6) ÷ 2 = 5/6 ÷ 2 = 5/12."
+    },
+    {
+      "id": "frac-13",
+      "difficulty": 2,
+      "statement": "Um número somado aos seus 3/7 dá 50.",
+      "prompt": "Que número é esse?",
+      "options": [
+        "21",
+        "28",
+        "35",
+        "40",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "O número (7/7) mais 3/7 dele dá 10/7 do número = 50. Então 1/7 é 5, e o número é 35."
+    },
+    {
+      "id": "frac-14",
+      "difficulty": 2,
+      "statement": "Uma receita usa 3/4 de xícara de açúcar para 6 porções.",
+      "prompt": "Quanto açúcar é preciso para 10 porções?",
+      "options": [
+        "1 1/2 xícara",
+        "1 xícara",
+        "1 3/4 xícara",
+        "1 1/4 xícara",
+        "2 xícaras"
+      ],
+      "correct_index": 3,
+      "explanation": "Por porção: 3/4 ÷ 6 = 1/8 de xícara. Para 10 porções: 10/8 = 5/4 = 1 1/4 xícara."
+    },
+    {
+      "id": "frac-15",
+      "difficulty": 3,
+      "statement": "Em uma eleição com dois candidatos, A recebeu 3/5 dos votos válidos, e B recebeu 1.200 votos a menos que A.",
+      "prompt": "Quantos votos válidos houve?",
+      "options": [
+        "3.000",
+        "4.800",
+        "7.200",
+        "12.000",
+        "6.000"
+      ],
+      "correct_index": 4,
+      "explanation": "A teve 3/5 e B, 2/5 dos votos. A diferença, 1/5, vale 1.200 votos. O total é 5 × 1.200 = 6.000."
     }
   ]
 }

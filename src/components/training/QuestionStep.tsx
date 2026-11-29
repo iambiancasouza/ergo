@@ -13,7 +13,8 @@ type QuestionStepProps = {
   exitHref: string;
   question: TrainingQuestion;
   position: number;
-  total: number;
+  /** Dificuldade de cada questão do treino, na ordem (o tamanho é o total). */
+  difficulties: number[];
   isLast: boolean;
   targetSeconds: number;
   saveFailed: boolean;
@@ -27,7 +28,7 @@ export function QuestionStep({
   exitHref,
   question,
   position,
-  total,
+  difficulties,
   isLast,
   targetSeconds,
   saveFailed,
@@ -67,7 +68,7 @@ export function QuestionStep({
         title={title}
         exitHref={exitHref}
         position={position}
-        total={total}
+        difficulties={difficulties}
         elapsedMs={elapsedMs}
         targetSeconds={targetSeconds}
       />
@@ -76,7 +77,7 @@ export function QuestionStep({
         <QuestionCard question={question} />
 
         <div className="flex flex-col gap-4">
-          <h2 className="font-display text-lg leading-snug font-semibold md:pt-1">{question.prompt}</h2>
+          <h2 className="text-lg leading-snug font-semibold md:pt-1">{question.prompt}</h2>
 
           <OptionList
             options={question.options}

@@ -109,6 +109,126 @@
       ],
       "correct_index": 1,
       "explanation": "As posições são 2, 5, 10, 17: quadrados mais 1 (1²+1, 2²+1, 3²+1, 4²+1). A próxima é 5²+1 = 26: Z."
+    },
+    {
+      "id": "let-08",
+      "difficulty": 1,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: B, D, F, H, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "I",
+        "K",
+        "L",
+        "G",
+        "J"
+      ],
+      "correct_index": 4,
+      "explanation": "As letras pulam de 2 em 2: B, D, F, H, J."
+    },
+    {
+      "id": "let-09",
+      "difficulty": 2,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: Z, W, T, Q, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "N",
+        "O",
+        "M",
+        "P",
+        "L"
+      ],
+      "correct_index": 0,
+      "explanation": "Andando para trás, de 3 em 3: Z (26ª), W (23ª), T (20ª), Q (17ª). A próxima é N (14ª)."
+    },
+    {
+      "id": "let-10",
+      "difficulty": 2,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: A, Z, B, Y, C, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "D",
+        "W",
+        "X",
+        "Y",
+        "V"
+      ],
+      "correct_index": 2,
+      "explanation": "Duas sequências intercaladas: A, B, C (do começo do alfabeto) e Z, Y, … (do fim). A próxima é da segunda: X."
+    },
+    {
+      "id": "let-11",
+      "difficulty": 2,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: AB, DE, GH, JK, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "LM",
+        "NO",
+        "KL",
+        "MN",
+        "MO"
+      ],
+      "correct_index": 3,
+      "explanation": "Cada par tem duas letras seguidas, e o par seguinte pula uma letra: AB (C) DE (F) GH (I) JK (L) MN."
+    },
+    {
+      "id": "let-12",
+      "difficulty": 3,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: B, C, E, G, K, M, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "O",
+        "P",
+        "R",
+        "S",
+        "Q"
+      ],
+      "correct_index": 4,
+      "explanation": "As posições são 2, 3, 5, 7, 11, 13: os números primos. O próximo primo é 17, a letra Q."
+    },
+    {
+      "id": "let-13",
+      "difficulty": 1,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: BA, DC, FE, HG, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "JI",
+        "IJ",
+        "JK",
+        "IH",
+        "KJ"
+      ],
+      "correct_index": 0,
+      "explanation": "Cada par tem duas letras seguidas, em ordem invertida: BA, DC, FE, HG, JI."
+    },
+    {
+      "id": "let-14",
+      "difficulty": 2,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: A, C, F, H, K, M, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "O",
+        "P",
+        "N",
+        "Q",
+        "R"
+      ],
+      "correct_index": 1,
+      "explanation": "Os saltos alternam +2 e +3: A, C (+2), F (+3), H (+2), K (+3), M (+2). O próximo é +3: P."
+    },
+    {
+      "id": "let-15",
+      "difficulty": 3,
+      "statement": "Considere o alfabeto de 26 letras (com K, W e Y). Observe: A1, C9, E25, G49, …",
+      "prompt": "Qual é a próxima?",
+      "options": [
+        "H64",
+        "I72",
+        "I81",
+        "J81",
+        "I64"
+      ],
+      "correct_index": 2,
+      "explanation": "As letras pulam de 2 em 2 (A, C, E, G, I), e o número é o quadrado da posição da letra: A (1) → 1, C (3) → 9, E (5) → 25, G (7) → 49, I (9) → 81."
     }
   ]
 }

@@ -1,29 +1,38 @@
 import { describe, expect, it } from "vitest";
 
-import { describeDailyPlan } from "./dailyDescription";
+import { describeDailyMix } from "./dailyDescription";
 
 const base = { reviewCount: 0, newCount: 0, repeatCount: 0, weakestTopicName: "Associação lógica", weakestHasData: true };
 
-describe("describeDailyPlan", () => {
+describe("describeDailyMix", () => {
   it("revisões e novas com o tema mais fraco, como no esboço", () => {
-    expect(describeDailyPlan({ ...base, reviewCount: 6, newCount: 4 })).toBe(
-      "6 revisões de questões que você errou + 4 novas, com foco em associação lógica, seu tema mais fraco.",
-    );
+    expect(describeDailyMix({ ...base, reviewCount: 6, newCount: 4 })).toEqual({
+      parts: [
+        { kind: "review", count: 6, label: "revisões" },
+        { kind: "new", count: 4, label: "novas" },
+      ],
+      focusTopicName: "Associação lógica",
+    });
   });
 
-  it("sem dados suficientes não chama nenhum tema de mais fraco", () => {
-    expect(describeDailyPlan({ ...base, newCount: 10, weakestHasData: false })).toBe("10 novas, de vários temas.");
+  it("sem dados suficientes não mostra tema de foco", () => {
+    expect(describeDailyMix({ ...base, newCount: 10, weakestHasData: false }).focusTopicName).toBeNull();
+  });
+
+  it("sem novas não mostra tema de foco", () => {
+    expect(describeDailyMix({ ...base, reviewCount: 3, repeatCount: 7 })).toEqual({
+      parts: [
+        { kind: "review", count: 3, label: "revisões" },
+        { kind: "repeat", count: 7, label: "para repetir" },
+      ],
+      focusTopicName: null,
+    });
   });
 
   it("singular", () => {
-    expect(describeDailyPlan({ ...base, reviewCount: 1, newCount: 1 })).toBe(
-      "1 revisão de questão que você errou + 1 nova, com foco em associação lógica, seu tema mais fraco.",
-    );
-  });
-
-  it("só revisões e repetidas, sem novas", () => {
-    expect(describeDailyPlan({ ...base, reviewCount: 3, repeatCount: 7 })).toBe(
-      "3 revisões de questões que você errou + 7 para repetir.",
-    );
+    expect(describeDailyMix({ ...base, reviewCount: 1, newCount: 1 }).parts.map((part) => part.label)).toEqual([
+      "revisão",
+      "nova",
+    ]);
   });
 });

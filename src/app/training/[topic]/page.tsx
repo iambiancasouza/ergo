@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { TrainingSession } from "@/components/training/TrainingSession";
 import { TrainingSkeleton } from "@/components/training/TrainingSkeleton";
-import { getTargetSeconds } from "@/services/profile.service";
+import { getProfile } from "@/services/profile.service";
 import { getTopicTraining } from "@/services/questions.service";
 
 export const metadata: Metadata = { title: "Treino" };
@@ -24,8 +24,8 @@ type LoaderProps = {
 };
 
 async function TrainingLoader({ params, searchParams }: LoaderProps) {
-  const [{ topic }, { from }] = await Promise.all([params, searchParams]);
-  const [training, targetSeconds] = await Promise.all([getTopicTraining(topic), getTargetSeconds()]);
+  const [{ topic }, { from }, profile] = await Promise.all([params, searchParams, getProfile()]);
+  const training = await getTopicTraining(topic, profile.timezone);
 
   if (!training || training.questions.length === 0) notFound();
 
@@ -34,7 +34,7 @@ async function TrainingLoader({ params, searchParams }: LoaderProps) {
       title={training.topic.name}
       target={{ kind: "topic", topicId: training.topic.id }}
       questions={training.questions}
-      targetSeconds={targetSeconds}
+      targetSeconds={profile.targetSeconds}
       // ?from=home vem da roleta do Início: o × volta para lá. Qualquer outro valor é ignorado.
       startedAtHome={from === "home"}
     />

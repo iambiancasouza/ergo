@@ -85,7 +85,6 @@ export function useTrainingSession(questions: readonly TrainingQuestion[], targe
     run,
     question: questions[index],
     position: index + 1,
-    total: questions.length,
     isLast: index === questions.length - 1,
     isFinished: index >= questions.length,
     answers,

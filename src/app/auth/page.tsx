@@ -16,9 +16,9 @@ export default function WelcomePage() {
             <circle cx="50" cy="46" r="8" />
           </g>
         </svg>
-        <p className="mt-3 font-display text-3xl font-bold tracking-tight">Ergo</p>
+        <p className="mt-3 text-3xl font-semibold tracking-[-0.02em]">Ergo</p>
 
-        <h1 className="mt-14 text-[28px] leading-tight font-bold tracking-tight">Boas-vindas ao Ergo</h1>
+        <h1 className="mt-14 text-[28px] leading-tight font-semibold tracking-[-0.02em]">Boas-vindas ao Ergo</h1>
         <p className="mt-8 text-[17px] leading-relaxed text-fg-muted">
           Seu novo aliado para manter o raciocínio lógico afiado.
           <br />

@@ -19,7 +19,7 @@ export function TrainingSummary({ topicName, exit, answers, isRetrying, onRetry 
     <main className="mx-auto flex min-h-[calc(100dvh-env(safe-area-inset-top))] w-full max-w-md flex-col justify-center gap-6 px-6 pb-[calc(3rem+env(safe-area-inset-bottom))]">
       <section className="glass flex flex-col items-center gap-2 rounded-3xl p-6 text-center">
         <p className="text-sm text-fg-muted">{topicName}</p>
-        <h1 className="font-display text-2xl font-bold">Treino concluído</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.01em]">Treino concluído</h1>
         <p className="text-fg-muted">
           Você acertou{" "}
           <span className="font-semibold text-fg">

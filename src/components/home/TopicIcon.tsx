@@ -10,7 +10,7 @@ function Text({ children, size = 13 }: { children: string; size?: number }) {
       dominantBaseline="central"
       fontSize={size}
       fontWeight="700"
-      className="fill-current font-display"
+      className="fill-current"
     >
       {children}
     </text>

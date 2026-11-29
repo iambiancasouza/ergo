@@ -3,12 +3,17 @@ export type TopicAttempt = { topicId: number; isCorrect: boolean; answeredAt: st
 const recentWindow = 30;
 const minAttempts = 5;
 
-/** % de acerto (0 a 100) nas últimas 30 tentativas do tema; com menos de 5, null (sem dados suficientes). */
-export function topicAccuracy(attempts: readonly TopicAttempt[], topicId: number): number | null {
-  const recent = attempts
+/** As últimas 30 tentativas do tema, da mais recente para a mais antiga. */
+export function recentTopicAttempts<T extends TopicAttempt>(attempts: readonly T[], topicId: number): T[] {
+  return attempts
     .filter((attempt) => attempt.topicId === topicId)
     .sort((a, b) => Date.parse(b.answeredAt) - Date.parse(a.answeredAt))
     .slice(0, recentWindow);
+}
+
+/** % de acerto (0 a 100) nas últimas 30 tentativas do tema; com menos de 5, null (sem dados suficientes). */
+export function topicAccuracy(attempts: readonly TopicAttempt[], topicId: number): number | null {
+  const recent = recentTopicAttempts(attempts, topicId);
 
   if (recent.length < minAttempts) return null;
   const correct = recent.filter((attempt) => attempt.isCorrect).length;

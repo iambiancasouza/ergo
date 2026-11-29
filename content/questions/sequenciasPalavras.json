@@ -109,6 +109,126 @@
       ],
       "correct_index": 4,
       "explanation": "Todas são palíndromos: leem-se igual de trás para frente. REVIVER também é."
+    },
+    {
+      "id": "pal-08",
+      "difficulty": 1,
+      "statement": "Quente está para frio assim como alto está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "grande",
+        "baixo",
+        "longe",
+        "fundo",
+        "magro"
+      ],
+      "correct_index": 1,
+      "explanation": "Quente e frio são opostos; o oposto de alto é baixo."
+    },
+    {
+      "id": "pal-09",
+      "difficulty": 1,
+      "statement": "Pássaro está para ninho assim como abelha está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "mel",
+        "flor",
+        "colmeia",
+        "ferrão",
+        "enxame"
+      ],
+      "correct_index": 2,
+      "explanation": "O ninho é onde o pássaro mora; a colmeia é onde a abelha mora."
+    },
+    {
+      "id": "pal-10",
+      "difficulty": 2,
+      "statement": "Escritor está para livro assim como compositor está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "piano",
+        "palco",
+        "cantor",
+        "nota",
+        "música"
+      ],
+      "correct_index": 4,
+      "explanation": "O escritor cria livros; o compositor cria músicas."
+    },
+    {
+      "id": "pal-11",
+      "difficulty": 2,
+      "statement": "Considere a palavra PRATO.",
+      "prompt": "Qual das palavras abaixo usa exatamente as mesmas letras de PRATO?",
+      "options": [
+        "PARTO",
+        "PRATA",
+        "PORTE",
+        "PASTO",
+        "PERTO"
+      ],
+      "correct_index": 0,
+      "explanation": "PARTO tem P, A, R, T e O, as mesmas letras de PRATO. PRATA tem dois A e nenhum O; as outras têm E ou S."
+    },
+    {
+      "id": "pal-12",
+      "difficulty": 1,
+      "statement": "Observe: MAÇÃ, PERA, UVA, CENOURA, MANGA.",
+      "prompt": "Qual palavra não pertence ao grupo?",
+      "options": [
+        "MAÇÃ",
+        "CENOURA",
+        "PERA",
+        "UVA",
+        "MANGA"
+      ],
+      "correct_index": 1,
+      "explanation": "Maçã, pera, uva e manga são frutas. Cenoura é um legume."
+    },
+    {
+      "id": "pal-13",
+      "difficulty": 3,
+      "statement": "Em um código, cada letra é trocada pela seguinte do alfabeto (e o Z vira A). Assim, CASA vira DBTB.",
+      "prompt": "Como fica a palavra LUZ?",
+      "options": [
+        "MVZ",
+        "KTY",
+        "MVA",
+        "MUA",
+        "NVA"
+      ],
+      "correct_index": 2,
+      "explanation": "L vira M, U vira V e Z volta ao começo, virando A: MVA."
+    },
+    {
+      "id": "pal-14",
+      "difficulty": 2,
+      "statement": "Algumas palavras escondem outras em letras seguidas, como CASAMENTO, que contém CASA.",
+      "prompt": "Qual palavra abaixo esconde o nome de um animal?",
+      "options": [
+        "CANETA",
+        "JANELA",
+        "BOLSA",
+        "PATOLOGIA",
+        "MOLEQUE"
+      ],
+      "correct_index": 3,
+      "explanation": "Em PATOLOGIA estão, em letras seguidas, as letras de PATO."
+    },
+    {
+      "id": "pal-15",
+      "difficulty": 2,
+      "statement": "Observe: BOLA, LATA, TACO, COLA, …",
+      "prompt": "Qual palavra continua a sequência?",
+      "options": [
+        "MALA",
+        "CALO",
+        "TALO",
+        "BOLO",
+        "LAMA"
+      ],
+      "correct_index": 4,
+      "explanation": "Cada palavra começa com a última sílaba da anterior: BO-LA, LA-TA, TA-CO, CO-LA. A próxima começa com LA: LAMA."
     }
   ]
 }

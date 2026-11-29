@@ -1,9 +1,11 @@
 import { z } from "zod";
 
+import { dayKeyIn } from "@/lib/dayKey";
 import { createClient } from "@/lib/supabase/server";
+import { planTopicSession } from "@/lib/topicSession";
 import type { TopicTraining, TrainingQuestion } from "@/types/training";
 
-export const questionColumns = "id, statement, premises, prompt, options, correct_index, explanation";
+export const questionColumns = "id, statement, premises, prompt, options, correct_index, explanation, difficulty";
 
 type QuestionRow = {
   id: string;
@@ -13,6 +15,7 @@ type QuestionRow = {
   options: string[];
   correct_index: number;
   explanation: string;
+  difficulty: number;
 };
 
 export function toTrainingQuestion(row: QuestionRow): TrainingQuestion {
@@ -24,10 +27,12 @@ export function toTrainingQuestion(row: QuestionRow): TrainingQuestion {
     options: row.options,
     correctIndex: row.correct_index,
     explanation: row.explanation,
+    difficulty: row.difficulty,
   };
 }
 
-export async function getTopicTraining(slug: string): Promise<TopicTraining | null> {
+/** Até 10 questões do tema (planTopicSession), na ordem do treino. */
+export async function getTopicTraining(slug: string, timezone: string): Promise<TopicTraining | null> {
   const supabase = await createClient();
 
   const { data: topic, error: topicError } = await supabase
@@ -49,7 +54,31 @@ export async function getTopicTraining(slug: string): Promise<TopicTraining | nu
 
   if (error) throw new Error(`Não foi possível carregar as questões: ${error.message}`);
 
-  return { topic, questions: questions.map(toTrainingQuestion) };
+  const questionIds = questions.map((question) => question.id);
+  const today = dayKeyIn(new Date(), timezone);
+  // O RLS só devolve as respostas e revisões da própria pessoa.
+  const [attemptsResult, reviewsResult] = await Promise.all([
+    supabase.from("attempts").select("question_id, answered_at").in("question_id", questionIds),
+    supabase
+      .from("review_schedule")
+      .select("question_id, due_date")
+      .in("question_id", questionIds)
+      .lte("due_date", today),
+  ]);
+
+  const historyError = attemptsResult.error ?? reviewsResult.error;
+  if (historyError) throw new Error(`Não foi possível carregar o histórico do tema: ${historyError.message}`);
+
+  const chosen = new Set(
+    planTopicSession({
+      today,
+      questionIds,
+      attempts: (attemptsResult.data ?? []).map((row) => ({ questionId: row.question_id, answeredAt: row.answered_at })),
+      reviews: (reviewsResult.data ?? []).map((row) => ({ questionId: row.question_id, dueDate: row.due_date })),
+    }),
+  );
+
+  return { topic, questions: questions.filter((question) => chosen.has(question.id)).map(toTrainingQuestion) };
 }
 
 // As questões que a pessoa errou numa sessão (o RLS só devolve as respostas dela), na ordem do treino.
@@ -59,7 +88,7 @@ export async function getReviewTraining(sessionId: string): Promise<TrainingQues
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("attempts")
-    .select(`questions(${questionColumns}, difficulty, active)`)
+    .select(`questions(${questionColumns}, active)`)
     .eq("session_id", sessionId)
     .eq("is_correct", false);
 

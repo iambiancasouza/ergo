@@ -30,8 +30,8 @@ export function ResultQuestionGrid({ attempts }: { attempts: ResultAttempt[] }) 
   const attempt = selected === null ? null : attempts[selected];
 
   return (
-    <section className="glass flex flex-col gap-4 rounded-[28px] p-5 sm:p-6">
-      <h2 className="font-display text-lg font-semibold">Questão por questão</h2>
+    <section className="glass flex flex-col gap-4 rounded-3xl p-5 sm:p-6 md:flex-1">
+      <h2 className="text-lg font-semibold">Questão por questão</h2>
 
       <ul className="grid grid-cols-5 gap-2">
         {attempts.map((item, index) => {
@@ -46,7 +46,7 @@ export function ResultQuestionGrid({ attempts }: { attempts: ResultAttempt[] }) 
                 aria-label={`Questão ${index + 1}, ${item.isCorrect ? "acertou" : "errou"}, ${formatDuration(item.timeMs)}`}
                 className={`flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-2xl border transition-[border-color,box-shadow] duration-150 ${isSelected ? styles.selected : styles.base}`}
               >
-                <span className="font-display text-lg leading-none font-semibold">{index + 1}</span>
+                <span className="text-lg leading-none font-semibold">{index + 1}</span>
                 <span className="text-xs text-fg-muted tabular-nums">{formatDuration(item.timeMs)}</span>
               </button>
             </li>

@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { primaryButton } from "@/components/auth/authStyles";
 import { TopicIcon } from "@/components/home/TopicIcon";
+import { markWheelSpun, useWheelSpun } from "@/hooks/useWheelSpun";
 import { pickSlice, sliceCenter, spinTarget } from "@/lib/topicWheel";
 
 type WheelTopic = { slug: string; name: string };
@@ -55,32 +56,13 @@ function SliceIcon({
   );
 }
 
-// Marca no navegador de que a pessoa já girou a roleta: depois disso, o anel de convite não aparece mais.
-const spunKey = "ergo:wheelSpun";
-
-function hasSpunBefore() {
-  try {
-    return localStorage.getItem(spunKey) === "1";
-  } catch {
-    return true; // Sem acesso ao armazenamento (ex.: navegação privada antiga): sem anel.
-  }
-}
-
-function subscribeToStorage(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-}
-
 export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const [winner, setWinner] = useState<number | null>(null);
-  const [spunNow, setSpunNow] = useState(false);
   const picked = useRef(0);
 
-  // No servidor não há localStorage: ele desenha sem o anel, e o navegador só acende para quem nunca girou.
-  const spunBefore = useSyncExternalStore(subscribeToStorage, hasSpunBefore, () => true);
-  const showHint = !spunBefore && !spunNow && !isSpinning;
+  const showHint = !useWheelSpun() && !isSpinning;
 
   // Com cacheComponents, o Next esconde o Início ao sair (Activity) em vez de desmontá-lo. A limpeza
   // roda ao esconder: quem volta encontra a roleta sem sorteio. A posição da roda fica (voltar a zero
@@ -94,12 +76,7 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
 
   function spin() {
     if (isSpinning) return;
-    setSpunNow(true);
-    try {
-      localStorage.setItem(spunKey, "1");
-    } catch {
-      // Sem armazenamento: o anel some só nesta visita.
-    }
+    markWheelSpun();
     picked.current = pickSlice(topics.length);
     setWinner(null);
     setIsSpinning(true);
@@ -115,94 +92,97 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
   const result = winner === null ? null : topics[winner];
 
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="px-1 text-fg-muted">Ou então, sorteie um tema</h2>
-
-      <div className="glass flex flex-col items-center gap-5 rounded-[28px] p-6">
-        {/* A roleta inteira é o botão: tocar gira (e gira de novo depois de parar). */}
-        <button
-          type="button"
-          onClick={spin}
-          aria-label={result ? `Girar de novo. Caiu em ${result.name}` : "Girar a roleta de temas"}
-          aria-disabled={isSpinning}
-          className="w-full max-w-72 rounded-full transition-transform duration-150 active:scale-[0.98]"
+    // Fica dentro da folha do Início (WheelSheet), que já é o fundo e o título: aqui, só a roleta.
+    <div className="flex w-full flex-col items-center gap-6">
+      {/* A roleta inteira é o botão: tocar gira (e gira de novo depois de parar). */}
+      <button
+        type="button"
+        onClick={spin}
+        aria-label={result ? `Girar de novo. Caiu em ${result.name}` : "Girar a roleta de temas"}
+        aria-disabled={isSpinning}
+        className="w-full max-w-80 rounded-full transition-transform duration-150 active:scale-[0.98]"
+      >
+        {/* Brilho lilás em volta da roda, no tom do brilho dos botões. */}
+        <svg
+          viewBox="0 0 300 300"
+          aria-hidden="true"
+          className="w-full drop-shadow-[0_8px_36px_rgb(184_166_240/0.32)]"
         >
-          <svg
-            viewBox="0 0 300 300"
-            aria-hidden="true"
-            className="w-full drop-shadow-[0_8px_24px_rgb(184_166_240/0.18)]"
+          {/* Base opaca sob as fatias (semitransparentes): sem ela, as estrelas da folha apareceriam
+              através da roda. */}
+          <circle cx={center} cy={center} r={radius} className="fill-bg" />
+
+          <motion.g
+            animate={{ rotate: rotation }}
+            transition={{ duration: 4.2, ease: [0.15, 0.85, 0.25, 1] }}
+            onAnimationComplete={handleStop}
+            style={{ transformBox: "fill-box", transformOrigin: "center" }}
           >
-            <motion.g
-              animate={{ rotate: rotation }}
-              transition={{ duration: 4.2, ease: [0.15, 0.85, 0.25, 1] }}
-              onAnimationComplete={handleStop}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              {topics.map((topic, index) => (
-                <g key={topic.slug}>
-                  <path
-                    d={slicePath(index, topics.length)}
-                    fill={index === winner ? winnerFill : fills[index % fills.length]}
-                    stroke="rgb(255 255 255 / 0.12)"
-                    strokeWidth="1"
-                    className="transition-[fill] duration-300"
-                  />
-                  <SliceIcon index={index} count={topics.length} slug={topic.slug} isWinner={index === winner} />
-                </g>
-              ))}
-            </motion.g>
+            {topics.map((topic, index) => (
+              <g key={topic.slug}>
+                <path
+                  d={slicePath(index, topics.length)}
+                  fill={index === winner ? winnerFill : fills[index % fills.length]}
+                  stroke="rgb(255 255 255 / 0.12)"
+                  strokeWidth="1"
+                  className="transition-[fill] duration-300"
+                />
+                <SliceIcon index={index} count={topics.length} slug={topic.slug} isWinner={index === winner} />
+              </g>
+            ))}
+          </motion.g>
 
-            {/* Centro: anel pulsando só até o primeiro giro, para mostrar que basta tocar. */}
-            {!showHint ? null : (
-              <circle
-                cx={center}
-                cy={center}
-                r={hubRadius}
-                className="wheel-pulse fill-none stroke-accent"
-                strokeWidth="2"
-              />
-            )}
-            <circle cx={center} cy={center} r={hubRadius} className="fill-bg stroke-accent/50" strokeWidth="1.5" />
-            {/* O ∴ do logo desenhado com círculos: um caractere de texto ficava fora do centro (depende da fonte). */}
-            <g className="fill-accent">
-              <circle cx={center} cy={center - 6} r="3.6" />
-              <circle cx={center - 7.5} cy={center + 6} r="3.6" />
-              <circle cx={center + 7.5} cy={center + 6} r="3.6" />
-            </g>
-
-            {/* Ponteiro fixo no topo: balança durante o giro, como a lingueta batendo nas divisões. */}
-            <motion.polygon
-              points={`${center - 11},0 ${center + 11},0 ${center},22`}
-              className="fill-accent stroke-bg"
+          {/* Centro: anel pulsando só até o primeiro giro, para mostrar que basta tocar. */}
+          {!showHint ? null : (
+            <circle
+              cx={center}
+              cy={center}
+              r={hubRadius}
+              className="wheel-pulse fill-none stroke-accent"
               strokeWidth="2"
-              style={{ transformBox: "fill-box", transformOrigin: "50% 0%" }}
-              animate={isSpinning ? { rotate: [0, -16, 0] } : { rotate: 0 }}
-              transition={isSpinning ? { duration: 0.16, repeat: Infinity, ease: "easeOut" } : { duration: 0.2 }}
             />
-          </svg>
-        </button>
+          )}
+          <circle cx={center} cy={center} r={hubRadius} className="fill-bg stroke-accent/50" strokeWidth="1.5" />
+          {/* O ∴ do logo desenhado com círculos: um caractere de texto ficava fora do centro (depende da fonte). */}
+          <g className="fill-accent">
+            <circle cx={center} cy={center - 6} r="3.6" />
+            <circle cx={center - 7.5} cy={center + 6} r="3.6" />
+            <circle cx={center + 7.5} cy={center + 6} r="3.6" />
+          </g>
 
-        <p aria-live="polite" className="sr-only">
-          {isSpinning ? "Girando…" : result ? `Caiu em ${result.name}.` : ""}
-        </p>
+          {/* Ponteiro fixo no topo: balança durante o giro, como a lingueta batendo nas divisões. */}
+          <motion.polygon
+            points={`${center - 11},0 ${center + 11},0 ${center},22`}
+            className="fill-accent stroke-bg"
+            strokeWidth="2"
+            style={{ transformBox: "fill-box", transformOrigin: "50% 0%" }}
+            animate={isSpinning ? { rotate: [0, -16, 0] } : { rotate: 0 }}
+            transition={isSpinning ? { duration: 0.16, repeat: Infinity, ease: "easeOut" } : { duration: 0.2 }}
+          />
+        </svg>
+      </button>
 
-        {result ? (
-          <motion.div
-            key={`${result.slug}-${rotation}`}
-            initial={{ y: 8, scale: 0.96 }}
-            animate={{ y: 0, scale: 1 }}
-            transition={{ type: "spring", stiffness: 380, damping: 22 }}
-            className="flex w-full flex-col items-center gap-3"
-          >
-            <p className="text-center text-fg-muted">
-              Caiu em: <span className="font-semibold text-fg">{result.name}</span>
-            </p>
-            <Link href={`/training/${result.slug}?from=home`} className={primaryButton}>
-              <span className="truncate px-4">Treinar {result.name.toLocaleLowerCase("pt-BR")}</span>
-            </Link>
-          </motion.div>
-        ) : null}
-      </div>
-    </section>
+      <p aria-live="polite" className="sr-only">
+        {isSpinning ? "Girando…" : result ? `Caiu em ${result.name}.` : ""}
+      </p>
+
+      {/* O resultado só ocupa espaço depois que a roleta para. */}
+      {result ? (
+        <motion.div
+          key={`${result.slug}-${rotation}`}
+          initial={{ y: 8, scale: 0.96 }}
+          animate={{ y: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 380, damping: 22 }}
+          className="flex w-full flex-col items-center gap-3"
+        >
+          <p className="text-center text-fg-muted">
+            Caiu em: <span className="font-semibold text-fg">{result.name}</span>
+          </p>
+          <Link href={`/training/${result.slug}?from=home`} className={primaryButton}>
+            <span className="truncate px-4">Treinar {result.name.toLocaleLowerCase("pt-BR")}</span>
+          </Link>
+        </motion.div>
+      ) : null}
+    </div>
   );
 }

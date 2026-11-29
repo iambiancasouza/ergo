@@ -17,7 +17,7 @@ export function AuthField({ name, label, error, type, ...inputProps }: AuthField
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="text-xs font-bold tracking-wider text-fg-muted uppercase">
+      <label htmlFor={name} className="text-xs font-semibold tracking-wider text-fg-muted uppercase">
         {label}
       </label>
       <div className="relative">

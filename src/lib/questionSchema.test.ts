@@ -74,6 +74,30 @@ describe("parseQuestionBank", () => {
     expect(() => parseQuestionBank([file(), other])).toThrow("já é usado em fracoes.json");
   });
 
+  it("recusa questão repetida com outro id, mesmo com maiúsculas e espaços diferentes", () => {
+    const copy = question({ id: "frac-02", statement: "joão  gastou 1/3 do SALÁRIO.", prompt: " Que fração sobrou?" });
+
+    expect(() => parseQuestionBank([file([question(), copy])])).toThrow(
+      'fracoes.json: a questão "frac-02" repete a "frac-01" (fracoes.json)',
+    );
+  });
+
+  it("recusa questão repetida em outro arquivo", () => {
+    const other = {
+      fileName: "porcentagem.json",
+      data: { topic: { slug: "porcentagem", name: "Porcentagem", sort_order: 2 }, questions: [question({ id: "pct-01" })] },
+    };
+
+    expect(() => parseQuestionBank([file(), other])).toThrow('repete a "frac-01" (fracoes.json)');
+  });
+
+  it("aceita o mesmo enunciado com outra pergunta ou outras premissas", () => {
+    const otherPrompt = question({ id: "frac-02", prompt: "Que fração gastou?" });
+    const otherPremises = question({ id: "frac-03", premises: ["Ele recebe R$ 3.000."] });
+
+    expect(parseQuestionBank([file([question(), otherPrompt, otherPremises])])[0].questions).toHaveLength(3);
+  });
+
   it("recusa dois temas com o mesmo sort_order", () => {
     const other = {
       fileName: "porcentagem.json",

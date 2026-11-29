@@ -22,9 +22,14 @@ const sparkles: [number, number, number, number, number][] = [
   [97, 41, 2, 3.9, 5.5],
 ];
 
-export function Sparkles() {
+// contained: presas ao elemento pai (que precisa de relative e isolate), em vez de fixas na tela.
+// Usado por painéis de fundo opaco que cobririam as estrelas do app (ex.: a folha da roleta).
+export function Sparkles({ contained = false }: { contained?: boolean }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none -z-10 overflow-hidden ${contained ? "absolute inset-0 rounded-[inherit]" : "fixed inset-0"}`}
+    >
       {sparkles.map(([top, left, size, delay, duration]) => (
         <span
           key={`${top}-${left}`}

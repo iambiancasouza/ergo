@@ -2,9 +2,9 @@
 
 @theme {
   --color-bg: #121116;
-  --color-fg: #f3f1f8;
-  --color-fg-muted: #c9c4d6;
-  --color-fg-subtle: #b3aec2;
+  --color-fg: #d6d2df;
+  --color-fg-muted: #b4afc2;
+  --color-fg-subtle: #9d98ad;
   --color-accent: #b8a6f0;
   --color-accent-deep: #5f469d;
   --color-success: #7fd1a8;
@@ -21,8 +21,13 @@
   --color-surface-success: color-mix(in srgb, var(--color-success) 15%, var(--color-bg));
   --color-surface-danger: color-mix(in srgb, var(--color-danger) 15%, var(--color-bg));
 
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Dificuldade das questões na barra do treino: tons de lilás, para não se confundir com o
+     verde (acerto) e o laranja (erro). O difícil é o roxo profundo clareado, para ter 3:1 sobre o trilho. */
+  --color-difficulty-easy: color-mix(in srgb, var(--color-accent) 55%, white);
+  --color-difficulty-medium: var(--color-accent);
+  --color-difficulty-hard: color-mix(in srgb, var(--color-accent-deep) 65%, var(--color-accent));
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -47,12 +52,6 @@
     color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
   }
 
   :focus-visible {
@@ -193,6 +192,14 @@ html[data-splash-seen] .splash-screen {
   transform-box: fill-box;
   transform-origin: center;
   animation: wheel-pulse 1.8s ease-out infinite;
+}
+
+/* Com movimento reduzido, o anel de convite fica parado (ainda visível). */
+@media (prefers-reduced-motion: reduce) {
+  .wheel-pulse {
+    animation: none;
+    opacity: 0.6;
+  }
 }
 
 @keyframes wheel-pulse {

@@ -45,7 +45,7 @@ export function TrainingSession({ title, target, questions, targetSeconds, start
       exitHref={exit.href}
       question={session.question}
       position={session.position}
-      total={session.total}
+      difficulties={questions.map((question) => question.difficulty)}
       isLast={session.isLast}
       targetSeconds={targetSeconds}
       saveFailed={session.saveFailed}

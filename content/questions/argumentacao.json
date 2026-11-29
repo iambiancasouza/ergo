@@ -94,6 +94,141 @@
       ],
       "correct_index": 0,
       "explanation": "Os advogados honestos não podem ser políticos (nenhum político é honesto). Então pelo menos alguns advogados não são políticos."
+    },
+    {
+      "id": "arg-07",
+      "difficulty": 1,
+      "statement": "Todos os pintores são artistas. Lúcia é pintora.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Todo artista é pintor.",
+        "Lúcia não é artista.",
+        "Lúcia é artista.",
+        "Alguns artistas não são pintores.",
+        "Nada se pode concluir sobre Lúcia."
+      ],
+      "correct_index": 2,
+      "explanation": "Lúcia está no grupo dos pintores, que fica inteiro dentro do grupo dos artistas. Logo, Lúcia é artista."
+    },
+    {
+      "id": "arg-08",
+      "difficulty": 2,
+      "statement": "Se fizer sol, vamos à praia. Não fez sol.",
+      "prompt": "O que se conclui com certeza?",
+      "options": [
+        "Não fomos à praia.",
+        "Fomos à praia.",
+        "Choveu.",
+        "Nada se pode concluir sobre ir à praia.",
+        "Só vamos à praia quando faz sol."
+      ],
+      "correct_index": 3,
+      "explanation": "A frase só garante o que acontece quando faz sol. Sem sol, podemos ou não ir à praia. Concluir que não fomos é o erro chamado negação do antecedente."
+    },
+    {
+      "id": "arg-09",
+      "difficulty": 1,
+      "statement": "Ou Pedro está em casa, ou está no trabalho. Pedro não está em casa.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Pedro está em casa.",
+        "Pedro não está no trabalho.",
+        "Pedro está viajando.",
+        "Nada se pode concluir.",
+        "Pedro está no trabalho."
+      ],
+      "correct_index": 4,
+      "explanation": "Das duas possibilidades, uma foi descartada. Sobra a outra: Pedro está no trabalho."
+    },
+    {
+      "id": "arg-10",
+      "difficulty": 2,
+      "statement": "Nenhum réptil tem pelos. Todas as cobras são répteis.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Algumas cobras têm pelos.",
+        "Nenhuma cobra tem pelos.",
+        "Todo animal sem pelos é réptil.",
+        "Alguns répteis não são cobras.",
+        "Todo réptil é cobra."
+      ],
+      "correct_index": 1,
+      "explanation": "As cobras estão dentro do grupo dos répteis, que não tem nada em comum com os animais de pelos. Logo, nenhuma cobra tem pelos."
+    },
+    {
+      "id": "arg-11",
+      "difficulty": 3,
+      "statement": "Alguns estudantes são atletas. Alguns atletas são cantores.",
+      "prompt": "O que se pode concluir com certeza?",
+      "options": [
+        "Alguns estudantes são cantores.",
+        "Nenhum estudante é cantor.",
+        "Nada se pode concluir sobre estudantes serem cantores.",
+        "Todos os atletas são estudantes.",
+        "Alguns cantores são estudantes."
+      ],
+      "correct_index": 2,
+      "explanation": "Os atletas que são estudantes podem ser outros que não os atletas cantores. As premissas não garantem nenhuma ligação entre estudantes e cantores."
+    },
+    {
+      "id": "arg-12",
+      "difficulty": 3,
+      "statement": "Se Ana viaja, Bia fica em casa. Se Bia fica em casa, Caio trabalha. Caio não trabalhou.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Ana viajou.",
+        "Bia ficou em casa.",
+        "Bia não ficou em casa, mas Ana viajou.",
+        "Bia não ficou em casa e Ana não viajou.",
+        "Nada se pode concluir."
+      ],
+      "correct_index": 3,
+      "explanation": "Se Bia tivesse ficado em casa, Caio teria trabalhado: então Bia não ficou. E, se Ana tivesse viajado, Bia teria ficado: então Ana não viajou."
+    },
+    {
+      "id": "arg-13",
+      "difficulty": 3,
+      "statement": "Considere os argumentos das alternativas.",
+      "prompt": "Qual deles é válido?",
+      "options": [
+        "Se chove, a rua molha. A rua molhou. Logo, choveu.",
+        "Se chove, a rua molha. Não choveu. Logo, a rua não molhou.",
+        "Alguns cães latem. Rex late. Logo, Rex é um cão.",
+        "Todo cão late. Rex late. Logo, Rex é um cão.",
+        "Se chove, a rua molha. A rua não molhou. Logo, não choveu."
+      ],
+      "correct_index": 4,
+      "explanation": "Só a contrapositiva garante a conclusão: se tivesse chovido, a rua estaria molhada. Nos outros, a rua pode ter molhado por outro motivo, ou Rex pode ser outro animal que late."
+    },
+    {
+      "id": "arg-14",
+      "difficulty": 1,
+      "statement": "Todos os funcionários da empresa usam crachá. Marcos não usa crachá.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Marcos não é funcionário da empresa.",
+        "Marcos é funcionário da empresa.",
+        "Marcos esqueceu o crachá.",
+        "Quem usa crachá é funcionário.",
+        "Nada se pode concluir."
+      ],
+      "correct_index": 0,
+      "explanation": "Se Marcos fosse funcionário, usaria crachá. Como não usa, não é funcionário."
+    },
+    {
+      "id": "arg-15",
+      "difficulty": 3,
+      "statement": "Todo músico é disciplinado. Nenhum disciplinado é preguiçoso. Alguns preguiçosos são estudantes.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Nenhum estudante é músico.",
+        "Alguns estudantes não são músicos.",
+        "Alguns músicos são estudantes.",
+        "Todo estudante é preguiçoso.",
+        "Todo disciplinado é músico."
+      ],
+      "correct_index": 1,
+      "explanation": "Os preguiçosos não são disciplinados e, por isso, não são músicos. Os estudantes preguiçosos, então, não são músicos."
     }
   ]
 }

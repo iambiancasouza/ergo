@@ -15,7 +15,7 @@ export function ResultSkeleton() {
           <span className="glass h-24 rounded-3xl" />
         </div>
       </div>
-      <div className="glass flex flex-col gap-4 rounded-[28px] p-5">
+      <div className="glass flex flex-col gap-4 rounded-3xl p-5">
         <span className="h-5 w-40 animate-pulse rounded-full bg-white/10" />
         <div className="grid grid-cols-5 gap-2">
           {Array.from({ length: 5 }, (_, index) => (

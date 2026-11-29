@@ -109,6 +109,126 @@
       ],
       "correct_index": 1,
       "explanation": "O produto só é ímpar se os dois forem ímpares: 1/2 × 1/2 = 1/4. Logo, par = 1 − 1/4 = 3/4."
+    },
+    {
+      "id": "prob-08",
+      "difficulty": 1,
+      "statement": "Uma urna tem 4 bolas brancas, 5 pretas e 3 verdes.",
+      "prompt": "Retirando uma bola ao acaso, qual a probabilidade de ela ser verde?",
+      "options": [
+        "1/3",
+        "5/12",
+        "3/4",
+        "1/12",
+        "1/4"
+      ],
+      "correct_index": 4,
+      "explanation": "São 12 bolas, e 3 são verdes: 3/12 = 1/4."
+    },
+    {
+      "id": "prob-09",
+      "difficulty": 1,
+      "statement": "Sorteia-se uma das letras da palavra BANANA.",
+      "prompt": "Qual a probabilidade de sair a letra A?",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/6",
+        "2/3",
+        "1/4"
+      ],
+      "correct_index": 0,
+      "explanation": "A palavra tem 6 letras, e 3 são A: 3/6 = 1/2."
+    },
+    {
+      "id": "prob-10",
+      "difficulty": 2,
+      "statement": "Uma moeda e um dado comum são lançados ao mesmo tempo.",
+      "prompt": "Qual a probabilidade de sair cara e um número maior que 4?",
+      "options": [
+        "1/3",
+        "1/4",
+        "1/6",
+        "1/12",
+        "5/12"
+      ],
+      "correct_index": 2,
+      "explanation": "Cara: 1/2. Maior que 4 (5 ou 6): 2/6 = 1/3. Os dois juntos: 1/2 × 1/3 = 1/6."
+    },
+    {
+      "id": "prob-11",
+      "difficulty": 2,
+      "statement": "Um grupo tem 3 mulheres e 2 homens. Sorteiam-se 2 pessoas para uma comissão.",
+      "prompt": "Qual a probabilidade de a comissão ter um homem e uma mulher?",
+      "options": [
+        "2/5",
+        "3/10",
+        "1/2",
+        "3/5",
+        "6/25"
+      ],
+      "correct_index": 3,
+      "explanation": "Há 10 duplas possíveis (5 × 4 ÷ 2). Duplas com um homem e uma mulher: 3 × 2 = 6. Logo, 6/10 = 3/5."
+    },
+    {
+      "id": "prob-12",
+      "difficulty": 2,
+      "statement": "Sorteia-se um número inteiro de 1 a 20.",
+      "prompt": "Qual a probabilidade de ele ser um quadrado perfeito?",
+      "options": [
+        "1/4",
+        "3/20",
+        "1/10",
+        "4/25",
+        "1/5"
+      ],
+      "correct_index": 4,
+      "explanation": "Os quadrados perfeitos de 1 a 20 são 1, 4, 9 e 16: 4 casos em 20, ou seja, 1/5."
+    },
+    {
+      "id": "prob-13",
+      "difficulty": 3,
+      "statement": "Uma moeda honesta é lançada 4 vezes.",
+      "prompt": "Qual a probabilidade de saírem exatamente 2 caras?",
+      "options": [
+        "3/8",
+        "1/2",
+        "1/4",
+        "5/16",
+        "1/16"
+      ],
+      "correct_index": 0,
+      "explanation": "Há 2⁴ = 16 resultados. Os que têm exatamente 2 caras são 6 (escolher 2 das 4 jogadas). 6/16 = 3/8."
+    },
+    {
+      "id": "prob-14",
+      "difficulty": 3,
+      "statement": "A chance de chover no sábado é de 40%, e no domingo, de 30%, uma independente da outra.",
+      "prompt": "Qual a probabilidade de chover em pelo menos um dos dois dias?",
+      "options": [
+        "70%",
+        "58%",
+        "12%",
+        "42%",
+        "50%"
+      ],
+      "correct_index": 1,
+      "explanation": "Não chover nos dois dias: 0,6 × 0,7 = 0,42. Então chove em pelo menos um: 1 − 0,42 = 0,58 = 58%."
+    },
+    {
+      "id": "prob-15",
+      "difficulty": 2,
+      "statement": "Tira-se uma carta de um baralho de 52 cartas (4 naipes de 13 cartas).",
+      "prompt": "Qual a probabilidade de ela ser uma figura (valete, dama ou rei) de copas?",
+      "options": [
+        "3/13",
+        "1/13",
+        "3/52",
+        "1/4",
+        "1/52"
+      ],
+      "correct_index": 2,
+      "explanation": "Copas tem 3 figuras, e há 52 cartas: 3/52."
     }
   ]
 }

@@ -56,6 +56,21 @@ export type RawQuestionFile = {
   data: unknown;
 };
 
+// Minúsculas e um espaço só entre as palavras, para "Qual é" e "qual  é" contarem como iguais.
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .split(" ")
+    .filter((word) => word.length > 0)
+    .join(" ");
+}
+
+// Duas questões são a mesma quando enunciado, premissas e pergunta coincidem. Só a pergunta não basta:
+// "Qual é o próximo termo?" se repete em questões diferentes.
+function contentKey(question: { statement: string; premises?: string[]; prompt: string }): string {
+  return [question.statement, ...(question.premises ?? []), question.prompt].map(normalizeText).join("\n");
+}
+
 export function parseQuestionBank(files: readonly RawQuestionFile[]): QuestionFile[] {
   if (files.length === 0) {
     throw new Error("Nenhum arquivo de questões encontrado.");
@@ -63,6 +78,7 @@ export function parseQuestionBank(files: readonly RawQuestionFile[]): QuestionFi
 
   const fileByQuestionId = new Map<string, string>();
   const fileBySortOrder = new Map<number, string>();
+  const questionByContent = new Map<string, { id: string; fileName: string }>();
 
   return files.map(({ fileName, data }) => {
     const result = questionFileSchema.safeParse(data);
@@ -82,12 +98,20 @@ export function parseQuestionBank(files: readonly RawQuestionFile[]): QuestionFi
     }
     fileBySortOrder.set(topic.sort_order, fileName);
 
-    for (const { id } of questions) {
+    for (const question of questions) {
+      const { id } = question;
       const sameId = fileByQuestionId.get(id);
       if (sameId) {
         throw new Error(`${fileName}: o id "${id}" já é usado em ${sameId}.`);
       }
       fileByQuestionId.set(id, fileName);
+
+      const key = contentKey(question);
+      const sameContent = questionByContent.get(key);
+      if (sameContent) {
+        throw new Error(`${fileName}: a questão "${id}" repete a "${sameContent.id}" (${sameContent.fileName}).`);
+      }
+      questionByContent.set(key, { id, fileName });
     }
 
     return result.data;

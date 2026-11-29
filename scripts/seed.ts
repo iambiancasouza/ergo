@@ -27,7 +27,8 @@ try {
 
   const total = files.reduce((sum, { questions }) => sum + questions.length, 0);
   console.log(`supabase/seed.sql gerado: ${files.length} temas, ${total} questões.`);
-  console.log("Para aplicar no banco: bunx supabase db push --remote --include-seed");
+  // Não `db push --include-seed`: a CLI só executa o seed na primeira vez e, nas seguintes, só atualiza o hash.
+  console.log("Para aplicar no banco: bunx supabase db query --remote --file supabase/seed.sql");
 } catch (error) {
   console.error(`Seed interrompido. ${(error as Error).message}`);
   process.exit(1);

@@ -21,7 +21,7 @@ export async function TopicList() {
             className={`${card} transition-transform duration-150 active:scale-[0.98]`}
           >
             <span className="flex flex-col gap-1">
-              <span className="font-display text-[17px] leading-snug font-semibold">{topic.name}</span>
+              <span className="text-[17px] leading-snug font-semibold">{topic.name}</span>
               <span className="text-sm text-fg-muted">
                 {topic.questionCount} {topic.questionCount === 1 ? "questão" : "questões"}
               </span>

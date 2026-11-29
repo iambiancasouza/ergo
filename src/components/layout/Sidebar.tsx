@@ -30,7 +30,7 @@ export function Sidebar() {
     >
       <Link
         href="/"
-        className="flex min-h-11 items-center gap-3 px-4 font-display text-2xl font-bold tracking-tight"
+        className="flex min-h-11 items-center gap-3 px-4 text-2xl font-semibold tracking-[-0.02em]"
       >
         <span aria-hidden="true" className="text-accent">
           ∴

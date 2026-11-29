@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Manrope, Sora } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { BottomNavbar } from "@/components/layout/BottomNavbar";
 import { ServiceWorkerRegistration } from "@/components/layout/ServiceWorkerRegistration";
@@ -11,13 +11,9 @@ import { splashSeenKey } from "@/lib/splash";
 
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Uma fonte só, para títulos e texto: a hierarquia vem do tamanho, do peso e do espaçamento.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
 });
 
@@ -40,14 +36,13 @@ export const viewport: Viewport = {
   themeColor: "#121116",
   colorScheme: "dark",
   viewportFit: "cover",
-  maximumScale: 1,
-  userScalable: false,
+  // Zoom com pinça liberado, por acessibilidade (sem maximumScale nem userScalable).
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // O script da tela de abertura altera o <html> antes da hidratação.
-    <html lang="pt-BR" className={`${sora.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={jakarta.variable} suppressHydrationWarning>
       <body>
         {/* Esconde a tela de abertura já vista antes da primeira pintura. */}
         <script
