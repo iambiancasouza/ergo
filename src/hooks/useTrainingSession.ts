@@ -4,11 +4,15 @@ import { useLayoutEffect, useRef, useState } from "react"
 import { finishSession, submitAnswer } from "@/app/actions/training"
 import { clampTimeMs } from "@/lib/answerSchema"
 import { randomUuid } from "@/lib/randomUuid"
-import type { SessionTarget, TrainingAnswer, TrainingQuestion } from "@/types/training"
+import type { SessionTarget, TrainingAnswer, TrainingQuestion, TrainingResume } from "@/types/training"
 
 type PendingAnswer = { sessionId: string; answer: TrainingAnswer }
 
-export function useTrainingSession(questions: readonly TrainingQuestion[], target: SessionTarget) {
+export function useTrainingSession(
+  questions: readonly TrainingQuestion[],
+  target: SessionTarget,
+  resume: TrainingResume | null,
+) {
   const router = useRouter()
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<TrainingAnswer[]>([])
@@ -53,7 +57,7 @@ export function useTrainingSession(questions: readonly TrainingQuestion[], targe
 
   function recordAnswer(answer: TrainingAnswer) {
     setAnswers((previous) => [...previous, answer])
-    sessionId.current ??= randomUuid()
+    sessionId.current ??= resume?.sessionId ?? randomUuid()
     void saveWithRetry([{ sessionId: sessionId.current, answer }])
   }
 
@@ -84,7 +88,7 @@ export function useTrainingSession(questions: readonly TrainingQuestion[], targe
   return {
     run,
     question: questions[index],
-    position: index + 1,
+    position: (resume?.answeredDifficulties.length ?? 0) + index + 1,
     isLast: index === questions.length - 1,
     isFinished: index >= questions.length,
     answers,

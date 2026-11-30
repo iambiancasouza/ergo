@@ -12,6 +12,8 @@ type DailyInput = {
   questions: { id: string; topicId: number }[]
   attempts: (TopicAttempt & { questionId: string })[]
   reviews: { questionId: string; dueDate: string }[]
+  /** Ao continuar um treino começado: as questões já respondidas nele. */
+  answeredInSession?: string[]
 }
 
 export type DailyPlan = {
@@ -24,13 +26,22 @@ export type DailyPlan = {
   weakestHasData: boolean
 }
 
-/** Revisões vencidas (até 6), inéditas do tema mais fraco (até 4), inéditas dos outros temas
- *  alternando e, se faltar, as respondidas há mais tempo. Nunca repete questão. */
-export function planDailySession({ today, topicIds, questions, attempts, reviews }: DailyInput): DailyPlan {
+/** Revisões vencidas (até 6), inéditas do tema mais fraco (até 4), inéditas dos outros temas alternando e, se faltar, as respondidas há mais tempo. Nunca repete questão. */
+export function planDailySession({
+  today,
+  topicIds,
+  questions,
+  attempts,
+  reviews,
+  answeredInSession = [],
+}: DailyInput): DailyPlan {
+  const size = Math.max(0, sessionSize - answeredInSession.length)
+  // As revisões vêm primeiro no treino: as já respondidas nesta sessão gastaram o limite delas antes.
+  const reviewLimit = Math.max(0, maxReviews - answeredInSession.length)
   const chosen: string[] = []
-  const isChosen = new Set<string>()
+  const isChosen = new Set<string>(answeredInSession)
   const add = (id: string) => {
-    if (chosen.length >= sessionSize || isChosen.has(id)) return false
+    if (chosen.length >= size || isChosen.has(id)) return false
     chosen.push(id)
     isChosen.add(id)
     return true
@@ -42,7 +53,7 @@ export function planDailySession({ today, topicIds, questions, attempts, reviews
   const dueReviews = reviews
     .filter((review) => review.dueDate <= today && active.has(review.questionId))
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.questionId.localeCompare(b.questionId))
-    .slice(0, maxReviews)
+    .slice(0, reviewLimit)
   dueReviews.forEach((review) => add(review.questionId))
   const reviewCount = chosen.length
 
@@ -63,7 +74,7 @@ export function planDailySession({ today, topicIds, questions, attempts, reviews
 
   // 3. Outros temas alternando; depois o que sobrou do mais fraco.
   const otherQueues = ranking.slice(1).map((id) => [...(unansweredByTopic.get(id) ?? [])])
-  while (chosen.length < sessionSize && otherQueues.some((queue) => queue.length > 0)) {
+  while (chosen.length < size && otherQueues.some((queue) => queue.length > 0)) {
     for (const queue of otherQueues) {
       const next = queue.shift()
       if (next !== undefined) add(next)

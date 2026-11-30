@@ -27,7 +27,7 @@ export default function Home() {
 
 async function HomeContent() {
   const profile = await getProfile()
-  const [{ questions, plan, weakestTopicName }, topics, stats] = await Promise.all([
+  const [{ questions, plan, weakestTopicName, progress }, topics, stats] = await Promise.all([
     getDailyTraining(profile.timezone),
     getTopics(),
     getHomeStats(profile.timezone),
@@ -58,8 +58,9 @@ async function HomeContent() {
           <ErgoGreeting tip={tip} />
         </div>
 
-        {questions.length > 0 ? (
+        {progress.status === "done" || questions.length > 0 ? (
           <DailyCard
+            progress={progress}
             questionCount={questions.length}
             mix={mix}
             minutes={Math.max(1, Math.round((questions.length * profile.targetSeconds) / 60))}

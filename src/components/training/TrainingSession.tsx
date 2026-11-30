@@ -3,7 +3,7 @@
 import { QuestionStep } from "@/components/training/QuestionStep"
 import { TrainingSummary } from "@/components/training/TrainingSummary"
 import { useTrainingSession } from "@/hooks/useTrainingSession"
-import type { SessionTarget, TrainingQuestion } from "@/types/training"
+import type { SessionTarget, TrainingQuestion, TrainingResume } from "@/types/training"
 
 type TrainingSessionProps = {
   title: string
@@ -12,6 +12,7 @@ type TrainingSessionProps = {
   targetSeconds: number
   /** O treino por tema começou no Início (pela roleta), e não na lista de temas. */
   startedAtHome?: boolean
+  resume?: TrainingResume | null
 }
 
 // Sair volta para onde o treino começou: a lista de temas, ou o Início (treino do dia, revisão e roleta).
@@ -21,8 +22,15 @@ function exitFor(target: SessionTarget, startedAtHome: boolean) {
     : { href: "/", label: "Voltar ao início" }
 }
 
-export function TrainingSession({ title, target, questions, targetSeconds, startedAtHome = false }: TrainingSessionProps) {
-  const session = useTrainingSession(questions, target)
+export function TrainingSession({
+  title,
+  target,
+  questions,
+  targetSeconds,
+  startedAtHome = false,
+  resume = null,
+}: TrainingSessionProps) {
+  const session = useTrainingSession(questions, target, resume)
   const exit = exitFor(target, startedAtHome)
 
   if (session.isFinished) {
@@ -45,7 +53,7 @@ export function TrainingSession({ title, target, questions, targetSeconds, start
       exitHref={exit.href}
       question={session.question}
       position={session.position}
-      difficulties={questions.map((question) => question.difficulty)}
+      difficulties={[...(resume?.answeredDifficulties ?? []), ...questions.map((question) => question.difficulty)]}
       isLast={session.isLast}
       targetSeconds={targetSeconds}
       saveFailed={session.saveFailed}

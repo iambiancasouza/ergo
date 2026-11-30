@@ -26,3 +26,10 @@ export type TrainingAnswer = {
   isCorrect: boolean
   timeMs: number
 }
+
+/** Treino do dia começado antes: as respostas seguintes vão para a mesma sessão. */
+export type TrainingResume = {
+  sessionId: string
+  /** Dificuldade das questões já respondidas, para a barra do cabeçalho mostrar o treino inteiro. */
+  answeredDifficulties: number[]
+}

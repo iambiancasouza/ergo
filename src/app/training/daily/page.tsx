@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 
 import { TrainingSession } from "@/components/training/TrainingSession"
@@ -20,8 +20,10 @@ export default function DailyTrainingPage() {
 
 async function DailyLoader() {
   const profile = await getProfile()
-  const { questions } = await getDailyTraining(profile.timezone)
+  const { questions, progress } = await getDailyTraining(profile.timezone)
 
+  // Um treino do dia por dia: depois de feito, o endereço leva à correção.
+  if (progress.status === "done") redirect(`/result/${progress.sessionId}`)
   if (questions.length === 0) notFound()
 
   return (
@@ -30,6 +32,11 @@ async function DailyLoader() {
       target={{ kind: "daily" }}
       questions={questions}
       targetSeconds={profile.targetSeconds}
+      resume={
+        progress.status === "inProgress"
+          ? { sessionId: progress.sessionId, answeredDifficulties: progress.answered.map((attempt) => attempt.difficulty) }
+          : null
+      }
     />
   )
 }

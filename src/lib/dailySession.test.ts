@@ -106,4 +106,37 @@ describe("planDailySession", () => {
     const plan = planDailySession({ today, topicIds, questions: questions(2), attempts: [], reviews: [] })
     expect(plan.questionIds).toHaveLength(6)
   })
+
+  it("ao continuar, planeja só o que falta, sem repetir as já respondidas", () => {
+    const answeredInSession = ["a1", "a2", "a3", "a4"]
+    const attempts = answer(answeredInSession, 1, 4, "2026-11-28T10:00:00Z")
+
+    const plan = planDailySession({ today, topicIds, questions: questions(5), attempts, reviews: [], answeredInSession })
+
+    expect(plan.questionIds).toHaveLength(6)
+    expect(plan.questionIds.some((id) => answeredInSession.includes(id))).toBe(false)
+  })
+
+  it("ao continuar, as revisões já respondidas contam no limite de 6", () => {
+    const qs = questions(8)
+    const due = ["a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4", "c1"]
+    const reviews = due.map((questionId) => ({ questionId, dueDate: "2026-11-20" }))
+    const attempts = [...answer(["a1", "a2", "a3", "a4"], 1, 0), ...answer(["b1", "b2", "b3", "b4"], 2, 0), ...answer(["c1"], 3, 0)]
+    // As 4 primeiras revisões já foram respondidas hoje e saíram da lista de vencidas.
+    const answeredInSession = ["a1", "a2", "a3", "a4"]
+    const stillDue = reviews.filter((review) => !answeredInSession.includes(review.questionId))
+
+    const plan = planDailySession({ today, topicIds, questions: qs, attempts, reviews: stillDue, answeredInSession })
+
+    expect(plan.reviewCount).toBe(2)
+    expect(plan.questionIds).toHaveLength(6)
+  })
+
+  it("treino inteiro respondido: não sobra nada", () => {
+    const answeredInSession = ["a1", "a2", "a3", "a4", "b1", "c1", "b2", "c2", "b3", "c3"]
+
+    const plan = planDailySession({ today, topicIds, questions: questions(5), attempts: [], reviews: [], answeredInSession })
+
+    expect(plan.questionIds).toEqual([])
+  })
 })
