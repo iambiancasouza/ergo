@@ -1,21 +1,21 @@
-import { Suspense } from "react";
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react"
+import type { Metadata, Viewport } from "next"
+import { Plus_Jakarta_Sans } from "next/font/google"
 
-import { BottomNavbar } from "@/components/layout/BottomNavbar";
-import { ServiceWorkerRegistration } from "@/components/layout/ServiceWorkerRegistration";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { SplashScreen } from "@/components/layout/SplashScreen";
-import { Sparkles } from "@/components/layout/Sparkles";
-import { splashSeenKey } from "@/lib/splash";
+import { BottomNavbar } from "@/components/layout/BottomNavbar"
+import { ServiceWorkerRegistration } from "@/components/layout/ServiceWorkerRegistration"
+import { Sidebar } from "@/components/layout/Sidebar"
+import { SplashScreen } from "@/components/layout/SplashScreen"
+import { Sparkles } from "@/components/layout/Sparkles"
+import { splashSeenKey } from "@/lib/splash"
 
-import "./globals.css";
+import "./globals.css"
 
 // Uma fonte só, para títulos e texto: a hierarquia vem do tamanho, do peso e do espaçamento.
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-});
+})
 
 export const metadata: Metadata = {
   title: { default: "Ergo", template: "%s · Ergo" },
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     title: "Ergo",
     statusBarStyle: "black-translucent",
   },
-};
+}
 
 export const viewport: Viewport = {
   themeColor: "#121116",
   colorScheme: "dark",
   viewportFit: "cover",
   // Zoom com pinça liberado, por acessibilidade (sem maximumScale nem userScalable).
-};
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -64,5 +64,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ServiceWorkerRegistration />
       </body>
     </html>
-  );
+  )
 }

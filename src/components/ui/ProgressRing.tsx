@@ -1,22 +1,22 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from "react"
 
 type ProgressRingProps = {
   /** 0 a 100; null desenha só o trilho (sem dados). */
-  percent: number | null;
+  percent: number | null
   /** Lado do anel, em px. */
-  size: number;
-  strokeWidth: number;
+  size: number
+  strokeWidth: number
   /** Cor do arco, por classe de texto (o arco usa currentColor). Ex.: "text-accent". */
-  colorClass: string;
+  colorClass: string
   /** O que aparece no meio do anel. */
-  children?: ReactNode;
-};
+  children?: ReactNode
+}
 
 /** Anel de porcentagem. Decorativo: o número precisa estar escrito no meio ou ao lado. */
 export function ProgressRing({ percent, size, strokeWidth, colorClass, children }: ProgressRingProps) {
-  const center = size / 2;
-  const radius = (size - strokeWidth) / 2;
-  const length = 2 * Math.PI * radius;
+  const center = size / 2
+  const radius = (size - strokeWidth) / 2
+  const length = 2 * Math.PI * radius
 
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
@@ -40,5 +40,5 @@ export function ProgressRing({ percent, size, strokeWidth, colorClass, children 
       </svg>
       {children ? <span className="absolute inset-0 flex flex-col items-center justify-center">{children}</span> : null}
     </span>
-  );
+  )
 }

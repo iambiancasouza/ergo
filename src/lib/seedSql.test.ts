@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest"
 
-import type { QuestionFile } from "@/lib/questionSchema";
+import type { QuestionFile } from "@/lib/questionSchema"
 
-import { buildSeedSql } from "./seedSql";
+import { buildSeedSql } from "./seedSql"
 
 const files: QuestionFile[] = [
   {
@@ -29,29 +29,29 @@ const files: QuestionFile[] = [
       },
     ],
   },
-];
+]
 
 describe("buildSeedSql", () => {
-  const sql = buildSeedSql(files);
+  const sql = buildSeedSql(files)
 
   it("faz upsert do tema pelo slug", () => {
-    expect(sql).toContain("('verdadeMentira', 'Verdade e mentira', 3)");
-    expect(sql).toContain("on conflict (slug) do update");
-  });
+    expect(sql).toContain("('verdadeMentira', 'Verdade e mentira', 3)")
+    expect(sql).toContain("on conflict (slug) do update")
+  })
 
   it("dobra os apóstrofos, que encerrariam o texto no SQL", () => {
-    expect(sql).toContain("'Na ilha, o copo d''água é de quem mente.'");
-    expect(sql).toContain("array['Ana diz: ''Bia mente''.', 'Bia diz a verdade.']::text[]");
-  });
+    expect(sql).toContain("'Na ilha, o copo d''água é de quem mente.'")
+    expect(sql).toContain("array['Ana diz: ''Bia mente''.', 'Bia diz a verdade.']::text[]")
+  })
 
   it("grava as questões com o tema, as alternativas e o gabarito", () => {
     expect(sql).toContain(
       "('vm-02', 'verdadeMentira', 'Sem premissas.', null::text[], '?', array['a', 'b', 'c', 'd', 'e']::text[], 4, 'e', 1)",
-    );
-    expect(sql).toContain("on conflict (id) do update");
-  });
+    )
+    expect(sql).toContain("on conflict (id) do update")
+  })
 
   it("desativa as questões que saíram dos arquivos", () => {
-    expect(sql).toContain("where active and id not in ('vm-01', 'vm-02');");
-  });
-});
+    expect(sql).toContain("where active and id not in ('vm-01', 'vm-02');")
+  })
+})

@@ -1,37 +1,37 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { motion } from "framer-motion"
+import Link from "next/link"
+import { useLayoutEffect, useRef, useState } from "react"
 
-import { primaryButton } from "@/components/auth/authStyles";
-import { TopicIcon } from "@/components/home/TopicIcon";
-import { markWheelSpun, useWheelSpun } from "@/hooks/useWheelSpun";
-import { pickSlice, sliceCenter, spinTarget } from "@/lib/topicWheel";
+import { primaryButton } from "@/components/auth/authStyles"
+import { TopicIcon } from "@/components/home/TopicIcon"
+import { markWheelSpun, useWheelSpun } from "@/hooks/useWheelSpun"
+import { pickSlice, sliceCenter, spinTarget } from "@/lib/topicWheel"
 
-type WheelTopic = { slug: string; name: string };
+type WheelTopic = { slug: string; name: string }
 
-const center = 150;
-const radius = 140;
+const center = 150
+const radius = 140
 // Três tons se alternando: com 11 temas, a primeira e a última fatia nunca ficam com a mesma cor.
-const fills = ["rgb(184 166 240 / 0.3)", "rgb(95 70 157 / 0.55)", "rgb(255 255 255 / 0.07)"];
-const winnerFill = "rgb(184 166 240 / 0.85)";
-const iconDistance = 92;
-const hubRadius = 28;
+const fills = ["rgb(184 166 240 / 0.3)", "rgb(95 70 157 / 0.55)", "rgb(255 255 255 / 0.07)"]
+const winnerFill = "rgb(184 166 240 / 0.85)"
+const iconDistance = 92
+const hubRadius = 28
 
 // Ponto no círculo: ângulo em graus a partir do topo, no sentido horário. Arredondado para o
 // HTML do servidor e o do navegador serem iguais (seno e cosseno podem variar na última casa entre motores).
 function point(angle: number, distance: number) {
-  const radians = (angle * Math.PI) / 180;
-  const round = (value: number) => Math.round(value * 100) / 100;
-  return [round(center + distance * Math.sin(radians)), round(center - distance * Math.cos(radians))];
+  const radians = (angle * Math.PI) / 180
+  const round = (value: number) => Math.round(value * 100) / 100
+  return [round(center + distance * Math.sin(radians)), round(center - distance * Math.cos(radians))]
 }
 
 function slicePath(index: number, count: number) {
-  const step = 360 / count;
-  const [x1, y1] = point(index * step, radius);
-  const [x2, y2] = point((index + 1) * step, radius);
-  return `M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2} Z`;
+  const step = 360 / count
+  const [x1, y1] = point(index * step, radius)
+  const [x2, y2] = point((index + 1) * step, radius)
+  return `M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2} Z`
 }
 
 // O símbolo fica no meio da fatia, com o "em cima" dele virado para a borda: sob o ponteiro, fica em pé.
@@ -41,10 +41,10 @@ function SliceIcon({
   slug,
   isWinner,
 }: {
-  index: number;
-  count: number;
-  slug: string;
-  isWinner: boolean;
+  index: number
+  count: number
+  slug: string
+  isWinner: boolean
 }) {
   return (
     <g
@@ -53,48 +53,46 @@ function SliceIcon({
     >
       <TopicIcon slug={slug} />
     </g>
-  );
+  )
 }
 
 export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
-  const [rotation, setRotation] = useState(0);
-  const [isSpinning, setIsSpinning] = useState(false);
-  const [winner, setWinner] = useState<number | null>(null);
-  const picked = useRef(0);
+  const [rotation, setRotation] = useState(0)
+  const [isSpinning, setIsSpinning] = useState(false)
+  const [winner, setWinner] = useState<number | null>(null)
+  const picked = useRef(0)
 
-  const showHint = !useWheelSpun() && !isSpinning;
+  const showHint = !useWheelSpun() && !isSpinning
 
   // Com cacheComponents, o Next esconde o Início ao sair (Activity) em vez de desmontá-lo. A limpeza
   // roda ao esconder: quem volta encontra a roleta sem sorteio. A posição da roda fica (voltar a zero
   // a faria girar de ré).
   useLayoutEffect(() => {
     return () => {
-      setIsSpinning(false);
-      setWinner(null);
-    };
-  }, []);
+      setIsSpinning(false)
+      setWinner(null)
+    }
+  }, [])
 
   function spin() {
-    if (isSpinning) return;
-    markWheelSpun();
-    picked.current = pickSlice(topics.length);
-    setWinner(null);
-    setIsSpinning(true);
-    setRotation((current) => spinTarget(current, picked.current, topics.length));
+    if (isSpinning) return
+    markWheelSpun()
+    picked.current = pickSlice(topics.length)
+    setWinner(null)
+    setIsSpinning(true)
+    setRotation((current) => spinTarget(current, picked.current, topics.length))
   }
 
   function handleStop() {
-    if (!isSpinning) return;
-    setIsSpinning(false);
-    setWinner(picked.current);
+    if (!isSpinning) return
+    setIsSpinning(false)
+    setWinner(picked.current)
   }
 
-  const result = winner === null ? null : topics[winner];
+  const result = winner === null ? null : topics[winner]
 
   return (
-    // Fica dentro da folha do Início (WheelSheet), que já é o fundo e o título: aqui, só a roleta.
     <div className="flex w-full flex-col items-center gap-6">
-      {/* A roleta inteira é o botão: tocar gira (e gira de novo depois de parar). */}
       <button
         type="button"
         onClick={spin}
@@ -102,7 +100,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
         aria-disabled={isSpinning}
         className="w-full max-w-80 rounded-full transition-transform duration-150 active:scale-[0.98]"
       >
-        {/* Brilho lilás em volta da roda, no tom do brilho dos botões. */}
         <svg
           viewBox="0 0 300 300"
           aria-hidden="true"
@@ -132,7 +129,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
             ))}
           </motion.g>
 
-          {/* Centro: anel pulsando só até o primeiro giro, para mostrar que basta tocar. */}
           {!showHint ? null : (
             <circle
               cx={center}
@@ -150,7 +146,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
             <circle cx={center + 7.5} cy={center + 6} r="3.6" />
           </g>
 
-          {/* Ponteiro fixo no topo: balança durante o giro, como a lingueta batendo nas divisões. */}
           <motion.polygon
             points={`${center - 11},0 ${center + 11},0 ${center},22`}
             className="fill-accent stroke-bg"
@@ -166,7 +161,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
         {isSpinning ? "Girando…" : result ? `Caiu em ${result.name}.` : ""}
       </p>
 
-      {/* O resultado só ocupa espaço depois que a roleta para. */}
       {result ? (
         <motion.div
           key={`${result.slug}-${rotation}`}
@@ -184,5 +178,5 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
         </motion.div>
       ) : null}
     </div>
-  );
+  )
 }

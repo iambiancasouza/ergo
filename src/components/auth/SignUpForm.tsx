@@ -1,20 +1,20 @@
-"use client";
+"use client"
 
-import { useActionState } from "react";
-import Link from "next/link";
+import { useActionState } from "react"
+import Link from "next/link"
 
-import { signUp, type AuthFormState } from "@/app/actions/auth";
-import { AuthField } from "@/components/auth/AuthField";
-import { primaryButton } from "@/components/auth/authStyles";
+import { signUp, type AuthFormState } from "@/app/actions/auth"
+import { AuthField } from "@/components/auth/AuthField"
+import { primaryButton } from "@/components/auth/authStyles"
 
 // Fuso lido no envio, e não na renderização, para o HTML do servidor e o do navegador serem iguais.
 function signUpWithTimezone(previous: AuthFormState, formData: FormData) {
-  formData.set("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone);
-  return signUp(previous, formData);
+  formData.set("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone)
+  return signUp(previous, formData)
 }
 
 export function SignUpForm() {
-  const [state, formAction, isPending] = useActionState<AuthFormState, FormData>(signUpWithTimezone, {});
+  const [state, formAction, isPending] = useActionState<AuthFormState, FormData>(signUpWithTimezone, {})
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-4">
@@ -64,5 +64,5 @@ export function SignUpForm() {
         </Link>
       </p>
     </form>
-  );
+  )
 }

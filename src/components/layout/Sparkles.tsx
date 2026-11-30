@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties } from "react"
 
 // [topo %, esquerda %, tamanho px, atraso s, duração s]. Fixos, sem sorteio: o HTML do servidor e o do navegador são iguais.
 const sparkles: [number, number, number, number, number][] = [
@@ -20,10 +20,9 @@ const sparkles: [number, number, number, number, number][] = [
   [89, 4, 2, 2.7, 5.3],
   [93, 80, 3, 0.9, 4.8],
   [97, 41, 2, 3.9, 5.5],
-];
+]
 
 // contained: presas ao elemento pai (que precisa de relative e isolate), em vez de fixas na tela.
-// Usado por painéis de fundo opaco que cobririam as estrelas do app (ex.: a folha da roleta).
 export function Sparkles({ contained = false }: { contained?: boolean }) {
   return (
     <div
@@ -47,5 +46,5 @@ export function Sparkles({ contained = false }: { contained?: boolean }) {
         />
       ))}
     </div>
-  );
+  )
 }

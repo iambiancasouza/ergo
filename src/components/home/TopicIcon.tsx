@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import type { JSX } from "react"
 
 // Símbolo de cada tema (pelo slug), desenhado numa área de 24×24 centrada em (0, 0).
 // Tema sem símbolo cai num ponto de interrogação.
@@ -14,7 +14,7 @@ function Text({ children, size = 13 }: { children: string; size?: number }) {
     >
       {children}
     </text>
-  );
+  )
 }
 
 function Strokes({ d }: { d: string }) {
@@ -28,7 +28,7 @@ function Strokes({ d }: { d: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-  );
+  )
 }
 
 const icons: Record<string, () => JSX.Element> = {
@@ -54,9 +54,9 @@ const icons: Record<string, () => JSX.Element> = {
       ))}
     </>
   ),
-};
+}
 
 export function TopicIcon({ slug }: { slug: string }) {
-  const Icon = icons[slug];
-  return Icon ? <Icon /> : <Text size={16}>?</Text>;
+  const Icon = icons[slug]
+  return Icon ? <Icon /> : <Text size={16}>?</Text>
 }

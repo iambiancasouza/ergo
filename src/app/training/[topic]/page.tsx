@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { Suspense } from "react"
 
-import { TrainingSession } from "@/components/training/TrainingSession";
-import { TrainingSkeleton } from "@/components/training/TrainingSkeleton";
-import { getProfile } from "@/services/profile.service";
-import { getTopicTraining } from "@/services/questions.service";
+import { TrainingSession } from "@/components/training/TrainingSession"
+import { TrainingSkeleton } from "@/components/training/TrainingSkeleton"
+import { getProfile } from "@/services/profile.service"
+import { getTopicTraining } from "@/services/questions.service"
 
-export const metadata: Metadata = { title: "Treino" };
+export const metadata: Metadata = { title: "Treino" }
 
 export default function TrainingTopicPage({ params, searchParams }: PageProps<"/training/[topic]">) {
   return (
@@ -15,19 +15,19 @@ export default function TrainingTopicPage({ params, searchParams }: PageProps<"/
     <Suspense fallback={<TrainingSkeleton />}>
       <TrainingLoader params={params} searchParams={searchParams} />
     </Suspense>
-  );
+  )
 }
 
 type LoaderProps = {
-  params: Promise<{ topic: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
+  params: Promise<{ topic: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
 
 async function TrainingLoader({ params, searchParams }: LoaderProps) {
-  const [{ topic }, { from }, profile] = await Promise.all([params, searchParams, getProfile()]);
-  const training = await getTopicTraining(topic, profile.timezone);
+  const [{ topic }, { from }, profile] = await Promise.all([params, searchParams, getProfile()])
+  const training = await getTopicTraining(topic, profile.timezone)
 
-  if (!training || training.questions.length === 0) notFound();
+  if (!training || training.questions.length === 0) notFound()
 
   return (
     <TrainingSession
@@ -38,5 +38,5 @@ async function TrainingLoader({ params, searchParams }: LoaderProps) {
       // ?from=home vem da roleta do Início: o × volta para lá. Qualquer outro valor é ignorado.
       startedAtHome={from === "home"}
     />
-  );
+  )
 }

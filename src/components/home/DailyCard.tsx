@@ -1,30 +1,29 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { primaryButton } from "@/components/auth/authStyles";
-import type { DailyMix, DailyMixKind } from "@/lib/dailyDescription";
+import { primaryButton } from "@/components/auth/authStyles"
+import type { DailyMix, DailyMixKind } from "@/lib/dailyDescription"
 
 type DailyCardProps = {
-  questionCount: number;
-  mix: DailyMix;
-  minutes: number;
-};
+  questionCount: number
+  mix: DailyMix
+  minutes: number
+}
 
 // Revisão em laranja (são questões que a pessoa errou), nova em lilás, repetida em cinza.
 const segmentColor: Record<DailyMixKind, string> = {
   review: "bg-danger",
   new: "bg-accent",
   repeat: "bg-fg-subtle",
-};
+}
 
 const countColor: Record<DailyMixKind, string> = {
   review: "text-danger",
   new: "text-accent",
   repeat: "text-fg",
-};
+}
 
 export function DailyCard({ questionCount, mix, minutes }: DailyCardProps) {
-  // Um pedaço por questão, na ordem do treino: revisões, novas, repetidas.
-  const segments = mix.parts.flatMap((part) => Array.from({ length: part.count }, () => part.kind));
+  const segments = mix.parts.flatMap((part) => Array.from({ length: part.count }, () => part.kind))
 
   return (
     <section className="glass flex flex-col rounded-3xl p-5">
@@ -58,5 +57,5 @@ export function DailyCard({ questionCount, mix, minutes }: DailyCardProps) {
         Começar · ~{minutes} min
       </Link>
     </section>
-  );
+  )
 }

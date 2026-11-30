@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
+import type { ReactNode } from "react"
+import Link from "next/link"
 
 type AuthCardProps = {
-  title: string;
-  subtitle: string;
-  children: ReactNode;
-};
+  title: string
+  subtitle: string
+  children: ReactNode
+}
 
 export function AuthCard({ title, subtitle, children }: AuthCardProps) {
   return (
@@ -37,7 +37,7 @@ export function AuthCard({ title, subtitle, children }: AuthCardProps) {
 
       {children}
     </section>
-  );
+  )
 }
 
 export function AuthDivider() {
@@ -49,5 +49,5 @@ export function AuthDivider() {
       </span>
       <span className="h-px flex-1 bg-white/12" />
     </div>
-  );
+  )
 }

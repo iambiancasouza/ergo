@@ -27,6 +27,14 @@
   --color-difficulty-medium: var(--color-accent);
   --color-difficulty-hard: color-mix(in srgb, var(--color-accent-deep) 65%, var(--color-accent));
 
+  /* Balões opacos, com a cor já misturada: a setinha (da mesma cor) encosta sem mostrar a borda. */
+  --color-surface-card: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg));
+  --color-bubble-base: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+  --color-bubble-accent: color-mix(in srgb, var(--color-accent) 14%, var(--color-bubble-base));
+  --color-bubble-neutral: color-mix(in srgb, white 8%, var(--color-bubble-base));
+  --color-bubble-danger: color-mix(in srgb, var(--color-danger) 10%, var(--color-bubble-base));
+  --color-bubble-success: color-mix(in srgb, var(--color-success) 11%, var(--color-bubble-base));
+
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -187,18 +195,37 @@ html[data-splash-seen] .splash-screen {
   }
 }
 
-/* Roleta, só até o primeiro giro: um anel sai do centro e some, mostrando que basta tocar. */
 .wheel-pulse {
   transform-box: fill-box;
   transform-origin: center;
   animation: wheel-pulse 1.8s ease-out infinite;
 }
 
-/* Com movimento reduzido, o anel de convite fica parado (ainda visível). */
 @media (prefers-reduced-motion: reduce) {
   .wheel-pulse {
     animation: none;
     opacity: 0.6;
+  }
+}
+
+/* Pode animar a transparência: o ::backdrop não é ancestral de nenhum vidro. */
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-sheet[open]::backdrop {
+    animation: wheel-sheet-backdrop-in 0.6s ease-out both;
+  }
+}
+
+/* Ao fechar, o fundo sai na hora: senão aparece uma faixa escura no topo enquanto o modal desce. */
+.wheel-sheet[open][data-closing]::backdrop {
+  animation: none;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+@keyframes wheel-sheet-backdrop-in {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0);
   }
 }
 

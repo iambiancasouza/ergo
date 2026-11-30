@@ -1,4 +1,4 @@
-import type { TrainingQuestion } from "@/types/training";
+import type { TrainingQuestion } from "@/types/training"
 
 // Só o contexto (enunciado e premissas). A pergunta fica junto das alternativas, no QuestionStep.
 export function QuestionCard({ question }: { question: TrainingQuestion }) {
@@ -18,5 +18,5 @@ export function QuestionCard({ question }: { question: TrainingQuestion }) {
         </ul>
       ) : null}
     </section>
-  );
+  )
 }

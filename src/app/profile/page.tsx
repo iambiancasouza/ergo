@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next"
 
-import { signOut } from "@/app/actions/auth";
-import { secondaryButton } from "@/components/auth/authStyles";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { signOut } from "@/app/actions/auth"
+import { secondaryButton } from "@/components/auth/authStyles"
+import { PageHeader } from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = { title: "Perfil" };
+export const metadata: Metadata = { title: "Perfil" }
 
 export default function ProfilePage() {
   return (
@@ -17,5 +17,5 @@ export default function ProfilePage() {
         </button>
       </form>
     </main>
-  );
+  )
 }

@@ -1,30 +1,30 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { formatDuration } from "@/lib/formatDuration";
+import { formatDuration } from "@/lib/formatDuration"
 
 type TrainingHeaderProps = {
-  title: string;
-  exitHref: string;
-  position: number;
+  title: string
+  exitHref: string
+  position: number
   /** Dificuldade de cada questão do treino, na ordem (o tamanho é o total). */
-  difficulties: number[];
-  elapsedMs: number;
-  targetSeconds: number;
-};
+  difficulties: number[]
+  elapsedMs: number
+  targetSeconds: number
+}
 
 // Tons de lilás (tokens do globals.css): verde e laranja já querem dizer acerto e erro.
 const difficultyColor: Record<number, string> = {
   1: "bg-difficulty-easy",
   2: "bg-difficulty-medium",
   3: "bg-difficulty-hard",
-};
+}
 
-const difficultyLabel: Record<number, string> = { 1: "fácil", 2: "média", 3: "difícil" };
+const difficultyLabel: Record<number, string> = { 1: "fácil", 2: "média", 3: "difícil" }
 
 export function TrainingHeader({ title, exitHref, position, difficulties, elapsedMs, targetSeconds }: TrainingHeaderProps) {
-  const isOverTarget = elapsedMs > targetSeconds * 1000;
-  const total = difficulties.length;
-  const currentLabel = difficultyLabel[difficulties[position - 1]];
+  const isOverTarget = elapsedMs > targetSeconds * 1000
+  const total = difficulties.length
+  const currentLabel = difficultyLabel[difficulties[position - 1]]
 
   return (
     <header className="flex flex-col gap-3">
@@ -65,7 +65,6 @@ export function TrainingHeader({ title, exitHref, position, difficulties, elapse
         </p>
       </div>
 
-      {/* Um pedaço por questão: os já alcançados ganham a cor da dificuldade da sua questão. */}
       <div
         role="progressbar"
         aria-label="Progresso do treino"
@@ -84,5 +83,5 @@ export function TrainingHeader({ title, exitHref, position, difficulties, elapse
         ))}
       </div>
     </header>
-  );
+  )
 }

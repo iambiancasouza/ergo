@@ -1,28 +1,28 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 
-import { splashSeenKey } from "@/lib/splash";
+import { splashSeenKey } from "@/lib/splash"
 
 // Precisa bater com o globals.css: 2 ciclos de 1,8 s + 0,4 s de saída.
-const splashDurationMs = 4000;
+const splashDurationMs = 4000
 
 export function SplashScreen() {
-  const [isDone, setIsDone] = useState(false);
+  const [isDone, setIsDone] = useState(false)
 
   useEffect(() => {
     // Já vista: o CSS mantém escondida, não há o que animar.
-    if (document.documentElement.dataset.splashSeen) return;
+    if (document.documentElement.dataset.splashSeen) return
 
     try {
-      sessionStorage.setItem(splashSeenKey, "1");
+      sessionStorage.setItem(splashSeenKey, "1")
     } catch {}
 
-    const timeout = setTimeout(() => setIsDone(true), splashDurationMs);
-    return () => clearTimeout(timeout);
-  }, []);
+    const timeout = setTimeout(() => setIsDone(true), splashDurationMs)
+    return () => clearTimeout(timeout)
+  }, [])
 
-  if (isDone) return null;
+  if (isDone) return null
 
   return (
     <div aria-hidden="true" className="splash-screen">
@@ -34,5 +34,5 @@ export function SplashScreen() {
         </svg>
       </div>
     </div>
-  );
+  )
 }

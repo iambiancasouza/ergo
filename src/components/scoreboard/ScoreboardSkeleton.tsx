@@ -1,4 +1,3 @@
-// Mesma grade da página: no tablet em diante, anel e "Onde focar" à esquerda, temas à direita.
 export function ScoreboardSkeleton() {
   return (
     <div aria-hidden="true" className="grid gap-5 md:grid-cols-2 md:items-start md:gap-6">
@@ -25,5 +24,5 @@ export function ScoreboardSkeleton() {
         </div>
       </div>
     </div>
-  );
+  )
 }

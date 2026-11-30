@@ -1,26 +1,26 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
-import { ChartIcon, HomeIcon, TrainIcon, UserIcon } from "@/components/layout/NavIcons";
+import { ChartIcon, HomeIcon, TrainIcon, UserIcon } from "@/components/layout/NavIcons"
 
 const routes = [
   { href: "/", label: "Início", Icon: HomeIcon },
   { href: "/training", label: "Treinar", Icon: TrainIcon },
   { href: "/scoreboard", label: "Placar", Icon: ChartIcon },
   { href: "/profile", label: "Perfil", Icon: UserIcon },
-];
+]
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (href === "/") return pathname === "/"
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export function Sidebar() {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
-  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null;
+  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null
 
   return (
     <nav
@@ -40,7 +40,7 @@ export function Sidebar() {
 
       <ul className="flex flex-col gap-1">
         {routes.map(({ href, label, Icon }) => {
-          const active = isActive(pathname, href);
+          const active = isActive(pathname, href)
           return (
             <li key={href}>
               <Link
@@ -56,9 +56,9 @@ export function Sidebar() {
                 {label}
               </Link>
             </li>
-          );
+          )
         })}
       </ul>
     </nav>
-  );
+  )
 }

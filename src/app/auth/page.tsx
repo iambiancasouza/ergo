@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from "next"
+import Link from "next/link"
 
-import { primaryButton, secondaryButton } from "@/components/auth/authStyles";
+import { primaryButton, secondaryButton } from "@/components/auth/authStyles"
 
-export const metadata: Metadata = { title: "Boas-vindas" };
+export const metadata: Metadata = { title: "Boas-vindas" }
 
 export default function WelcomePage() {
   return (
@@ -35,5 +35,5 @@ export default function WelcomePage() {
         </Link>
       </div>
     </main>
-  );
+  )
 }

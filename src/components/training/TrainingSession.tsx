@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import { QuestionStep } from "@/components/training/QuestionStep";
-import { TrainingSummary } from "@/components/training/TrainingSummary";
-import { useTrainingSession } from "@/hooks/useTrainingSession";
-import type { SessionTarget, TrainingQuestion } from "@/types/training";
+import { QuestionStep } from "@/components/training/QuestionStep"
+import { TrainingSummary } from "@/components/training/TrainingSummary"
+import { useTrainingSession } from "@/hooks/useTrainingSession"
+import type { SessionTarget, TrainingQuestion } from "@/types/training"
 
 type TrainingSessionProps = {
-  title: string;
-  target: SessionTarget;
-  questions: TrainingQuestion[];
-  targetSeconds: number;
+  title: string
+  target: SessionTarget
+  questions: TrainingQuestion[]
+  targetSeconds: number
   /** O treino por tema começou no Início (pela roleta), e não na lista de temas. */
-  startedAtHome?: boolean;
-};
+  startedAtHome?: boolean
+}
 
 // Sair volta para onde o treino começou: a lista de temas, ou o Início (treino do dia, revisão e roleta).
 function exitFor(target: SessionTarget, startedAtHome: boolean) {
   return target.kind === "topic" && !startedAtHome
     ? { href: "/training", label: "Voltar aos temas" }
-    : { href: "/", label: "Voltar ao início" };
+    : { href: "/", label: "Voltar ao início" }
 }
 
 export function TrainingSession({ title, target, questions, targetSeconds, startedAtHome = false }: TrainingSessionProps) {
-  const session = useTrainingSession(questions, target);
-  const exit = exitFor(target, startedAtHome);
+  const session = useTrainingSession(questions, target)
+  const exit = exitFor(target, startedAtHome)
 
   if (session.isFinished) {
     return (
@@ -34,7 +34,7 @@ export function TrainingSession({ title, target, questions, targetSeconds, start
         isRetrying={session.isFinishing}
         onRetry={session.retryFinish}
       />
-    );
+    )
   }
 
   return (
@@ -53,5 +53,5 @@ export function TrainingSession({ title, target, questions, targetSeconds, start
       onAnswer={session.recordAnswer}
       onNext={session.next}
     />
-  );
+  )
 }

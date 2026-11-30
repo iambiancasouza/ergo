@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { useEffect } from "react";
+import { useEffect } from "react"
 
 export function ServiceWorkerRegistration() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production") return;
-    if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") return
+    if (!("serviceWorker" in navigator)) return
 
     navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
-      console.error("Erro ao registrar o service worker:", error);
-    });
-  }, []);
+      console.error("Erro ao registrar o service worker:", error)
+    })
+  }, [])
 
-  return null;
+  return null
 }

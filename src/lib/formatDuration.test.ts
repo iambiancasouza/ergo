@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest"
 
-import { formatDuration } from "./formatDuration";
+import { formatDuration } from "./formatDuration"
 
 describe("formatDuration", () => {
   it.each([
@@ -12,10 +12,10 @@ describe("formatDuration", () => {
     [605_000, "10:05"],
     [3_600_000, "60:00"],
   ])("%i ms vira %s", (ms, expected) => {
-    expect(formatDuration(ms)).toBe(expected);
-  });
+    expect(formatDuration(ms)).toBe(expected)
+  })
 
   it("trata valores negativos como zero", () => {
-    expect(formatDuration(-500)).toBe("0:00");
-  });
-});
+    expect(formatDuration(-500)).toBe("0:00")
+  })
+})

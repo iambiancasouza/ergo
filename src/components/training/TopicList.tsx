@@ -1,15 +1,15 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { getTopics } from "@/services/topics.service";
+import { getTopics } from "@/services/topics.service"
 
-const grid = "grid gap-3 md:grid-cols-2 xl:grid-cols-3";
-const card = "glass flex min-h-20 items-center justify-between gap-4 rounded-3xl px-5 py-4";
+const grid = "grid gap-3 md:grid-cols-2 xl:grid-cols-3"
+const card = "glass flex min-h-20 items-center justify-between gap-4 rounded-3xl px-5 py-4"
 
 export async function TopicList() {
-  const topics = await getTopics();
+  const topics = await getTopics()
 
   if (topics.length === 0) {
-    return <p className="text-fg-muted">Nenhum tema disponível ainda.</p>;
+    return <p className="text-fg-muted">Nenhum tema disponível ainda.</p>
   }
 
   return (
@@ -44,7 +44,7 @@ export async function TopicList() {
         </li>
       ))}
     </ul>
-  );
+  )
 }
 
 export function TopicListSkeleton() {
@@ -59,5 +59,5 @@ export function TopicListSkeleton() {
         </li>
       ))}
     </ul>
-  );
+  )
 }

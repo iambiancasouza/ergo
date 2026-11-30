@@ -1,19 +1,19 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { primaryButton, secondaryButton } from "@/components/auth/authStyles";
-import type { TrainingAnswer } from "@/types/training";
+import { primaryButton, secondaryButton } from "@/components/auth/authStyles"
+import type { TrainingAnswer } from "@/types/training"
 
 type TrainingSummaryProps = {
-  topicName: string;
-  exit: { href: string; label: string };
-  answers: TrainingAnswer[];
-  isRetrying: boolean;
-  onRetry: () => void;
-};
+  topicName: string
+  exit: { href: string; label: string }
+  answers: TrainingAnswer[]
+  isRetrying: boolean
+  onRetry: () => void
+}
 
 // Só aparece quando, no fim, alguma resposta não foi salva; com tudo salvo, o treino vai para /result.
 export function TrainingSummary({ topicName, exit, answers, isRetrying, onRetry }: TrainingSummaryProps) {
-  const correct = answers.filter((answer) => answer.isCorrect).length;
+  const correct = answers.filter((answer) => answer.isCorrect).length
 
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-env(safe-area-inset-top))] w-full max-w-md flex-col justify-center gap-6 px-6 pb-[calc(3rem+env(safe-area-inset-bottom))]">
@@ -40,5 +40,5 @@ export function TrainingSummary({ topicName, exit, answers, isRetrying, onRetry 
         </Link>
       </div>
     </main>
-  );
+  )
 }

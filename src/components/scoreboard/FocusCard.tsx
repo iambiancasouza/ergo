@@ -1,19 +1,19 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { ProgressRing } from "@/components/ui/ProgressRing";
-import { formatDuration } from "@/lib/formatDuration";
-import type { ScoreboardTopic } from "@/services/stats.service";
+import { ProgressRing } from "@/components/ui/ProgressRing"
+import { formatDuration } from "@/lib/formatDuration"
+import type { ScoreboardTopic } from "@/services/stats.service"
 
 type FocusCardProps = {
-  topic: ScoreboardTopic;
-  targetSeconds: number;
-};
+  topic: ScoreboardTopic
+  targetSeconds: number
+}
 
 function detail(topic: ScoreboardTopic, targetSeconds: number): string {
   // Sem 5 respostas, o tema conta como 0% e vira o foco (regra do tema mais fraco).
-  if (topic.averageMs === null) return "Poucas respostas ainda";
-  const overTarget = topic.averageMs > targetSeconds * 1000;
-  return `${formatDuration(topic.averageMs)} por questão${overTarget ? " · acima da meta" : ""}`;
+  if (topic.averageMs === null) return "Poucas respostas ainda"
+  const overTarget = topic.averageMs > targetSeconds * 1000
+  return `${formatDuration(topic.averageMs)} por questão${overTarget ? " · acima da meta" : ""}`
 }
 
 // Borda, luz e halo do .glass (como os cartões do Treinar), com fundo laranja opaco: as estrelas não atravessam o cartão.
@@ -52,5 +52,5 @@ export function FocusCard({ topic, targetSeconds }: FocusCardProps) {
         <path d="M9 6l6 6-6 6" />
       </svg>
     </Link>
-  );
+  )
 }

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
+import type { Metadata } from "next"
+import { Suspense } from "react"
 
-import { PageHeader } from "@/components/layout/PageHeader";
-import { TopicList, TopicListSkeleton } from "@/components/training/TopicList";
+import { PageHeader } from "@/components/layout/PageHeader"
+import { TopicList, TopicListSkeleton } from "@/components/training/TopicList"
 
-export const metadata: Metadata = { title: "Treinar" };
+export const metadata: Metadata = { title: "Treinar" }
 
 export default function TrainingPage() {
   return (
@@ -15,5 +15,5 @@ export default function TrainingPage() {
         <TopicList />
       </Suspense>
     </main>
-  );
+  )
 }

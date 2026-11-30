@@ -1,11 +1,11 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
+import { Suspense } from "react"
+import type { Metadata } from "next"
 
-import { AuthCard, AuthDivider } from "@/components/auth/AuthCard";
-import { GoogleButton } from "@/components/auth/GoogleButton";
-import { AuthErrorNotice, LoginForm } from "@/components/auth/LoginForm";
+import { AuthCard, AuthDivider } from "@/components/auth/AuthCard"
+import { GoogleButton } from "@/components/auth/GoogleButton"
+import { AuthErrorNotice, LoginForm } from "@/components/auth/LoginForm"
 
-export const metadata: Metadata = { title: "Entrar" };
+export const metadata: Metadata = { title: "Entrar" }
 
 export default function LoginPage() {
   return (
@@ -21,5 +21,5 @@ export default function LoginPage() {
         <LoginForm />
       </AuthCard>
     </main>
-  );
+  )
 }

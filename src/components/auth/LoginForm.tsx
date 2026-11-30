@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { useActionState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useActionState } from "react"
+import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 
-import { signIn, type AuthFormState } from "@/app/actions/auth";
-import { AuthField } from "@/components/auth/AuthField";
-import { primaryButton } from "@/components/auth/authStyles";
+import { signIn, type AuthFormState } from "@/app/actions/auth"
+import { AuthField } from "@/components/auth/AuthField"
+import { primaryButton } from "@/components/auth/authStyles"
 
 export function LoginForm() {
-  const [state, formAction, isPending] = useActionState<AuthFormState, FormData>(signIn, {});
+  const [state, formAction, isPending] = useActionState<AuthFormState, FormData>(signIn, {})
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-4">
@@ -48,21 +48,21 @@ export function LoginForm() {
         </Link>
       </p>
     </form>
-  );
+  )
 }
 
 const errorMessages: Record<string, string> = {
   google: "Não foi possível entrar com o Google. Tente de novo.",
-};
+}
 
 export function AuthErrorNotice() {
-  const searchParams = useSearchParams();
-  const message = errorMessages[searchParams.get("erro") ?? ""];
-  if (!message) return null;
+  const searchParams = useSearchParams()
+  const message = errorMessages[searchParams.get("erro") ?? ""]
+  if (!message) return null
 
   return (
     <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
       {message}
     </p>
-  );
+  )
 }

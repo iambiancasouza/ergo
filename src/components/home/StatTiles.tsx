@@ -1,20 +1,19 @@
-import { formatDuration } from "@/lib/formatDuration";
+import { formatDuration } from "@/lib/formatDuration"
 
 type StatTilesProps = {
-  accuracy: number | null;
-  averageMs: number | null;
-  totalAnswered: number;
-};
+  accuracy: number | null
+  averageMs: number | null
+  totalAnswered: number
+}
 
 export function StatTiles({ accuracy, averageMs, totalAnswered }: StatTilesProps) {
   const tiles = [
     { value: accuracy === null ? "—" : `${accuracy}%`, label: "acertos · 7 dias" },
     { value: averageMs === null ? "—" : formatDuration(averageMs), label: "por questão · 7 dias" },
     { value: String(totalAnswered), label: "resolvidas" },
-  ];
+  ]
 
   return (
-    // Do tablet em diante, os números crescem até a altura do cartão ao lado: rótulo em cima, número grande embaixo.
     <ul className="grid grid-cols-3 gap-3 md:flex-1">
       {tiles.map((tile) => (
         <li
@@ -28,5 +27,5 @@ export function StatTiles({ accuracy, averageMs, totalAnswered }: StatTilesProps
         </li>
       ))}
     </ul>
-  );
+  )
 }

@@ -1,18 +1,17 @@
 export function HomeSkeleton() {
   return (
     <div aria-hidden="true" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <span className="h-4 w-40 animate-pulse rounded-full bg-white/10" />
-        <span className="h-8 w-48 animate-pulse rounded-full bg-white/10" />
+      <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <span className="h-4 w-40 animate-pulse rounded-full bg-white/10" />
+          <span className="h-8 w-48 animate-pulse rounded-full bg-white/10" />
+        </div>
+        <span className="size-11 animate-pulse rounded-full bg-white/10" />
       </div>
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        <div className="flex flex-col gap-3 md:col-span-2 md:max-w-[calc(50%-0.75rem)]">
-          <span className="h-4 w-44 animate-pulse rounded-full bg-white/10" />
-          <div className="grid grid-cols-7 gap-1.5">
-            {Array.from({ length: 7 }, (_, index) => (
-              <span key={index} className="mx-auto mt-5 size-9.5 rounded-full border border-white/10" />
-            ))}
-          </div>
+        <div className="flex items-center gap-3.5 md:col-span-2 md:max-w-[calc(50%-0.75rem)]">
+          <span className="h-22.5 w-21 shrink-0 animate-pulse rounded-full bg-white/10" />
+          <span className="h-16 flex-1 rounded-[20px] border border-white/10" />
         </div>
         <div className="glass flex flex-col gap-3 rounded-3xl p-5">
           <span className="h-6 w-40 animate-pulse rounded-full bg-white/10" />
@@ -30,5 +29,5 @@ export function HomeSkeleton() {
         </div>
       </div>
     </div>
-  );
+  )
 }

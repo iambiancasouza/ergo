@@ -1,17 +1,17 @@
-import type { QuestionFile } from "@/lib/questionSchema";
+import type { QuestionFile } from "@/lib/questionSchema"
 
 function literal(value: string): string {
-  return `'${value.replaceAll("'", "''")}'`;
+  return `'${value.replaceAll("'", "''")}'`
 }
 
 function textArray(values: readonly string[]): string {
-  return `array[${values.map(literal).join(", ")}]::text[]`;
+  return `array[${values.map(literal).join(", ")}]::text[]`
 }
 
 export function buildSeedSql(files: readonly QuestionFile[]): string {
   const topicRows = files.map(
     ({ topic }) => `  (${literal(topic.slug)}, ${literal(topic.name)}, ${topic.sort_order})`,
-  );
+  )
 
   const questionRows = files.flatMap(({ topic, questions }) =>
     questions.map((question) => {
@@ -25,12 +25,12 @@ export function buildSeedSql(files: readonly QuestionFile[]): string {
         question.correct_index,
         literal(question.explanation),
         question.difficulty,
-      ];
-      return `  (${values.join(", ")})`;
+      ]
+      return `  (${values.join(", ")})`
     }),
-  );
+  )
 
-  const questionIds = files.flatMap(({ questions }) => questions.map(({ id }) => literal(id)));
+  const questionIds = files.flatMap(({ questions }) => questions.map(({ id }) => literal(id)))
 
   return `-- Gerado por \`bun run seed\` a partir de content/questions/. Não edite à mão.
 
@@ -62,5 +62,5 @@ on conflict (id) do update set
 -- Questões que saíram dos arquivos não podem ser apagadas (as respostas apontam para elas): ficam inativas.
 update public.questions set active = false
 where active and id not in (${questionIds.join(", ")});
-`;
+`
 }

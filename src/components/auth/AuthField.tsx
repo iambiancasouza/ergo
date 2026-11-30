@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import { useState, type InputHTMLAttributes } from "react";
+import { useState, type InputHTMLAttributes } from "react"
 
-import { inputClass } from "@/components/auth/authStyles";
+import { inputClass } from "@/components/auth/authStyles"
 
 type AuthFieldProps = InputHTMLAttributes<HTMLInputElement> & {
-  name: string;
-  label: string;
-  error?: string;
-};
+  name: string
+  label: string
+  error?: string
+}
 
 export function AuthField({ name, label, error, type, ...inputProps }: AuthFieldProps) {
-  const [showPassword, setShowPassword] = useState(false);
-  const isPassword = type === "password";
-  const errorId = `${name}Error`;
+  const [showPassword, setShowPassword] = useState(false)
+  const isPassword = type === "password"
+  const errorId = `${name}Error`
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -48,7 +48,7 @@ export function AuthField({ name, label, error, type, ...inputProps }: AuthField
         </p>
       ) : null}
     </div>
-  );
+  )
 }
 
 function EyeIcon({ crossed }: { crossed: boolean }) {
@@ -68,5 +68,5 @@ function EyeIcon({ crossed }: { crossed: boolean }) {
       <circle cx="12" cy="12" r="3" />
       {crossed ? <path d="M4 4l16 16" /> : null}
     </svg>
-  );
+  )
 }

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next"
 
-import { AuthCard, AuthDivider } from "@/components/auth/AuthCard";
-import { GoogleButton } from "@/components/auth/GoogleButton";
-import { SignUpForm } from "@/components/auth/SignUpForm";
+import { AuthCard, AuthDivider } from "@/components/auth/AuthCard"
+import { GoogleButton } from "@/components/auth/GoogleButton"
+import { SignUpForm } from "@/components/auth/SignUpForm"
 
-export const metadata: Metadata = { title: "Criar conta" };
+export const metadata: Metadata = { title: "Criar conta" }
 
 export default function SignUpPage() {
   return (
@@ -15,5 +15,5 @@ export default function SignUpPage() {
         <SignUpForm />
       </AuthCard>
     </main>
-  );
+  )
 }

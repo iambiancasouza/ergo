@@ -1,44 +1,44 @@
-import { ProgressRing } from "@/components/ui/ProgressRing";
-import { sparklinePoints } from "@/lib/sparkline";
-import type { AccuracyChange, WeekAccuracy } from "@/lib/stats";
+import { ProgressRing } from "@/components/ui/ProgressRing"
+import { sparklinePoints } from "@/lib/sparkline"
+import type { AccuracyChange, WeekAccuracy } from "@/lib/stats"
 
 type AccuracyCardProps = {
   /** % de acerto nos últimos 7 dias; null sem respostas. */
-  accuracy: number | null;
-  weeks: WeekAccuracy[];
-  change: AccuracyChange | null;
-};
+  accuracy: number | null
+  weeks: WeekAccuracy[]
+  change: AccuracyChange | null
+}
 
 // Caixa do desenho da linha. Ela estica até a largura do cartão: os pontos e rótulos vão por cima,
 // em HTML e em %, para não esticarem junto (um círculo esticado vira oval).
-const chart = { width: 320, height: 88, padding: 22 };
+const chart = { width: 320, height: 88, padding: 22 }
 
 // "2026-10-05" → "5/10"
 function shortDay(dayKey: string): string {
-  return `${Number(dayKey.slice(8))}/${Number(dayKey.slice(5, 7))}`;
+  return `${Number(dayKey.slice(8))}/${Number(dayKey.slice(5, 7))}`
 }
 
 function ChangeText({ change }: { change: AccuracyChange }) {
-  const span = `em ${change.weeks} semanas`;
-  if (change.points > 0) return <p className="text-sm font-medium text-success">+{change.points} pts {span}</p>;
+  const span = `em ${change.weeks} semanas`
+  if (change.points > 0) return <p className="text-sm font-medium text-success">+{change.points} pts {span}</p>
   // Queda em cinza, não em laranja: a linha já mostra, sem tom de bronca.
-  if (change.points < 0) return <p className="text-sm font-medium text-fg-muted">−{-change.points} pts {span}</p>;
-  return <p className="text-sm font-medium text-fg-muted">Estável {span}</p>;
+  if (change.points < 0) return <p className="text-sm font-medium text-fg-muted">−{-change.points} pts {span}</p>
+  return <p className="text-sm font-medium text-fg-muted">Estável {span}</p>
 }
 
 function WeeksLine({ weeks }: { weeks: WeekAccuracy[] }) {
   const points = sparklinePoints(
     weeks.map((week) => week.accuracy),
     chart,
-  );
-  const line = points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.y}`).join(" ");
-  const first = points[0];
-  const last = points[points.length - 1];
-  const area = `${line} L${last.x} ${chart.height} L${first.x} ${chart.height} Z`;
-  const toLeft = (x: number) => `${(x / chart.width) * 100}%`;
-  const toTop = (y: number) => `${(y / chart.height) * 100}%`;
+  )
+  const line = points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.y}`).join(" ")
+  const first = points[0]
+  const last = points[points.length - 1]
+  const area = `${line} L${last.x} ${chart.height} L${first.x} ${chart.height} Z`
+  const toLeft = (x: number) => `${(x / chart.width) * 100}%`
+  const toTop = (y: number) => `${(y / chart.height) * 100}%`
   // Só aparece com 2 ou mais semanas com respostas: sempre há mais de uma semana.
-  const step = (chart.width - 2 * chart.padding) / (weeks.length - 1);
+  const step = (chart.width - 2 * chart.padding) / (weeks.length - 1)
 
   return (
     <div className="flex w-full flex-col gap-2">
@@ -72,7 +72,7 @@ function WeeksLine({ weeks }: { weeks: WeekAccuracy[] }) {
           />
         </svg>
         {points.map((point) => {
-          const isCurrent = weeks[point.index].isCurrent;
+          const isCurrent = weeks[point.index].isCurrent
           return (
             <span
               key={point.index}
@@ -81,11 +81,10 @@ function WeeksLine({ weeks }: { weeks: WeekAccuracy[] }) {
               }`}
               style={{ left: toLeft(point.x), top: toTop(point.y) }}
             />
-          );
+          )
         })}
       </div>
 
-      {/* Um rótulo embaixo de cada semana, na mesma posição horizontal do ponto. */}
       <div aria-hidden="true" className="relative h-8 w-full">
         {weeks.map((week, index) => (
           <span
@@ -103,11 +102,11 @@ function WeeksLine({ weeks }: { weeks: WeekAccuracy[] }) {
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 export function AccuracyCard({ accuracy, weeks, change }: AccuracyCardProps) {
-  const weeksWithData = weeks.filter((week) => week.accuracy !== null).length;
+  const weeksWithData = weeks.filter((week) => week.accuracy !== null).length
 
   return (
     <section className="glass flex flex-col items-center rounded-[28px] px-5 pt-6 pb-5">
@@ -137,5 +136,5 @@ export function AccuracyCard({ accuracy, weeks, change }: AccuracyCardProps) {
         )}
       </div>
     </section>
-  );
+  )
 }

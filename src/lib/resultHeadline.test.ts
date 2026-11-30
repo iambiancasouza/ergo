@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest"
 
-import { resultHeadline } from "./resultHeadline";
+import { resultHeadline } from "./resultHeadline"
 
 describe("resultHeadline", () => {
   it.each([
@@ -12,6 +12,6 @@ describe("resultHeadline", () => {
     [39, "Hora de revisar"],
     [0, "Hora de revisar"],
   ])("%i%% → %s", (percent, expected) => {
-    expect(resultHeadline(percent)).toBe(expected);
-  });
-});
+    expect(resultHeadline(percent)).toBe(expected)
+  })
+})

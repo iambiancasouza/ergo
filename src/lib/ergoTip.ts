@@ -1,0 +1,75 @@
+// As expressões do Ergo: cada uma é um arquivo em public/ergoAvatar/<expressão>.svg.
+export type ErgoExpression =
+  | "acenando"
+  | "comemorando"
+  | "confuso"
+  | "desanimado"
+  | "dormindo"
+  | "focado"
+  | "pensando"
+  | "surpreso"
+
+/** A frase em pedaços: os marcados com highlight aparecem em destaque (os dias da sequência). */
+type TipPart = { text: string; highlight?: boolean }
+
+export type ErgoTip = {
+  expression: ErgoExpression
+  parts: TipPart[]
+}
+
+type TipInput = {
+  totalAnswered: number
+  trainedToday: boolean
+  /** Dias seguidos com treino, contando a partir de hoje ou de ontem (0 = não treinou ontem nem hoje). */
+  streak: number
+  reviewCount: number
+  /** Tema mais fraco, só quando ele é de fato o foco das novas (mesma regra da legenda do treino do dia). */
+  focusTopicName: string | null
+}
+
+function streakPart(streak: number): TipPart {
+  return { text: streak === 1 ? "1 dia seguido" : `${streak} dias seguidos`, highlight: true }
+}
+
+/** O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha. Com sequência, ele sempre fala dos dias. */
+export function pickErgoTip({ totalAnswered, trainedToday, streak, reviewCount, focusTopicName }: TipInput): ErgoTip {
+  if (trainedToday) {
+    return {
+      expression: "comemorando",
+      parts:
+        streak > 1
+          ? [{ text: "Treino de hoje feito! São " }, streakPart(streak), { text: "." }]
+          : [{ text: "Treino de hoje feito! Sua sequência começou: " }, { text: "1 dia", highlight: true }, { text: "." }],
+    }
+  }
+
+  if (totalAnswered === 0) {
+    return { expression: "acenando", parts: [{ text: "Seu primeiro treino já está montado. Bora começar?" }] }
+  }
+
+  // Sem treino ontem nem hoje: pelo menos 2 dias parado.
+  if (streak === 0) {
+    return { expression: "dormindo", parts: [{ text: "Zzz… faz um tempinho. Me acorda com uma questão?" }] }
+  }
+
+  // Daqui em diante, treinou ontem e ainda não hoje: a sequência está esperando.
+  if (reviewCount > 0) {
+    const errors = reviewCount === 1 ? "1 erro seu volta" : `${reviewCount} erros seus voltam`
+    return {
+      expression: "acenando",
+      parts: [{ text: "Oi de novo! " }, streakPart(streak), { text: ` até aqui. Hoje ${errors}, bora?` }],
+    }
+  }
+
+  if (focusTopicName) {
+    return {
+      expression: "focado",
+      parts: [streakPart(streak), { text: `! Hoje o foco é ${focusTopicName}, seu tema mais fraco.` }],
+    }
+  }
+
+  return {
+    expression: "acenando",
+    parts: [{ text: "Oi de novo! " }, streakPart(streak), { text: " até aqui. Bora manter?" }],
+  }
+}

@@ -1,1 +1,1 @@
-export const splashSeenKey = "ergo:splashSeen";
+export const splashSeenKey = "ergo:splashSeen"

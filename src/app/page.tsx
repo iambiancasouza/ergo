@@ -1,16 +1,18 @@
-import { Suspense } from "react";
+import { Suspense } from "react"
 
-import { DailyCard } from "@/components/home/DailyCard";
-import { HomeSkeleton } from "@/components/home/HomeSkeleton";
-import { StatTiles } from "@/components/home/StatTiles";
-import { WeekStrip } from "@/components/home/WeekStrip";
-import { WheelSheet } from "@/components/home/WheelSheet";
-import { describeDailyMix } from "@/lib/dailyDescription";
-import { formatLongDate } from "@/lib/dayKey";
-import { getDailyTraining } from "@/services/daily.service";
-import { getProfile } from "@/services/profile.service";
-import { getHomeStats } from "@/services/stats.service";
-import { getTopics } from "@/services/topics.service";
+import { DailyCard } from "@/components/home/DailyCard"
+import { ErgoGreeting } from "@/components/home/ErgoGreeting"
+import { HomeSkeleton } from "@/components/home/HomeSkeleton"
+import { StatTiles } from "@/components/home/StatTiles"
+import { StreakFlame } from "@/components/home/StreakFlame"
+import { WheelSheet } from "@/components/home/WheelSheet"
+import { describeDailyMix } from "@/lib/dailyDescription"
+import { dayKeyIn, formatLongDate } from "@/lib/dayKey"
+import { pickErgoTip } from "@/lib/ergoTip"
+import { getDailyTraining } from "@/services/daily.service"
+import { getProfile } from "@/services/profile.service"
+import { getHomeStats } from "@/services/stats.service"
+import { getTopics } from "@/services/topics.service"
 
 export default function Home() {
   return (
@@ -20,37 +22,46 @@ export default function Home() {
         <HomeContent />
       </Suspense>
     </main>
-  );
+  )
 }
 
 async function HomeContent() {
-  const profile = await getProfile();
+  const profile = await getProfile()
   const [{ questions, plan, weakestTopicName }, topics, stats] = await Promise.all([
     getDailyTraining(profile.timezone),
     getTopics(),
     getHomeStats(profile.timezone),
-  ]);
-  const firstName = profile.displayName?.split(" ")[0];
+  ])
+  const firstName = profile.displayName?.split(" ")[0]
+  const today = dayKeyIn(new Date(), profile.timezone)
+  const mix = describeDailyMix({ ...plan, weakestTopicName })
+  const tip = pickErgoTip({
+    totalAnswered: stats.totalAnswered,
+    trainedToday: stats.trainedToday,
+    streak: stats.streak,
+    reviewCount: plan.reviewCount,
+    focusTopicName: mix.focusTopicName,
+  })
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <p className="text-fg-muted">{formatLongDate(new Date(), profile.timezone)}</p>
-        <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{firstName ? `Olá, ${firstName}` : "Olá!"}</h1>
+      <header className="flex items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="text-fg-muted">{formatLongDate(new Date(), profile.timezone)}</p>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{firstName ? `Olá, ${firstName}` : "Olá!"}</h1>
+        </div>
+        <StreakFlame streak={stats.streak} trainedToday={stats.trainedToday} today={today} />
       </header>
 
-      {/* Celular: uma coluna (semana, treino do dia, "Sortear um tema", números; a ordem do botão vem
-          do WheelSheet). Tablet e notebook: a semana em cima (na largura de uma coluna, junto da
-          saudação) e, embaixo, o treino do dia e o bloco números + roleta lado a lado, com a mesma altura. */}
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
         <div className="md:col-span-2 md:max-w-[calc(50%-0.75rem)]">
-          <WeekStrip week={stats.week} streak={stats.streak} trainedToday={stats.trainedToday} />
+          <ErgoGreeting tip={tip} />
         </div>
 
         {questions.length > 0 ? (
           <DailyCard
             questionCount={questions.length}
-            mix={describeDailyMix({ ...plan, weakestTopicName })}
+            mix={mix}
             minutes={Math.max(1, Math.round((questions.length * profile.targetSeconds) / 60))}
           />
         ) : null}
@@ -61,5 +72,5 @@ async function HomeContent() {
         </div>
       </div>
     </div>
-  );
+  )
 }

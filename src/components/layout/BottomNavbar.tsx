@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import { useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useState, type CSSProperties, type MouseEvent, type ReactNode } from "react"
 import {
   motion,
   useAnimate,
   type Transition,
   type Variants,
-} from "framer-motion";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+} from "framer-motion"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 type AnimatedIconProps = {
-  play: boolean;
-  strokeWidth: number;
-  className: string;
-};
+  play: boolean
+  strokeWidth: number
+  className: string
+}
 
 // Escala e rotação em volta da própria parte do ícone, não do SVG inteiro.
-const ownCenter = { transformBox: "fill-box", transformOrigin: "center" } as const;
-const ownBottom = { transformBox: "fill-box", transformOrigin: "bottom" } as const;
+const ownCenter = { transformBox: "fill-box", transformOrigin: "center" } as const
+const ownBottom = { transformBox: "fill-box", transformOrigin: "bottom" } as const
 
 function IconSvg({ play, strokeWidth, className, children, ...motionProps }: AnimatedIconProps & {
-  children: ReactNode;
-  variants?: Variants;
-  style?: CSSProperties;
+  children: ReactNode
+  variants?: Variants
+  style?: CSSProperties
 }) {
   return (
     <motion.svg
@@ -43,7 +43,7 @@ function IconSvg({ play, strokeWidth, className, children, ...motionProps }: Ani
     >
       {children}
     </motion.svg>
-  );
+  )
 }
 
 const homeVariants: Variants = {
@@ -54,14 +54,14 @@ const homeVariants: Variants = {
     scaleY: [1, 0.82, 1.1, 1],
     transition: { duration: 0.55, times: [0, 0.25, 0.6, 1], ease: "easeOut" },
   },
-};
+}
 
 function HomeIcon(props: AnimatedIconProps) {
   return (
     <IconSvg {...props} variants={homeVariants} style={ownBottom}>
       <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
     </IconSvg>
-  );
+  )
 }
 
 const dotVariants: Variants = {
@@ -70,7 +70,7 @@ const dotVariants: Variants = {
     scale: [1, 0.3, 1.4, 1],
     transition: { duration: 0.5, delay: index * 0.08, times: [0, 0.3, 0.65, 1], ease: "easeOut" },
   }),
-};
+}
 
 function TrainIcon(props: AnimatedIconProps) {
   return (
@@ -83,7 +83,7 @@ function TrainIcon(props: AnimatedIconProps) {
         <motion.circle key={index} {...dot} r="2.5" custom={index} variants={dotVariants} style={ownCenter} />
       ))}
     </IconSvg>
-  );
+  )
 }
 
 const barVariants: Variants = {
@@ -92,7 +92,7 @@ const barVariants: Variants = {
     scaleY: [1, 0.2, 1.15, 1],
     transition: { duration: 0.55, delay: index * 0.07, times: [0, 0.25, 0.65, 1], ease: "easeOut" },
   }),
-};
+}
 
 function ChartIcon(props: AnimatedIconProps) {
   return (
@@ -101,17 +101,17 @@ function ChartIcon(props: AnimatedIconProps) {
         <motion.path key={d} d={d} custom={index} variants={barVariants} style={ownBottom} />
       ))}
     </IconSvg>
-  );
+  )
 }
 
 const userVariants: Variants = {
   idle: { rotate: 0, transition: { duration: 0.2 } },
   pop: { rotate: [0, -10, 7, -3, 0], transition: { duration: 0.6, ease: "easeInOut" } },
-};
+}
 const headVariants: Variants = {
   idle: { y: 0, transition: { duration: 0.2 } },
   pop: { y: [0, -2.5, 0.5, 0], transition: { duration: 0.45, ease: "easeOut" } },
-};
+}
 
 function UserIcon(props: AnimatedIconProps) {
   return (
@@ -119,7 +119,7 @@ function UserIcon(props: AnimatedIconProps) {
       <motion.circle cx="12" cy="8.5" r="3.5" variants={headVariants} />
       <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
     </IconSvg>
-  );
+  )
 }
 
 const routes = [
@@ -127,20 +127,20 @@ const routes = [
   { href: "/training", label: "Treinar", Icon: TrainIcon },
   { href: "/scoreboard", label: "Placar", Icon: ChartIcon },
   { href: "/profile", label: "Perfil", Icon: UserIcon },
-];
+]
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (href === "/") return pathname === "/"
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-const travelTransition: Transition = { type: "spring", stiffness: 380, damping: 26, mass: 0.9 };
+const travelTransition: Transition = { type: "spring", stiffness: 380, damping: 26, mass: 0.9 }
 
 // Mesma quantidade de sombras nos dois estados, para o Framer Motion conseguir interpolar.
 const lensShadow =
-  "inset 0 1px 1px rgba(255,255,255,0.55), inset 2px 0 4px rgba(240,120,200,0.28), inset -2px 0 4px rgba(110,200,255,0.28), 0 10px 26px rgba(0,0,0,0.35)";
+  "inset 0 1px 1px rgba(255,255,255,0.55), inset 2px 0 4px rgba(240,120,200,0.28), inset -2px 0 4px rgba(110,200,255,0.28), 0 10px 26px rgba(0,0,0,0.35)"
 const pillShadow =
-  "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 rgba(240,120,200,0), inset 0 0 0 rgba(110,200,255,0), 0 0 18px rgba(184,166,240,0.16)";
+  "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 rgba(240,120,200,0), inset 0 0 0 rgba(110,200,255,0), 0 0 18px rgba(184,166,240,0.16)"
 
 const pillState = {
   scaleX: 1,
@@ -148,7 +148,7 @@ const pillState = {
   backgroundColor: "rgba(8,7,12,0.55)",
   borderColor: "rgba(255,255,255,0.10)",
   boxShadow: pillShadow,
-};
+}
 
 const lensKeyframes = {
   scaleX: [1.5, 1.42, 1],
@@ -156,42 +156,42 @@ const lensKeyframes = {
   backgroundColor: ["rgba(255,255,255,0.10)", "rgba(255,255,255,0.08)", pillState.backgroundColor],
   borderColor: ["rgba(255,255,255,0.50)", "rgba(255,255,255,0.40)", pillState.borderColor],
   boxShadow: [lensShadow, lensShadow, pillShadow],
-};
+}
 
-const lensTiming: Transition = { duration: 0.7, times: [0, 0.55, 1], ease: [0.22, 1, 0.36, 1] };
+const lensTiming: Transition = { duration: 0.7, times: [0, 0.55, 1], ease: [0.22, 1, 0.36, 1] }
 
 export function BottomNavbar() {
-  const pathname = usePathname();
-  const [barScope, animateBar] = useAnimate<HTMLDivElement>();
+  const pathname = usePathname()
+  const [barScope, animateBar] = useAnimate<HTMLDivElement>()
 
   // A animação começa no toque, antes de a URL mudar.
-  const [pendingHref, setPendingHref] = useState<string | null>(null);
-  const [lastPathname, setLastPathname] = useState(pathname);
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
+  const [lastPathname, setLastPathname] = useState(pathname)
   if (pathname !== lastPathname) {
-    setLastPathname(pathname);
-    setPendingHref(null);
+    setLastPathname(pathname)
+    setPendingHref(null)
   }
 
-  const [lensEnabled, setLensEnabled] = useState(false);
+  const [lensEnabled, setLensEnabled] = useState(false)
 
-  const currentPath = pendingHref ?? pathname;
+  const currentPath = pendingHref ?? pathname
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
     // Ctrl/Cmd/Shift + clique abre em outra aba: a barra não muda aqui.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    if (isActive(currentPath, href)) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+    if (isActive(currentPath, href)) return
 
-    setPendingHref(href);
+    setPendingHref(href)
 
-    setLensEnabled(true);
+    setLensEnabled(true)
     void animateBar(
       barScope.current,
       { scaleX: [1, 1.035, 1], scaleY: [1, 1.03, 1] },
       { duration: 0.6, ease: "easeOut" },
-    );
+    )
   }
 
-  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null;
+  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null
 
   return (
     <div
@@ -204,7 +204,7 @@ export function BottomNavbar() {
         className="pointer-events-auto flex items-center justify-around rounded-full border border-white/15 px-2 py-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] min-[360px]:px-4"
       >
         {routes.map(({ href, label, Icon }) => {
-          const active = isActive(currentPath, href);
+          const active = isActive(currentPath, href)
           return (
             <Link
               key={href}
@@ -259,9 +259,9 @@ export function BottomNavbar() {
                 {label}
               </span>
             </Link>
-          );
+          )
         })}
       </nav>
     </div>
-  );
+  )
 }
