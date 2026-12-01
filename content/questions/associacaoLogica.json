@@ -311,6 +311,518 @@
       ],
       "correct_index": 4,
       "explanation": "Tânia é piloto. Rui não é piloto nem chef, e também não é médico, já que é vizinho de quem é médico: então é pintor. Sueli é médica ou pintora: fica médica. Sobra chef para Ulisses."
+    },
+    {
+      "id": "assoc-16",
+      "difficulty": 1,
+      "statement": "Caio, Davi e Enzo usam camisas de cores diferentes: azul, preta e verde.",
+      "prompt": "Quem usa a camisa azul?",
+      "options": [
+        "Enzo",
+        "Davi ou Enzo",
+        "Caio",
+        "Davi",
+        "Não é possível determinar"
+      ],
+      "correct_index": 0,
+      "explanation": "Caio não usa azul nem verde, então usa preta. Davi não usa azul, então usa verde. Sobra a azul para Enzo.",
+      "premises": [
+        "Caio não usa azul nem verde.",
+        "Davi não usa azul."
+      ]
+    },
+    {
+      "id": "assoc-17",
+      "difficulty": 2,
+      "statement": "Ana, Bel, Cid e Dan sentam-se em quatro cadeiras numeradas de 1 a 4, da esquerda para a direita.",
+      "prompt": "Quem está na cadeira 4?",
+      "options": [
+        "Bel",
+        "Não é possível determinar",
+        "Cid",
+        "Ana",
+        "Dan"
+      ],
+      "correct_index": 3,
+      "explanation": "Dan e Ana ficam em cadeiras vizinhas, com Ana à direita. Com Cid na 2, as únicas cadeiras livres vizinhas são a 3 e a 4: Dan na 3 e Ana na 4. Bel fica na 1, uma ponta.",
+      "premises": [
+        "Bel está em uma das pontas.",
+        "Ana está imediatamente à direita de Dan.",
+        "Cid está na cadeira 2."
+      ]
+    },
+    {
+      "id": "assoc-18",
+      "difficulty": 2,
+      "statement": "Gabi, Hugo, Íris e Jonas são irmãos e têm 8, 11, 14 e 17 anos, não necessariamente nessa ordem.",
+      "prompt": "Quantos anos tem Íris?",
+      "options": [
+        "14",
+        "Não é possível determinar",
+        "17",
+        "11",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "A ordem é Gabi > Íris > Hugo. Jonas não tem 17, então Gabi tem 17. Hugo não tem 8 e é mais novo que Íris: Hugo tem 11, Íris tem 14 e Jonas, 8.",
+      "premises": [
+        "Gabi é mais velha que Íris.",
+        "Hugo é mais novo que Íris.",
+        "Jonas não tem 17 anos.",
+        "Hugo não tem 8 anos."
+      ]
+    },
+    {
+      "id": "assoc-19",
+      "difficulty": 2,
+      "statement": "Lúcia, Mário e Neusa moram em Salvador, Curitiba e Manaus, um em cada cidade, e cada um viaja de um jeito diferente: de avião, de ônibus ou de carro.",
+      "prompt": "Como Lúcia viaja?",
+      "options": [
+        "De carro",
+        "De avião",
+        "De ônibus",
+        "Não é possível determinar",
+        "De avião ou de ônibus"
+      ],
+      "correct_index": 2,
+      "explanation": "Lúcia mora em Salvador. Mário viaja de carro, então não mora em Manaus (lá se viaja de avião): mora em Curitiba. Neusa fica em Manaus e viaja de avião. Sobra o ônibus para Lúcia.",
+      "premises": [
+        "Quem mora em Manaus viaja de avião.",
+        "Lúcia não mora em Manaus nem em Curitiba.",
+        "Mário viaja de carro."
+      ]
+    },
+    {
+      "id": "assoc-20",
+      "difficulty": 3,
+      "statement": "Otávio, Paula, Quênia e Raul são dentista, pintor(a), juiz(a) e chef, um de cada, e moram em Belém, Natal, Recife e Goiânia, um em cada cidade.",
+      "prompt": "Onde mora o chef?",
+      "options": [
+        "Não é possível determinar",
+        "Natal",
+        "Goiânia",
+        "Belém",
+        "Recife"
+      ],
+      "correct_index": 3,
+      "explanation": "Otávio é chef, então Raul (nem juiz nem dentista) é pintor e mora em Goiânia. Paula não é juíza: é dentista, em Natal. Quênia é juíza, em Recife. Sobra Belém para Otávio, o chef.",
+      "premises": [
+        "Otávio é chef.",
+        "Paula mora em Natal e não é juíza.",
+        "Quem é juiz mora em Recife.",
+        "Raul não é juiz nem dentista.",
+        "Quem é pintor mora em Goiânia."
+      ]
+    },
+    {
+      "id": "assoc-21",
+      "difficulty": 1,
+      "statement": "Rita, Sol e Téo escolheram sobremesas diferentes: pudim, sorvete e bolo.",
+      "prompt": "Quem escolheu o pudim?",
+      "options": [
+        "Téo",
+        "Não é possível determinar",
+        "Sol",
+        "Rita",
+        "Rita ou Téo"
+      ],
+      "correct_index": 0,
+      "explanation": "Sol escolheu bolo. Rita não escolheu pudim, então ficou com o sorvete. Sobra o pudim para Téo.",
+      "premises": [
+        "Rita não escolheu pudim.",
+        "Sol escolheu bolo."
+      ]
+    },
+    {
+      "id": "assoc-22",
+      "difficulty": 2,
+      "statement": "Lívia tem cinco atividades, uma em cada dia útil, de segunda a sexta: inglês, dança, natação, piano e xadrez.",
+      "prompt": "Em que dia é a natação?",
+      "options": [
+        "Sexta",
+        "Terça",
+        "Não é possível determinar",
+        "Segunda",
+        "Quinta"
+      ],
+      "correct_index": 1,
+      "explanation": "Inglês e dança ocupam dias seguidos sem passar pela quarta: segunda e terça, ou quinta e sexta. Se fossem segunda e terça, a natação não poderia vir antes do inglês. Então inglês é quinta e dança, sexta. O piano vai para a segunda, e a natação fica na terça.",
+      "premises": [
+        "O xadrez é na quarta.",
+        "A dança é no dia seguinte ao do inglês.",
+        "O piano é na segunda ou na sexta.",
+        "A natação é em algum dia antes do inglês."
+      ]
+    },
+    {
+      "id": "assoc-23",
+      "difficulty": 2,
+      "statement": "Cinco casas vizinhas, numeradas de 1 a 5 em linha, são pintadas de amarelo, azul, branco, verde e vermelho, uma cor em cada.",
+      "prompt": "Qual é a cor da casa 4?",
+      "options": [
+        "Não é possível determinar",
+        "Vermelha",
+        "Azul",
+        "Amarela",
+        "Branca"
+      ],
+      "correct_index": 4,
+      "explanation": "A verde é a 1 e a azul, ao lado dela, é a 2. Sobram 3, 4 e 5 para amarela, branca e vermelha, com a branca logo antes da vermelha. A amarela não pode ser a 5, então é a 3: branca na 4 e vermelha na 5.",
+      "premises": [
+        "A casa 1 é verde.",
+        "A casa azul fica ao lado da verde.",
+        "A casa vermelha tem o número seguinte ao da branca.",
+        "A casa amarela não é a última."
+      ]
+    },
+    {
+      "id": "assoc-24",
+      "difficulty": 3,
+      "statement": "Abel, Bruna, Caio, Dora e Ézio sentam-se em volta de uma mesa redonda, cada um em um dos cinco lugares.",
+      "prompt": "Quem senta entre Dora e Ézio?",
+      "options": [
+        "Abel ou Caio",
+        "Caio",
+        "Abel",
+        "Bruna",
+        "Não é possível determinar"
+      ],
+      "correct_index": 1,
+      "explanation": "Abel, Bruna e Dora ocupam três lugares seguidos. Sobram dois lugares vizinhos: um ao lado de Dora e outro ao lado de Abel. Caio não pode ficar ao lado de Abel, então fica ao lado de Dora, e Ézio fica entre Caio e Abel. Quem está entre Dora e Ézio é Caio.",
+      "premises": [
+        "Bruna senta imediatamente à direita de Abel.",
+        "Dora senta imediatamente à direita de Bruna.",
+        "Caio não senta ao lado de Abel."
+      ]
+    },
+    {
+      "id": "assoc-25",
+      "difficulty": 2,
+      "statement": "Fábio, Gina, Heitor e Ivone moram em um prédio de 4 andares, um em cada andar (do 1º ao 4º).",
+      "prompt": "Quem mora no 2º andar?",
+      "options": [
+        "Fábio",
+        "Gina",
+        "Não é possível determinar",
+        "Ivone",
+        "Heitor"
+      ],
+      "correct_index": 4,
+      "explanation": "Fábio e Gina estão no 1º e no 3º, ou no 2º e no 4º. No segundo caso, Heitor (fora do 1º) ficaria no 3º, sem andar livre acima para Ivone. Então Fábio está no 1º e Gina no 3º, Heitor no 2º e Ivone no 4º.",
+      "premises": [
+        "Gina mora dois andares acima de Fábio.",
+        "Heitor não mora no 1º andar.",
+        "Ivone mora acima de Heitor."
+      ]
+    },
+    {
+      "id": "assoc-26",
+      "difficulty": 3,
+      "statement": "Jair, Kelly, Lucas e Mara praticam esportes diferentes (tênis, vôlei, judô e surfe) e usam bonés de cores diferentes (azul, verde, roxo e laranja).",
+      "prompt": "Qual esporte Mara pratica?",
+      "options": [
+        "Surfe",
+        "Não é possível determinar",
+        "Tênis",
+        "Judô",
+        "Vôlei"
+      ],
+      "correct_index": 4,
+      "explanation": "Kelly usa roxo, então não surfa; também não joga vôlei, e o judô é de Jair: Kelly joga tênis. Lucas e Mara ficam com vôlei e surfe. Quem surfa usa laranja, e Mara usa azul: Mara joga vôlei, e Lucas surfa.",
+      "premises": [
+        "Jair pratica judô e não usa boné azul.",
+        "Quem surfa usa boné laranja.",
+        "Kelly usa boné roxo e não joga vôlei.",
+        "Lucas não joga tênis.",
+        "Mara usa boné azul."
+      ]
+    },
+    {
+      "id": "assoc-27",
+      "difficulty": 1,
+      "statement": "Nara, Olavo e Pietra tocam instrumentos diferentes: violão, bateria e flauta.",
+      "prompt": "Que instrumento Nara toca?",
+      "options": [
+        "Bateria",
+        "Violão",
+        "Não é possível determinar",
+        "Flauta",
+        "Flauta ou bateria"
+      ],
+      "correct_index": 3,
+      "explanation": "Olavo não toca violão nem flauta: toca bateria. Nara não toca violão, então toca flauta, e Pietra fica com o violão.",
+      "premises": [
+        "Nara e Olavo não tocam violão.",
+        "Olavo não toca flauta."
+      ]
+    },
+    {
+      "id": "assoc-28",
+      "difficulty": 2,
+      "statement": "Quico, Rosa, Sara, Túlio e Vânia tiraram notas diferentes em uma prova e foram classificados do 1º (maior nota) ao 5º lugar.",
+      "prompt": "Quem ficou em 4º lugar?",
+      "options": [
+        "Rosa",
+        "Sara",
+        "Quico",
+        "Não é possível determinar",
+        "Vânia"
+      ],
+      "correct_index": 2,
+      "explanation": "Túlio é o 5º. Vânia está acima de Rosa, Sara logo abaixo de Rosa e Quico abaixo de Rosa (mas não colado nela, pois Sara ocupa esse lugar). A ordem só fecha assim: Vânia, Rosa, Sara, Quico e Túlio.",
+      "premises": [
+        "Rosa tirou nota maior que Quico.",
+        "Sara ficou logo abaixo de Rosa na classificação.",
+        "Túlio tirou a menor nota.",
+        "Vânia tirou nota maior que Rosa."
+      ]
+    },
+    {
+      "id": "assoc-29",
+      "difficulty": 3,
+      "statement": "Wil, Xuxa, Yan e Zara praticam esportes diferentes (corrida, ioga, boxe e remo), cada um em um dia diferente, de segunda a quinta.",
+      "prompt": "O que Yan pratica?",
+      "options": [
+        "Ioga",
+        "Corrida",
+        "Remo",
+        "Não é possível determinar",
+        "Boxe"
+      ],
+      "correct_index": 1,
+      "explanation": "A ioga é na segunda, então não é de Yan (quarta), de Zara (quinta) nem de Wil (boxe): é de Xuxa. Yan não rema e não pratica ioga nem boxe: pratica corrida. Zara rema, e Wil treina na terça.",
+      "premises": [
+        "Yan treina na quarta e não pratica remo.",
+        "A ioga é na segunda.",
+        "Wil pratica boxe, mas não na quinta.",
+        "Zara treina na quinta e não pratica ioga."
+      ]
+    },
+    {
+      "id": "assoc-30",
+      "difficulty": 2,
+      "statement": "Aline, Bento, Clara e Dênis têm reuniões às 8h, 9h, 10h e 11h, uma pessoa em cada horário.",
+      "prompt": "A que horas é a reunião de Dênis?",
+      "options": [
+        "8h",
+        "10h",
+        "11h",
+        "10h ou 11h",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "Com Bento às 9h, sobram 8h, 10h e 11h. Aline não é às 11h e não pode ser às 8h (Clara vem antes dela): Aline é às 10h. Dênis não é às 8h, então é às 11h, e Clara às 8h.",
+      "premises": [
+        "Clara tem reunião antes de Aline.",
+        "Bento tem reunião às 9h.",
+        "Dênis não tem reunião às 8h.",
+        "Aline não tem reunião às 11h."
+      ]
+    },
+    {
+      "id": "assoc-31",
+      "difficulty": 1,
+      "statement": "Kauã, Lia e Mel vão à escola de jeitos diferentes: a pé, de bicicleta e de ônibus.",
+      "prompt": "Quem vai a pé?",
+      "options": [
+        "Mel",
+        "Kauã",
+        "Não é possível determinar",
+        "Kauã ou Lia",
+        "Lia"
+      ],
+      "correct_index": 4,
+      "explanation": "Mel vai de ônibus. Kauã não vai a pé, então vai de bicicleta. Sobra ir a pé para Lia.",
+      "premises": [
+        "Kauã não vai a pé.",
+        "Mel vai de ônibus."
+      ]
+    },
+    {
+      "id": "assoc-32",
+      "difficulty": 2,
+      "statement": "Nico, Olívia, Paulo, Quésia e Ramon estão em uma fila, do 1º ao 5º lugar.",
+      "prompt": "Quem é o 4º da fila?",
+      "options": [
+        "Ramon",
+        "Quésia",
+        "Nico",
+        "Paulo",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "Olívia é a 1ª. Nico fica no 3º ou no 4º. Paulo e Ramon são vizinhos, e Quésia vem depois deles. Com Nico no 3º, não sobra lugar para Quésia depois de Paulo e Ramon (4º e 5º). Então Nico é o 4º: Paulo 2º, Ramon 3º e Quésia 5ª.",
+      "premises": [
+        "Olívia é a primeira da fila.",
+        "Ramon está imediatamente atrás de Paulo.",
+        "Quésia está em algum lugar atrás de Ramon.",
+        "Nico não é o último nem o segundo."
+      ]
+    },
+    {
+      "id": "assoc-33",
+      "difficulty": 2,
+      "statement": "Sara, Tom e Ulla pediram, cada um, um suco diferente (laranja, uva ou maçã) e um lanche diferente (pão, bolo ou torta).",
+      "prompt": "Qual suco Tom pediu?",
+      "options": [
+        "De maçã",
+        "Não é possível determinar",
+        "De uva ou de maçã",
+        "De laranja",
+        "De uva"
+      ],
+      "correct_index": 0,
+      "explanation": "Tom comeu pão, então não pediu uva (quem pediu uva comeu torta). Também não pediu laranja: pediu maçã. Sara não pediu uva, então pediu laranja, e Ulla pediu uva.",
+      "premises": [
+        "Sara não pediu suco de uva.",
+        "Quem pediu suco de uva comeu torta.",
+        "Tom comeu pão e não pediu suco de laranja."
+      ]
+    },
+    {
+      "id": "assoc-34",
+      "difficulty": 3,
+      "statement": "Ari, Bela, Caco e Dina viajaram, cada um, para um país diferente (Chile, Japão, Itália e Egito), cada um em um ano diferente (2019, 2020, 2021 e 2022).",
+      "prompt": "Para qual país Caco viajou?",
+      "options": [
+        "Itália",
+        "Não é possível determinar",
+        "Japão",
+        "Egito",
+        "Chile"
+      ],
+      "correct_index": 3,
+      "explanation": "Ari foi em 2019 e Dina em 2020. Bela viajou antes de Caco, então Bela foi em 2021 e Caco em 2022. Quem foi ao Egito viajou em 2022: Caco. (Ari foi à Itália e Dina, ao Chile.)",
+      "premises": [
+        "Bela foi ao Japão.",
+        "Quem foi ao Egito viajou em 2022.",
+        "Ari viajou em 2019 e não foi ao Chile.",
+        "Dina viajou em 2020 e não foi ao Egito.",
+        "Bela viajou antes de Caco."
+      ]
+    },
+    {
+      "id": "assoc-35",
+      "difficulty": 2,
+      "statement": "Vítor, Wanda, Xênia e Yago têm 20, 22, 24 e 26 anos, não necessariamente nessa ordem.",
+      "prompt": "Quantos anos tem Xênia?",
+      "options": [
+        "Não é possível determinar",
+        "26",
+        "22",
+        "20",
+        "24"
+      ],
+      "correct_index": 4,
+      "explanation": "A ordem, do mais novo ao mais velho, é Wanda, Vítor, Xênia e Yago (Vítor logo depois de Wanda, depois Xênia e Yago). Então Xênia tem 24 anos.",
+      "premises": [
+        "Vítor é 2 anos mais velho que Wanda.",
+        "Xênia é mais velha que Vítor.",
+        "Yago é mais velho que Xênia."
+      ]
+    },
+    {
+      "id": "assoc-36",
+      "difficulty": 2,
+      "statement": "Ada, Beni, Ciça, Davi e Edu moram em um prédio de 5 andares, um em cada andar (do 1º ao 5º).",
+      "prompt": "Quem mora no 5º andar?",
+      "options": [
+        "Beni",
+        "Ada",
+        "Não é possível determinar",
+        "Davi",
+        "Edu"
+      ],
+      "correct_index": 0,
+      "explanation": "Ada mora no 2º ou no 4º. Se fosse no 4º, Davi teria de morar acima, no 5º, o que não pode. Então Ada mora no 2º e Davi no 4º. Sobram o 1º e o 5º: Edu, que mora abaixo de Beni, fica no 1º, e Beni no 5º.",
+      "premises": [
+        "Ciça mora no 3º andar.",
+        "Ada mora no andar vizinho ao de Ciça.",
+        "Davi mora acima de Ada, mas não no 5º.",
+        "Edu mora abaixo de Beni."
+      ]
+    },
+    {
+      "id": "assoc-37",
+      "difficulty": 3,
+      "statement": "Fê, Gu, Hil, Ian, Juca e Kim sentam-se em volta de uma mesa redonda com 6 lugares igualmente espaçados.",
+      "prompt": "Quem senta de frente para Kim?",
+      "options": [
+        "Fê",
+        "Ian",
+        "Juca",
+        "Hil",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "Numere os lugares de 1 a 6 a partir de Fê (1). Gu fica de frente, no 4. Hil fica à direita de Fê, no 2, e Ian, de frente para Hil, no 5. Kim fica ao lado de Gu: o 5 já é de Ian, então Kim fica no 3. Sobra o 6 para Juca, que é justamente o lugar de frente para o 3.",
+      "premises": [
+        "Gu senta de frente para Fê.",
+        "Hil senta imediatamente à direita de Fê.",
+        "Ian senta de frente para Hil.",
+        "Kim senta ao lado de Gu."
+      ]
+    },
+    {
+      "id": "assoc-38",
+      "difficulty": 2,
+      "statement": "Lia, Max, Nei e Otto estacionaram carros de cores diferentes (branco, preto, prata e vermelho) nas vagas 1 a 4, em fila.",
+      "prompt": "Qual é a cor do carro de Lia?",
+      "options": [
+        "Prata",
+        "Preto",
+        "Branco",
+        "Vermelho",
+        "Não é possível determinar"
+      ],
+      "correct_index": 1,
+      "explanation": "O vermelho está na vaga 1 e não é de Lia nem de Max (prata) nem de Otto (vaga 4): é de Nei. Lia e Max ficam nas vagas 2 e 3, nessa ordem. Otto não tem o preto, então tem o branco, e o preto fica com Lia.",
+      "premises": [
+        "O carro vermelho está na vaga 1.",
+        "O carro de Max é prata e está na vaga logo depois da de Lia.",
+        "Otto está na vaga 4, e o carro dele não é preto.",
+        "O carro de Lia não é vermelho."
+      ]
+    },
+    {
+      "id": "assoc-39",
+      "difficulty": 3,
+      "statement": "Pedro, Quel e Ruth são juiz(a), médico(a) e chef, moram em Natal, Recife e Belém, e vão ao trabalho de carro, de moto ou de bicicleta — cada um com uma opção diferente de cada.",
+      "prompt": "Como Quel vai ao trabalho?",
+      "options": [
+        "De bicicleta",
+        "De carro",
+        "Não é possível determinar",
+        "De bicicleta ou de carro",
+        "De moto"
+      ],
+      "correct_index": 1,
+      "explanation": "Ruth é juíza. Pedro mora em Belém, então não é o médico (que mora em Recife): Pedro é chef e vai de bicicleta. Quel é médica, mora em Recife e, como a moto é de Ruth, vai de carro.",
+      "premises": [
+        "Quem é médico mora em Recife.",
+        "Quem é chef vai de bicicleta.",
+        "Ruth é juíza e vai de moto.",
+        "Pedro mora em Belém."
+      ]
+    },
+    {
+      "id": "assoc-40",
+      "difficulty": 1,
+      "statement": "Tati, Ugo e Vivi têm mochilas de cores diferentes: azul, rosa e verde.",
+      "prompt": "De quem é a mochila rosa?",
+      "options": [
+        "Não é possível determinar",
+        "Tati",
+        "Ugo",
+        "Vivi",
+        "Tati ou Vivi"
+      ],
+      "correct_index": 3,
+      "explanation": "Ugo tem a verde. Tati não tem a rosa, então tem a azul. A rosa é de Vivi.",
+      "premises": [
+        "Tati não tem a mochila rosa.",
+        "Ugo tem a mochila verde."
+      ]
     }
   ]
 }

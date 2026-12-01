@@ -229,6 +229,381 @@
       ],
       "correct_index": 4,
       "explanation": "Há 3 L de álcool. Com x litros a mais: (3 + x) ÷ (20 + x) = 0,32, ou seja, 3 + x = 6,4 + 0,32x. Então 0,68x = 3,4, e x = 5 litros."
+    },
+    {
+      "id": "pct-16",
+      "difficulty": 1,
+      "statement": "Calcule 15% de 240.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "36",
+        "30",
+        "32",
+        "24",
+        "40"
+      ],
+      "correct_index": 0,
+      "explanation": "10% de 240 é 24, e 5% é metade disso, 12. Então 15% é 24 + 12 = 36."
+    },
+    {
+      "id": "pct-17",
+      "difficulty": 1,
+      "statement": "Uma camiseta de R$ 60 ficou 25% mais cara.",
+      "prompt": "Qual é o novo preço?",
+      "options": [
+        "R$ 72",
+        "R$ 80",
+        "R$ 85",
+        "R$ 65",
+        "R$ 75"
+      ],
+      "correct_index": 4,
+      "explanation": "25% de 60 é 15 (um quarto). O novo preço é 60 + 15 = R$ 75."
+    },
+    {
+      "id": "pct-18",
+      "difficulty": 1,
+      "statement": "Em um time de 30 jogadores, 12 são canhotos.",
+      "prompt": "Que percentual do time é canhoto?",
+      "options": [
+        "12%",
+        "30%",
+        "40%",
+        "36%",
+        "45%"
+      ],
+      "correct_index": 2,
+      "explanation": "12/30 = 2/5 = 0,4, ou seja, 40%."
+    },
+    {
+      "id": "pct-19",
+      "difficulty": 2,
+      "statement": "Uma pessoa gastou 30% do salário com aluguel e 25% do que restou com alimentação, sobrando R$ 2.100.",
+      "prompt": "Qual é o salário?",
+      "options": [
+        "R$ 4.200",
+        "R$ 4.000",
+        "R$ 3.500",
+        "R$ 5.000",
+        "R$ 3.000"
+      ],
+      "correct_index": 1,
+      "explanation": "Depois do aluguel, sobram 70%. A alimentação leva 25% disso, sobrando 75% de 70% = 52,5% do salário. Se 52,5% valem R$ 2.100, o salário é 2.100 ÷ 0,525 = R$ 4.000."
+    },
+    {
+      "id": "pct-20",
+      "difficulty": 2,
+      "statement": "Depois de um aumento de 12%, um aluguel passou a custar R$ 1.680.",
+      "prompt": "Quanto custava antes do aumento?",
+      "options": [
+        "R$ 1.600",
+        "R$ 1.560",
+        "R$ 1.450",
+        "R$ 1.500",
+        "R$ 1.478,40"
+      ],
+      "correct_index": 3,
+      "explanation": "O novo valor é 112% do antigo. Então o antigo é 1.680 ÷ 1,12 = R$ 1.500. Tirar 12% de 1.680 (R$ 1.478,40) é um erro comum."
+    },
+    {
+      "id": "pct-21",
+      "difficulty": 2,
+      "statement": "Um vendedor recebe 8% de comissão sobre as vendas. Em um mês, recebeu R$ 1.200 de comissão.",
+      "prompt": "Quanto ele vendeu nesse mês?",
+      "options": [
+        "R$ 150.000",
+        "R$ 12.000",
+        "R$ 96.000",
+        "R$ 9.600",
+        "R$ 15.000"
+      ],
+      "correct_index": 4,
+      "explanation": "Se 8% das vendas valem R$ 1.200, 1% vale R$ 150, e 100% valem R$ 15.000."
+    },
+    {
+      "id": "pct-22",
+      "difficulty": 2,
+      "statement": "Em uma eleição, o candidato A teve 45% dos votos, B teve 35%, e os votos brancos e nulos somaram 3.000.",
+      "prompt": "Quantos votos houve no total?",
+      "options": [
+        "12.000",
+        "15.000",
+        "30.000",
+        "20.000",
+        "6.000"
+      ],
+      "correct_index": 1,
+      "explanation": "Brancos e nulos são 100% − 45% − 35% = 20% dos votos. Se 20% valem 3.000, o total é 5 × 3.000 = 15.000."
+    },
+    {
+      "id": "pct-23",
+      "difficulty": 1,
+      "statement": "Um celular de R$ 1.500 está com 10% de desconto.",
+      "prompt": "Quanto se economiza na compra?",
+      "options": [
+        "R$ 300",
+        "R$ 150",
+        "R$ 100",
+        "R$ 1.350",
+        "R$ 15"
+      ],
+      "correct_index": 1,
+      "explanation": "10% de 1.500 é 1.500 ÷ 10 = R$ 150. (R$ 1.350 é o preço com desconto, não a economia.)"
+    },
+    {
+      "id": "pct-24",
+      "difficulty": 2,
+      "statement": "Uma loja aumentou um preço em 20% e, depois, deu 20% de desconto sobre o novo preço.",
+      "prompt": "Em relação ao preço original, como ficou o preço final?",
+      "options": [
+        "4% menor",
+        "4% maior",
+        "Igual",
+        "2% menor",
+        "20% menor"
+      ],
+      "correct_index": 0,
+      "explanation": "O preço é multiplicado por 1,2 e depois por 0,8: 1,2 × 0,8 = 0,96. O preço final é 96% do original, 4% menor. O desconto incide sobre um valor maior, por isso não “volta” ao original."
+    },
+    {
+      "id": "pct-25",
+      "difficulty": 3,
+      "statement": "Uma aplicação rende 10% ao mês, a juros compostos (o rendimento de cada mês entra na conta do mês seguinte).",
+      "prompt": "Quanto valem R$ 1.000 aplicados depois de 3 meses?",
+      "options": [
+        "R$ 1.030",
+        "R$ 1.464,10",
+        "R$ 1.300",
+        "R$ 1.331",
+        "R$ 1.210"
+      ],
+      "correct_index": 3,
+      "explanation": "Cada mês multiplica o valor por 1,1: 1.000 → 1.100 → 1.210 → 1.331. Os juros simples dariam R$ 1.300."
+    },
+    {
+      "id": "pct-26",
+      "difficulty": 2,
+      "statement": "Em uma prova de 50 questões, Rui acertou 60% das 40 primeiras e 80% das 10 últimas.",
+      "prompt": "Qual foi o percentual de acertos na prova toda?",
+      "options": [
+        "64%",
+        "62%",
+        "68%",
+        "70%",
+        "66%"
+      ],
+      "correct_index": 0,
+      "explanation": "Ele acertou 60% de 40 = 24 e 80% de 10 = 8, total de 32 em 50, ou 64%. Fazer a média de 60% e 80% (70%) ignora que os blocos têm tamanhos diferentes."
+    },
+    {
+      "id": "pct-27",
+      "difficulty": 3,
+      "statement": "Um comerciante comprou uma mercadoria por R$ 90 e quer vendê-la com lucro de 25% sobre o preço de venda.",
+      "prompt": "Por quanto deve vendê-la?",
+      "options": [
+        "R$ 112,50",
+        "R$ 115",
+        "R$ 125",
+        "R$ 120",
+        "R$ 135"
+      ],
+      "correct_index": 3,
+      "explanation": "Se o lucro é 25% do preço de venda, o custo é os outros 75%. Então o preço de venda é 90 ÷ 0,75 = R$ 120. Lucro de 25% sobre o custo daria R$ 112,50, que é outra conta."
+    },
+    {
+      "id": "pct-28",
+      "difficulty": 3,
+      "statement": "Uma mistura de 50 litros tem 40% de suco e o resto de água.",
+      "prompt": "Quantos litros de água é preciso acrescentar para o suco passar a ser 25% da mistura?",
+      "options": [
+        "20 litros",
+        "15 litros",
+        "30 litros",
+        "40 litros",
+        "25 litros"
+      ],
+      "correct_index": 2,
+      "explanation": "Há 40% de 50 = 20 litros de suco, que não mudam. Para serem 25% do total, a mistura precisa ter 20 ÷ 0,25 = 80 litros. Faltam 80 − 50 = 30 litros de água."
+    },
+    {
+      "id": "pct-29",
+      "difficulty": 2,
+      "statement": "Cada lado de um quadrado aumentou 10%.",
+      "prompt": "De quantos por cento aumentou a área?",
+      "options": [
+        "10%",
+        "20%",
+        "11%",
+        "22%",
+        "21%"
+      ],
+      "correct_index": 4,
+      "explanation": "A área é lado × lado. Cada lado é multiplicado por 1,1, então a área é multiplicada por 1,1 × 1,1 = 1,21: aumento de 21%."
+    },
+    {
+      "id": "pct-30",
+      "difficulty": 3,
+      "statement": "Em um grupo, 70% das pessoas gostam de café e 60% gostam de chá. Todas gostam de pelo menos um dos dois.",
+      "prompt": "Que percentual gosta dos dois?",
+      "options": [
+        "40%",
+        "42%",
+        "30%",
+        "10%",
+        "60%"
+      ],
+      "correct_index": 2,
+      "explanation": "Somando 70% + 60% = 130%, quem gosta dos dois foi contado duas vezes. Como o total é 100%, esse grupo é 130% − 100% = 30%."
+    },
+    {
+      "id": "pct-31",
+      "difficulty": 1,
+      "statement": "Calcule 25% de 80.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "25",
+        "20",
+        "40",
+        "16",
+        "32"
+      ],
+      "correct_index": 1,
+      "explanation": "25% é um quarto. Um quarto de 80 é 20."
+    },
+    {
+      "id": "pct-32",
+      "difficulty": 1,
+      "statement": "Um livro de R$ 50 está com 20% de desconto.",
+      "prompt": "Qual é o preço com desconto?",
+      "options": [
+        "R$ 45",
+        "R$ 10",
+        "R$ 30",
+        "R$ 48",
+        "R$ 40"
+      ],
+      "correct_index": 4,
+      "explanation": "20% de 50 é 10. O preço com desconto é 50 − 10 = R$ 40."
+    },
+    {
+      "id": "pct-33",
+      "difficulty": 2,
+      "statement": "O número de alunos de uma escola caiu de 800 para 680.",
+      "prompt": "De quantos por cento foi a queda?",
+      "options": [
+        "12%",
+        "120%",
+        "15%",
+        "17,6%",
+        "85%"
+      ],
+      "correct_index": 2,
+      "explanation": "A queda foi de 120 alunos. 120 em 800 é 120/800 = 0,15, ou 15%. (Dividir por 680 dá 17,6%, mas a base é o valor inicial.)"
+    },
+    {
+      "id": "pct-34",
+      "difficulty": 2,
+      "statement": "Uma conta de luz de R$ 240 terá um reajuste de 7,5%.",
+      "prompt": "Qual será o novo valor?",
+      "options": [
+        "R$ 258",
+        "R$ 260",
+        "R$ 247,50",
+        "R$ 264",
+        "R$ 255"
+      ],
+      "correct_index": 0,
+      "explanation": "7,5% de 240: 10% é 24 e 2,5% é 6, então 7,5% é 24 − 6 = 18. O novo valor é 240 + 18 = R$ 258."
+    },
+    {
+      "id": "pct-35",
+      "difficulty": 2,
+      "statement": "Em uma pesquisa, 3 em cada 8 pessoas disseram preferir chá a café.",
+      "prompt": "Que percentual prefere chá?",
+      "options": [
+        "30%",
+        "24%",
+        "38%",
+        "37,5%",
+        "62,5%"
+      ],
+      "correct_index": 3,
+      "explanation": "3/8 = 0,375, ou seja, 37,5%. (62,5% é quem prefere café.)"
+    },
+    {
+      "id": "pct-36",
+      "difficulty": 3,
+      "statement": "Um preço caiu 20% e, depois, o novo preço subiu 25%.",
+      "prompt": "Como ficou o preço final em relação ao original?",
+      "options": [
+        "4% menor",
+        "5% menor",
+        "Igual ao original",
+        "5% maior",
+        "1% maior"
+      ],
+      "correct_index": 2,
+      "explanation": "O preço é multiplicado por 0,8 e depois por 1,25: 0,8 × 1,25 = 1. Ele volta exatamente ao valor original. Por isso, para desfazer uma queda de 20%, é preciso subir 25%."
+    },
+    {
+      "id": "pct-37",
+      "difficulty": 2,
+      "statement": "Uma pessoa pagou R$ 63 por uma conta, já incluídos 5% de multa por atraso.",
+      "prompt": "Qual era o valor da conta sem a multa?",
+      "options": [
+        "R$ 60",
+        "R$ 66,15",
+        "R$ 59,85",
+        "R$ 59",
+        "R$ 58"
+      ],
+      "correct_index": 0,
+      "explanation": "R$ 63 são 105% do valor original. Então o original é 63 ÷ 1,05 = R$ 60. Tirar 5% de 63 (R$ 59,85) é um erro comum, porque a multa foi calculada sobre R$ 60."
+    },
+    {
+      "id": "pct-38",
+      "difficulty": 2,
+      "statement": "Em uma turma, há 3 meninas para cada 2 meninos.",
+      "prompt": "Que percentual da turma são meninos?",
+      "options": [
+        "20%",
+        "50%",
+        "66,7%",
+        "60%",
+        "40%"
+      ],
+      "correct_index": 4,
+      "explanation": "A cada grupo de 5 alunos (3 meninas e 2 meninos), 2 são meninos: 2/5 = 40%. (2/3 compara meninos com meninas, não com a turma.)"
+    },
+    {
+      "id": "pct-39",
+      "difficulty": 2,
+      "statement": "Um capital de R$ 2.000 foi aplicado a juros simples de 3% ao mês.",
+      "prompt": "Quanto ele rendeu de juros em 8 meses?",
+      "options": [
+        "R$ 533,54",
+        "R$ 480",
+        "R$ 2.480",
+        "R$ 60",
+        "R$ 240"
+      ],
+      "correct_index": 1,
+      "explanation": "Nos juros simples, cada mês rende 3% de 2.000 = R$ 60. Em 8 meses: 8 × 60 = R$ 480. (R$ 2.480 é o montante, não só os juros.)"
+    },
+    {
+      "id": "pct-40",
+      "difficulty": 3,
+      "statement": "O preço do quilo do tomate subiu 50%.",
+      "prompt": "Com o mesmo dinheiro de antes, quantos por cento a menos de tomate é possível comprar?",
+      "options": [
+        "Cerca de 40%",
+        "25%",
+        "50%",
+        "Cerca de 33,3%",
+        "Cerca de 66,7%"
+      ],
+      "correct_index": 3,
+      "explanation": "O preço foi multiplicado por 1,5, então o mesmo dinheiro compra 1 ÷ 1,5 = 2/3 da quantidade de antes. A redução é 1/3, cerca de 33,3%."
     }
   ]
 }

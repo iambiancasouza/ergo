@@ -229,6 +229,381 @@
       ],
       "correct_index": 1,
       "explanation": "A bicondicional é falsa quando as partes têm valores diferentes: exatamente uma das duas acontece."
+    },
+    {
+      "id": "prop-16",
+      "difficulty": 1,
+      "statement": "Considere a proposição: “Não é verdade que o céu está nublado e o vento está forte.”",
+      "prompt": "Qual proposição é equivalente a ela?",
+      "options": [
+        "Se o céu não está nublado, então o vento está forte.",
+        "O céu está nublado ou o vento está forte.",
+        "O céu não está nublado e o vento não está forte.",
+        "O céu não está nublado ou o vento não está forte.",
+        "O céu está nublado e o vento não está forte."
+      ],
+      "correct_index": 3,
+      "explanation": "Pela lei de De Morgan, ¬(p ∧ q) equivale a ¬p ∨ ¬q: basta uma das partes ser falsa. O “e” vira “ou”, e as duas partes são negadas."
+    },
+    {
+      "id": "prop-17",
+      "difficulty": 1,
+      "statement": "Considere a proposição: “Bruno não joga futebol e não joga vôlei.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Bruno joga futebol ou joga vôlei.",
+        "Bruno não joga futebol, mas joga vôlei.",
+        "Bruno não joga futebol ou não joga vôlei.",
+        "Bruno joga futebol e não joga vôlei.",
+        "Bruno joga futebol e joga vôlei."
+      ],
+      "correct_index": 0,
+      "explanation": "A negação de ¬p ∧ ¬q é p ∨ q (De Morgan): o “e” vira “ou”, e cada parte perde o “não”. Basta Bruno jogar um dos dois."
+    },
+    {
+      "id": "prop-18",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Se a loja abre, então o portão está destrancado.”",
+      "prompt": "Qual proposição NÃO é equivalente a ela?",
+      "options": [
+        "Se o portão está destrancado, então a loja abre.",
+        "O portão está destrancado ou a loja não abre.",
+        "A loja não abre ou o portão está destrancado.",
+        "Não é verdade que a loja abre e o portão está trancado.",
+        "Se o portão está trancado, então a loja não abre."
+      ],
+      "correct_index": 0,
+      "explanation": "p → q equivale à contrapositiva (¬q → ¬p), a ¬p ∨ q e a ¬(p ∧ ¬q). Já a recíproca, q → p, não é equivalente: o portão pode estar destrancado com a loja fechada."
+    },
+    {
+      "id": "prop-19",
+      "difficulty": 2,
+      "statement": "Sabe-se que p é verdadeira, q é verdadeira e r é falsa.",
+      "prompt": "Qual é o valor lógico de (p ∧ r) ↔ ¬q?",
+      "options": [
+        "Depende de p",
+        "Não é possível determinar",
+        "Verdadeiro",
+        "Falso",
+        "Depende de q"
+      ],
+      "correct_index": 2,
+      "explanation": "p ∧ r é falsa (r é falsa) e ¬q também é falsa. Uma bicondicional com os dois lados falsos é verdadeira."
+    },
+    {
+      "id": "prop-20",
+      "difficulty": 1,
+      "statement": "Considere a conjunção p ∧ q (“p e q”).",
+      "prompt": "Em qual situação ela é VERDADEIRA?",
+      "options": [
+        "p e q falsas",
+        "p falsa e q verdadeira",
+        "p verdadeira e q falsa",
+        "Ela nunca é verdadeira",
+        "p e q verdadeiras"
+      ],
+      "correct_index": 4,
+      "explanation": "A conjunção só é verdadeira quando as duas partes são verdadeiras. Em qualquer outro caso, é falsa."
+    },
+    {
+      "id": "prop-21",
+      "difficulty": 1,
+      "statement": "Uma proposição composta é formada por 3 proposições simples: p, q e r.",
+      "prompt": "Quantas linhas tem a tabela-verdade dela?",
+      "options": [
+        "6",
+        "8",
+        "3",
+        "16",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "Cada proposição simples pode ser V ou F. Com 3 delas, são 2 × 2 × 2 = 2³ = 8 combinações."
+    },
+    {
+      "id": "prop-22",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Ou Lia vai ao cinema, ou vai ao teatro, mas não aos dois.”",
+      "prompt": "Em qual das situações abaixo ela é FALSA?",
+      "options": [
+        "Lia vai ao cinema e ao teatro.",
+        "Lia vai só ao teatro.",
+        "Ela nunca é falsa.",
+        "Lia vai só ao cinema.",
+        "Ela é sempre falsa."
+      ],
+      "correct_index": 0,
+      "explanation": "No “ou exclusivo”, exatamente uma das partes deve ser verdadeira. Se Lia vai aos dois, a proposição é falsa (e também seria se não fosse a nenhum)."
+    },
+    {
+      "id": "prop-23",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Vou à praia somente se fizer sol.”",
+      "prompt": "Qual proposição é equivalente a ela?",
+      "options": [
+        "Faz sol ou vou à praia.",
+        "Vou à praia e faz sol.",
+        "Se não vou à praia, então não faz sol.",
+        "Se vou à praia, então faz sol.",
+        "Se faz sol, então vou à praia."
+      ],
+      "correct_index": 3,
+      "explanation": "“p somente se q” significa p → q: ir à praia exige sol. Cuidado: “se faz sol, vou à praia” é a recíproca, que diz outra coisa."
+    },
+    {
+      "id": "prop-24",
+      "difficulty": 3,
+      "statement": "Considere a proposição: “Ter ingresso é condição necessária para entrar no show.”",
+      "prompt": "Qual proposição é equivalente a ela?",
+      "options": [
+        "Se não entrou no show, então não tem ingresso.",
+        "Se entrou no show, então tem ingresso.",
+        "Se tem ingresso, então entrou no show.",
+        "Tem ingresso e entrou no show.",
+        "Tem ingresso ou entrou no show."
+      ],
+      "correct_index": 1,
+      "explanation": "Condição necessária fica depois da seta: “q → p”. Quem entrou tem ingresso, mas ter ingresso não garante ter entrado."
+    },
+    {
+      "id": "prop-25",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Chover é condição suficiente para o jogo ser adiado.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Se não chove, o jogo não é adiado.",
+        "Chove e o jogo não é adiado.",
+        "Não chove ou o jogo não é adiado.",
+        "Chove e o jogo é adiado.",
+        "Não chove e o jogo é adiado."
+      ],
+      "correct_index": 1,
+      "explanation": "Condição suficiente vem antes da seta: “se chove, o jogo é adiado” (p → q). A negação de p → q é p ∧ ¬q: chove e o jogo não é adiado."
+    },
+    {
+      "id": "prop-26",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Algum funcionário não usa uniforme.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Nenhum funcionário usa uniforme.",
+        "Todo funcionário não usa uniforme.",
+        "Algum funcionário usa uniforme.",
+        "Todo funcionário usa uniforme.",
+        "Pelo menos um funcionário usa uniforme."
+      ],
+      "correct_index": 3,
+      "explanation": "Para negar “algum… não…”, troque “algum” por “todo” e tire o “não”. Se não existe funcionário sem uniforme, todos usam."
+    },
+    {
+      "id": "prop-27",
+      "difficulty": 3,
+      "statement": "Considere a proposição: “Todo atleta é disciplinado e dorme cedo.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Todo atleta não é disciplinado ou não dorme cedo.",
+        "Nenhum atleta é disciplinado nem dorme cedo.",
+        "Algum atleta é disciplinado e dorme cedo.",
+        "Algum atleta não é disciplinado e não dorme cedo.",
+        "Algum atleta não é disciplinado ou não dorme cedo."
+      ],
+      "correct_index": 4,
+      "explanation": "“Todo” vira “algum… não”, e a parte “disciplinado e dorme cedo” é negada por De Morgan: “não é disciplinado ou não dorme cedo”. Basta um atleta falhar em uma das duas coisas."
+    },
+    {
+      "id": "prop-28",
+      "difficulty": 3,
+      "statement": "Considere as proposições compostas das alternativas.",
+      "prompt": "Qual delas é verdadeira para quaisquer valores de p e q?",
+      "options": [
+        "¬p ∧ (p ∨ q)",
+        "p ↔ (p ∨ q)",
+        "p ∨ (p → q)",
+        "p → (p ∧ q)",
+        "(p ∨ q) → p"
+      ],
+      "correct_index": 2,
+      "explanation": "p → q equivale a ¬p ∨ q. Então p ∨ (p → q) vira p ∨ ¬p ∨ q, e p ∨ ¬p é sempre verdadeira. As outras falham em algum caso: p → (p ∧ q) e ¬p ∧ (p ∨ q) são falsas com p verdadeira e q falsa; (p ∨ q) → p e p ↔ (p ∨ q), com p falsa e q verdadeira."
+    },
+    {
+      "id": "prop-29",
+      "difficulty": 2,
+      "statement": "Sabe-se que a proposição “Se Ana é rica, então Beto é feliz” é falsa.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Ana é rica e Beto é feliz.",
+        "Ana não é rica e Beto é feliz.",
+        "Ana não é rica e Beto não é feliz.",
+        "Não é possível saber.",
+        "Ana é rica e Beto não é feliz."
+      ],
+      "correct_index": 4,
+      "explanation": "Uma condicional só é falsa quando a primeira parte é verdadeira e a segunda é falsa. Logo, Ana é rica e Beto não é feliz."
+    },
+    {
+      "id": "prop-30",
+      "difficulty": 3,
+      "statement": "Sabe-se que “p ↔ q” é falsa e que “p ∨ r” também é falsa.",
+      "prompt": "Qual é o valor lógico de (q ∧ ¬r) → p?",
+      "options": [
+        "Depende de r",
+        "Verdadeiro",
+        "Falso",
+        "Depende de q",
+        "Não é possível determinar"
+      ],
+      "correct_index": 2,
+      "explanation": "Se p ∨ r é falsa, p e r são falsas. Como p ↔ q é falsa, q tem valor diferente de p: q é verdadeira. Então q ∧ ¬r é verdadeira, e “verdadeiro → falso” é falso."
+    },
+    {
+      "id": "prop-31",
+      "difficulty": 1,
+      "statement": "Considere a disjunção p ∨ q (“p ou q”).",
+      "prompt": "Em qual situação ela é FALSA?",
+      "options": [
+        "p e q verdadeiras",
+        "Ela nunca é falsa",
+        "p falsa e q verdadeira",
+        "p verdadeira e q falsa",
+        "p e q falsas"
+      ],
+      "correct_index": 4,
+      "explanation": "A disjunção só é falsa quando as duas partes são falsas. Basta uma ser verdadeira para o “ou” ser verdadeiro."
+    },
+    {
+      "id": "prop-32",
+      "difficulty": 2,
+      "statement": "Sabe-se que p é falsa, q é verdadeira e r é verdadeira.",
+      "prompt": "Qual é o valor lógico de (p ∨ ¬q) ↔ r?",
+      "options": [
+        "Não é possível determinar",
+        "Falso",
+        "Depende de p",
+        "Depende de q",
+        "Verdadeiro"
+      ],
+      "correct_index": 1,
+      "explanation": "p ∨ ¬q é “falso ou falso”, que dá falso. r é verdadeira. Uma bicondicional com lados diferentes é falsa."
+    },
+    {
+      "id": "prop-33",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Se não treino, então não melhoro.”",
+      "prompt": "Qual proposição é equivalente a ela?",
+      "options": [
+        "Se melhoro, então treino.",
+        "Se não melhoro, então não treino.",
+        "Treino e melhoro.",
+        "Não treino e não melhoro.",
+        "Se treino, então melhoro."
+      ],
+      "correct_index": 0,
+      "explanation": "A contrapositiva de ¬p → ¬q troca a ordem e tira as negações: q → p, “se melhoro, então treino”. As duas dizem o mesmo: melhorar exige ter treinado."
+    },
+    {
+      "id": "prop-34",
+      "difficulty": 3,
+      "statement": "Considere a proposição: “Ou estudo, ou trabalho, mas não as duas coisas.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Não estudo e não trabalho.",
+        "Estudo e trabalho.",
+        "Não estudo ou não trabalho.",
+        "Estudo se, e somente se, trabalho.",
+        "Se estudo, então não trabalho."
+      ],
+      "correct_index": 3,
+      "explanation": "O “ou exclusivo” é verdadeiro quando as partes têm valores diferentes. A negação é verdadeira quando têm o mesmo valor (as duas coisas ou nenhuma), que é a bicondicional."
+    },
+    {
+      "id": "prop-35",
+      "difficulty": 1,
+      "statement": "Considere a proposição: “Toda regra tem exceção.”",
+      "prompt": "Qual é a negação dela?",
+      "options": [
+        "Toda regra não tem exceção.",
+        "Só uma regra não tem exceção.",
+        "Alguma regra tem exceção.",
+        "Alguma regra não tem exceção.",
+        "Nenhuma regra tem exceção."
+      ],
+      "correct_index": 3,
+      "explanation": "Para negar “toda regra tem exceção”, basta uma regra sem exceção: “alguma regra não tem exceção”. “Nenhuma regra tem exceção” é mais forte do que o necessário."
+    },
+    {
+      "id": "prop-36",
+      "difficulty": 2,
+      "statement": "Sabe-se que a proposição “Pedro é médico ou Ana é dentista” é falsa.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Pedro é médico e Ana não é dentista.",
+        "Não é possível saber.",
+        "Pedro não é médico ou Ana não é dentista.",
+        "Pedro é médico e Ana é dentista.",
+        "Pedro não é médico e Ana não é dentista."
+      ],
+      "correct_index": 4,
+      "explanation": "Um “ou” só é falso quando as duas partes são falsas. Então Pedro não é médico e Ana não é dentista."
+    },
+    {
+      "id": "prop-37",
+      "difficulty": 3,
+      "statement": "Considere as proposições: I. p ∨ ¬p   II. p ∧ ¬p   III. p → p   IV. (p ∧ q) → (p ∨ q)",
+      "prompt": "Quantas delas são tautologias (sempre verdadeiras)?",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "I, III e IV são sempre verdadeiras: “p ou não p” sempre vale, “se p, então p” também, e se p e q valem, “p ou q” vale. A II é sempre falsa (uma contradição)."
+    },
+    {
+      "id": "prop-38",
+      "difficulty": 2,
+      "statement": "Sabe-se que p → q é verdadeira e que q é falsa.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "p e q são verdadeiras.",
+        "p ∨ q é verdadeira.",
+        "p é falsa.",
+        "p é verdadeira.",
+        "Não é possível determinar o valor de p."
+      ],
+      "correct_index": 2,
+      "explanation": "Se p fosse verdadeira, q também teria de ser (a condicional é verdadeira). Como q é falsa, p só pode ser falsa."
+    },
+    {
+      "id": "prop-39",
+      "difficulty": 3,
+      "statement": "Sabe-se que p ∧ q é falsa, p ∨ q é verdadeira e p → q é verdadeira.",
+      "prompt": "Qual é o valor lógico de q → p?",
+      "options": [
+        "Verdadeiro",
+        "Falso",
+        "Não é possível determinar",
+        "Depende de p",
+        "Depende de q"
+      ],
+      "correct_index": 1,
+      "explanation": "Pelas duas primeiras, exatamente uma de p e q é verdadeira. Como p → q é verdadeira, não pode ser p verdadeira com q falsa: então p é falsa e q verdadeira. Logo, q → p é “verdadeiro → falso”: falso."
+    },
+    {
+      "id": "prop-40",
+      "difficulty": 2,
+      "statement": "Considere a proposição: “Se Carlos é engenheiro, então sabe matemática.”",
+      "prompt": "Qual é a recíproca dela?",
+      "options": [
+        "Se Carlos sabe matemática, então é engenheiro.",
+        "Se Carlos não é engenheiro, então não sabe matemática.",
+        "Se Carlos não sabe matemática, então não é engenheiro.",
+        "Carlos não é engenheiro ou sabe matemática.",
+        "Carlos é engenheiro e não sabe matemática."
+      ],
+      "correct_index": 0,
+      "explanation": "A recíproca de p → q troca as partes de lugar: q → p. Não confunda com a contrapositiva (¬q → ¬p), que é equivalente à original, nem com a inversa (¬p → ¬q)."
     }
   ]
 }

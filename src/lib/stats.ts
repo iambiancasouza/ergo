@@ -16,7 +16,7 @@ export type RecentSummary = {
   averageMs: number | null
 }
 
-/** Dias seguidos com treino. Conta a partir de hoje ou, se hoje ainda não teve treino, de ontem (regra do WMS). */
+/** Dias seguidos com treino. Conta a partir de hoje ou, se hoje ainda não teve treino, de ontem. */
 export function streakDays(trainedDays: ReadonlySet<string>, today: string): number {
   let day = trainedDays.has(today) ? today : addDays(today, -1)
   let count = 0

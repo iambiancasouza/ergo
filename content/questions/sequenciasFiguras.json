@@ -229,6 +229,381 @@
       ],
       "correct_index": 2,
       "explanation": "A seta volta à posição inicial a cada 4 figuras. 23 = 4 × 5 + 3, então a 23ª é igual à 3ª: ↓."
+    },
+    {
+      "id": "fig-16",
+      "difficulty": 1,
+      "statement": "Observe: ◆ ◇ ◆ ◇ ◆ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "■",
+        "▲",
+        "●",
+        "◇",
+        "◆"
+      ],
+      "correct_index": 3,
+      "explanation": "As figuras se alternam: cheia, vazia, cheia, vazia… Depois de ◆ vem ◇."
+    },
+    {
+      "id": "fig-17",
+      "difficulty": 1,
+      "statement": "Observe: ★ ★ ☆ ★ ★ ☆ ★ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "○",
+        "★",
+        "◆",
+        "●",
+        "☆"
+      ],
+      "correct_index": 1,
+      "explanation": "O bloco ★ ★ ☆ se repete. A 8ª figura é a 2ª do bloco: ★."
+    },
+    {
+      "id": "fig-18",
+      "difficulty": 1,
+      "statement": "Observe: ●  |  ●●  |  ●●●  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "●●●●●",
+        "●●",
+        "○○○○",
+        "●●●●",
+        "●●●"
+      ],
+      "correct_index": 3,
+      "explanation": "Cada figura tem uma bolinha a mais que a anterior: 1, 2, 3. A próxima tem 4."
+    },
+    {
+      "id": "fig-19",
+      "difficulty": 2,
+      "statement": "Observe: → ↑ ← ↓ → ?",
+      "prompt": "Qual é a próxima seta?",
+      "options": [
+        "↓",
+        "↑",
+        "→",
+        "←",
+        "↗"
+      ],
+      "correct_index": 1,
+      "explanation": "A seta gira 90° no sentido anti-horário a cada passo: → ↑ ← ↓ e volta a →. Depois de → vem ↑."
+    },
+    {
+      "id": "fig-20",
+      "difficulty": 2,
+      "statement": "Observe: ↑ ↖ ← ↙ ↓ ?",
+      "prompt": "Qual é a próxima seta?",
+      "options": [
+        "↙",
+        "↗",
+        "↓",
+        "→",
+        "↘"
+      ],
+      "correct_index": 4,
+      "explanation": "A seta gira 45° no sentido anti-horário a cada passo: ↑ ↖ ← ↙ ↓. O próximo passo leva a ↘."
+    },
+    {
+      "id": "fig-21",
+      "difficulty": 3,
+      "statement": "Observe: ■□□□  |  □■□□  |  □□■□  |  □□□■  |  □□■□  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "□■□□",
+        "■■□□",
+        "■□□□",
+        "□□■□",
+        "□□□■"
+      ],
+      "correct_index": 0,
+      "explanation": "O quadrado cheio anda uma casa por vez até a ponta direita e então volta. Depois de □□■□ (voltando), vem □■□□."
+    },
+    {
+      "id": "fig-22",
+      "difficulty": 2,
+      "statement": "Observe: ▲  |  ■■■  |  ▲▲▲▲▲  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "■■■■■■",
+        "▲▲▲▲▲▲",
+        "■■■■■■■",
+        "■■■■■■■■",
+        "▲▲▲▲▲▲▲"
+      ],
+      "correct_index": 2,
+      "explanation": "A forma alterna entre ▲ e ■, e a quantidade cresce de 2 em 2: 1, 3, 5. A próxima tem 7 quadrados."
+    },
+    {
+      "id": "fig-23",
+      "difficulty": 1,
+      "statement": "Observe: ○ ◔ ◑ ◕ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "◒",
+        "◔",
+        "●",
+        "○",
+        "◑"
+      ],
+      "correct_index": 2,
+      "explanation": "O círculo vai sendo preenchido um quarto por vez: vazio, ¼, ½, ¾. O próximo é o círculo cheio."
+    },
+    {
+      "id": "fig-24",
+      "difficulty": 3,
+      "statement": "Observe os pares: [▲ ↑]  [■ →]  [● ↓]  [▲ ←]  [? ?]",
+      "prompt": "Qual par vem a seguir?",
+      "options": [
+        "● ←",
+        "■ →",
+        "● ↑",
+        "▲ ↑",
+        "■ ↑"
+      ],
+      "correct_index": 4,
+      "explanation": "A forma segue o ciclo ▲ ■ ● (3 passos) e a seta gira 90° no sentido horário (4 passos). O 5º par tem a 2ª forma (■) e a seta de volta a ↑."
+    },
+    {
+      "id": "fig-25",
+      "difficulty": 3,
+      "statement": "Observe: ■ ● ▲ ▲ ● ■ ■ ● ▲ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "◆",
+        "★",
+        "▲",
+        "●",
+        "■"
+      ],
+      "correct_index": 2,
+      "explanation": "O bloco ■ ● ▲ ▲ ● ■ (ida e volta) se repete. A 10ª figura é a 4ª do bloco: ▲."
+    },
+    {
+      "id": "fig-26",
+      "difficulty": 1,
+      "statement": "Observe: ◀ ▲ ▶ ▼ ◀ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "▼",
+        "△",
+        "◀",
+        "▲",
+        "▶"
+      ],
+      "correct_index": 3,
+      "explanation": "O triângulo gira 90° no sentido horário a cada passo: esquerda, cima, direita, baixo e volta à esquerda. Depois de ◀ vem ▲."
+    },
+    {
+      "id": "fig-27",
+      "difficulty": 2,
+      "statement": "Observe: ◢ ◣ ◤ ◥ ◢ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "◣",
+        "◥",
+        "◢",
+        "◤",
+        "▲"
+      ],
+      "correct_index": 0,
+      "explanation": "O canto do triângulo gira 90° no sentido horário a cada passo: inferior direito, inferior esquerdo, superior esquerdo, superior direito e de volta. Depois de ◢ vem ◣."
+    },
+    {
+      "id": "fig-28",
+      "difficulty": 2,
+      "statement": "Uma sequência repete sempre o bloco ▲ ■ ● ◆: ▲ ■ ● ◆ ▲ ■ ● ◆ …",
+      "prompt": "Qual é a 50ª figura?",
+      "options": [
+        "★",
+        "■",
+        "▲",
+        "●",
+        "◆"
+      ],
+      "correct_index": 1,
+      "explanation": "O bloco tem 4 figuras. 50 ÷ 4 dá 12 blocos completos e resto 2. A 50ª é a 2ª do bloco: ■."
+    },
+    {
+      "id": "fig-29",
+      "difficulty": 2,
+      "statement": "Observe: ● ■ ○ □ ● ■ ○ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "○",
+        "▲",
+        "●",
+        "■",
+        "□"
+      ],
+      "correct_index": 4,
+      "explanation": "O bloco ● ■ ○ □ se repete: círculo e quadrado cheios, depois os dois vazios. A 8ª figura é a última do bloco: □."
+    },
+    {
+      "id": "fig-30",
+      "difficulty": 3,
+      "statement": "Uma seta começa apontando para a direita (→) e, a cada nova figura, gira 45° no sentido anti-horário: → ↗ ↑ ↖ …",
+      "prompt": "Para onde aponta a seta na 20ª figura?",
+      "options": [
+        "↖",
+        "←",
+        "↑",
+        "↙",
+        "↗"
+      ],
+      "correct_index": 0,
+      "explanation": "São 8 posições até a seta voltar a →. Da 1ª à 20ª figura há 19 giros; 19 = 2 × 8 + 3. Três giros de 45° a partir de → levam a ↖."
+    },
+    {
+      "id": "fig-31",
+      "difficulty": 1,
+      "statement": "Observe: ▲ ▼ ▲ ▼ ▲ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "■",
+        "▼",
+        "◀",
+        "▲",
+        "▶"
+      ],
+      "correct_index": 1,
+      "explanation": "O triângulo alterna entre para cima e para baixo. Depois de ▲ vem ▼."
+    },
+    {
+      "id": "fig-32",
+      "difficulty": 1,
+      "statement": "Observe: ■ ■ □ ■ ■ □ ■ ■ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "□",
+        "●",
+        "■",
+        "▲",
+        "○"
+      ],
+      "correct_index": 0,
+      "explanation": "O bloco ■ ■ □ se repete. A 9ª figura é a última do bloco: □."
+    },
+    {
+      "id": "fig-33",
+      "difficulty": 2,
+      "statement": "Observe: ★  |  ★★  |  ★★★★  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "★★★★★★★★",
+        "★★★★★★",
+        "★★★★★★★★★★★★★★★★",
+        "★★★★★★★",
+        "★★★★★"
+      ],
+      "correct_index": 0,
+      "explanation": "A quantidade de estrelas dobra a cada figura: 1, 2, 4. A próxima tem 8."
+    },
+    {
+      "id": "fig-34",
+      "difficulty": 2,
+      "statement": "Observe: ↑ ↓ → ← ↑ ↓ ?",
+      "prompt": "Qual é a próxima seta?",
+      "options": [
+        "↗",
+        "↓",
+        "←",
+        "↑",
+        "→"
+      ],
+      "correct_index": 4,
+      "explanation": "O bloco ↑ ↓ → ← se repete (um par vertical, depois um horizontal). A 7ª seta é a 3ª do bloco: →."
+    },
+    {
+      "id": "fig-35",
+      "difficulty": 2,
+      "statement": "Observe: ●●○○○  |  ○●●○○  |  ○○●●○  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "○○●●○",
+        "○○○●●",
+        "●○○○●",
+        "○●●○○",
+        "●●○○○"
+      ],
+      "correct_index": 1,
+      "explanation": "O par de bolinhas cheias anda uma casa para a direita a cada figura. A próxima posição é nas duas últimas casas."
+    },
+    {
+      "id": "fig-36",
+      "difficulty": 1,
+      "statement": "Observe: △ ▲ □ ■ ○ ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "○",
+        "◆",
+        "●",
+        "▲",
+        "□"
+      ],
+      "correct_index": 2,
+      "explanation": "Cada forma aparece vazia e depois cheia: △ ▲, □ ■, ○ ●. Depois de ○ vem ●."
+    },
+    {
+      "id": "fig-37",
+      "difficulty": 2,
+      "statement": "Observe os pares: [● ↑]  [● →]  [○ ↓]  [○ ←]  [● ↑]  [? ?]",
+      "prompt": "Qual par vem a seguir?",
+      "options": [
+        "● ←",
+        "○ →",
+        "● →",
+        "● ↓",
+        "○ ↑"
+      ],
+      "correct_index": 2,
+      "explanation": "A seta gira 90° no sentido horário a cada par, e a bolinha troca entre cheia e vazia a cada dois pares (●, ●, ○, ○, ●, ●…). O 6º par é ● →."
+    },
+    {
+      "id": "fig-38",
+      "difficulty": 2,
+      "statement": "Uma sequência repete sempre o bloco ● ● ▲ ■ ■ ■: ● ● ▲ ■ ■ ■ ● ● ▲ …",
+      "prompt": "Qual é a 40ª figura?",
+      "options": [
+        "◆",
+        "▲",
+        "●",
+        "■",
+        "○"
+      ],
+      "correct_index": 3,
+      "explanation": "O bloco tem 6 figuras. 40 ÷ 6 dá 6 blocos completos (36 figuras) e resto 4. A 40ª é a 4ª do bloco: ■."
+    },
+    {
+      "id": "fig-39",
+      "difficulty": 3,
+      "statement": "Observe: ▲  |  ▲▲▲  |  ▲▲▲▲▲▲  |  ?",
+      "prompt": "Qual figura vem a seguir?",
+      "options": [
+        "▲▲▲▲▲▲▲▲",
+        "▲▲▲▲▲▲▲▲▲",
+        "▲▲▲▲▲▲▲",
+        "▲▲▲▲▲▲▲▲▲▲",
+        "▲▲▲▲▲▲▲▲▲▲▲▲"
+      ],
+      "correct_index": 3,
+      "explanation": "As quantidades são 1, 3, 6: soma-se 2, depois 3. Agora soma-se 4: a próxima tem 10 triângulos."
+    },
+    {
+      "id": "fig-40",
+      "difficulty": 3,
+      "statement": "Uma seta começa apontando para cima (↑) e, a cada nova figura, gira 135° no sentido horário.",
+      "prompt": "Para onde aponta a seta na 10ª figura?",
+      "options": [
+        "↗",
+        "↓",
+        "↙",
+        "→",
+        "↘"
+      ],
+      "correct_index": 4,
+      "explanation": "Cada giro de 135° equivale a 3 passos de 45°. Da 1ª à 10ª figura há 9 giros: 27 passos de 45°. Como 8 passos dão uma volta completa, 27 = 3 × 8 + 3: sobram 3 passos a partir de ↑, que levam a ↘."
     }
   ]
 }

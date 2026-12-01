@@ -50,7 +50,7 @@ function FocusCard() {
           Foco
         </span>
         <p className="text-sm leading-[1.45]">
-          Cada questão tem cinco alternativas e um cronômetro. A ideia é responder em até 1m30, com calma e sem travar.
+          Cada questão tem cinco alternativas e um cronômetro. A ideia é responder em até 1m30.
         </p>
         {/* Ilustração do cronômetro, não o tempo de verdade. */}
         <div aria-hidden="true" className="flex items-center gap-2">

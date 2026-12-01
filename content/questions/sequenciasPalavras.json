@@ -229,6 +229,381 @@
       ],
       "correct_index": 4,
       "explanation": "Cada palavra começa com a última sílaba da anterior: BO-LA, LA-TA, TA-CO, CO-LA. A próxima começa com LA: LAMA."
+    },
+    {
+      "id": "pal-16",
+      "difficulty": 1,
+      "statement": "Médico está para hospital assim como professor está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "aula",
+        "giz",
+        "livro",
+        "escola",
+        "aluno"
+      ],
+      "correct_index": 3,
+      "explanation": "É a relação profissional → local de trabalho. O médico trabalha no hospital; o professor, na escola."
+    },
+    {
+      "id": "pal-17",
+      "difficulty": 1,
+      "statement": "Dia está para noite assim como verão está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "calor",
+        "outono",
+        "inverno",
+        "sol",
+        "primavera"
+      ],
+      "correct_index": 2,
+      "explanation": "É uma relação de opostos. O oposto do dia é a noite; o oposto do verão é o inverno."
+    },
+    {
+      "id": "pal-18",
+      "difficulty": 1,
+      "statement": "Cachorro está para latir assim como gato está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "rugir",
+        "relinchar",
+        "uivar",
+        "miar",
+        "cacarejar"
+      ],
+      "correct_index": 3,
+      "explanation": "É a relação animal → som que ele faz. O cachorro late; o gato mia."
+    },
+    {
+      "id": "pal-19",
+      "difficulty": 1,
+      "statement": "Olho está para ver assim como ouvido está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "ouvir",
+        "som",
+        "orelha",
+        "falar",
+        "cheirar"
+      ],
+      "correct_index": 0,
+      "explanation": "É a relação órgão → função. O olho serve para ver; o ouvido, para ouvir."
+    },
+    {
+      "id": "pal-20",
+      "difficulty": 2,
+      "statement": "Algumas palavras, lidas de trás para frente, formam outra palavra.",
+      "prompt": "Qual das palavras abaixo tem essa característica?",
+      "options": [
+        "CASA",
+        "BOLA",
+        "MESA",
+        "LIVRO",
+        "ATOR"
+      ],
+      "correct_index": 4,
+      "explanation": "ATOR de trás para frente é ROTA. As outras viram ASAC, ASEM, ALOB e ORVIL, que não são palavras."
+    },
+    {
+      "id": "pal-21",
+      "difficulty": 2,
+      "statement": "Em um código, cada letra é trocada pela anterior no alfabeto (e o A vira Z). Assim, BOLA vira ANKZ.",
+      "prompt": "Como fica a palavra GATO?",
+      "options": [
+        "GZSN",
+        "FZSO",
+        "FASN",
+        "HBUP",
+        "FZSN"
+      ],
+      "correct_index": 4,
+      "explanation": "Cada letra volta uma posição: G → F, A → Z, T → S, O → N. Resultado: FZSN."
+    },
+    {
+      "id": "pal-22",
+      "difficulty": 3,
+      "statement": "Em um código, cada letra é trocada pela letra na posição espelhada do alfabeto: A ↔ Z, B ↔ Y, C ↔ X, e assim por diante.",
+      "prompt": "Como fica a palavra MAR?",
+      "options": [
+        "NAI",
+        "NZI",
+        "MZI",
+        "OZI",
+        "NZJ"
+      ],
+      "correct_index": 1,
+      "explanation": "A letra de posição p vira a de posição 27 − p. M (13) vira N (14), A (1) vira Z (26), R (18) vira I (9). Resultado: NZI."
+    },
+    {
+      "id": "pal-23",
+      "difficulty": 1,
+      "statement": "Observe: PÁ, MAR, CASA, PRATO, …",
+      "prompt": "Qual palavra continua a sequência?",
+      "options": [
+        "LIVRO",
+        "JANELA",
+        "SOL",
+        "MESA",
+        "CADEIRA"
+      ],
+      "correct_index": 1,
+      "explanation": "Cada palavra tem uma letra a mais que a anterior: 2, 3, 4, 5. A próxima deve ter 6 letras: JANELA."
+    },
+    {
+      "id": "pal-24",
+      "difficulty": 2,
+      "statement": "Observe: ANEL, ESCOLA, ILHA, ÔNIBUS, …",
+      "prompt": "Qual palavra continua a sequência?",
+      "options": [
+        "UVA",
+        "IGREJA",
+        "OVO",
+        "BOLA",
+        "ÁRVORE"
+      ],
+      "correct_index": 0,
+      "explanation": "As palavras começam com as vogais em ordem: A, E, I, O. A próxima começa com U: UVA."
+    },
+    {
+      "id": "pal-25",
+      "difficulty": 1,
+      "statement": "Observe: VIOLINO, FLAUTA, PIANO, TAMBOR, PINCEL.",
+      "prompt": "Qual palavra não pertence ao grupo?",
+      "options": [
+        "PIANO",
+        "FLAUTA",
+        "PINCEL",
+        "TAMBOR",
+        "VIOLINO"
+      ],
+      "correct_index": 2,
+      "explanation": "Violino, flauta, piano e tambor são instrumentos musicais. Pincel é um objeto de pintura."
+    },
+    {
+      "id": "pal-26",
+      "difficulty": 2,
+      "statement": "Observe: JÚPITER, MARTE, VÊNUS, LUA, SATURNO.",
+      "prompt": "Qual palavra não pertence ao grupo?",
+      "options": [
+        "LUA",
+        "JÚPITER",
+        "SATURNO",
+        "VÊNUS",
+        "MARTE"
+      ],
+      "correct_index": 0,
+      "explanation": "Júpiter, Marte, Vênus e Saturno são planetas. A Lua é um satélite natural da Terra."
+    },
+    {
+      "id": "pal-27",
+      "difficulty": 3,
+      "statement": "Algumas palavras escondem outras em letras seguidas, como SOLDADO, que contém SOL.",
+      "prompt": "Qual palavra abaixo esconde o nome de uma fruta?",
+      "options": [
+        "BOLACHA",
+        "PERAMBULAR",
+        "MARTELO",
+        "JANELA",
+        "CORTINA"
+      ],
+      "correct_index": 1,
+      "explanation": "PERAMBULAR começa com PERA. Nas outras não há nome de fruta em letras seguidas."
+    },
+    {
+      "id": "pal-28",
+      "difficulty": 2,
+      "statement": "Cirurgião está para bisturi assim como carpinteiro está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "oficina",
+        "móvel",
+        "madeira",
+        "prego",
+        "serrote"
+      ],
+      "correct_index": 4,
+      "explanation": "É a relação profissional → ferramenta que ele usa. O cirurgião usa o bisturi; o carpinteiro, o serrote. Madeira e prego são materiais, não ferramentas."
+    },
+    {
+      "id": "pal-29",
+      "difficulty": 2,
+      "statement": "Água está para sede assim como comida está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "sabor",
+        "cozinha",
+        "fome",
+        "boca",
+        "prato"
+      ],
+      "correct_index": 2,
+      "explanation": "É a relação o que satisfaz → necessidade. A água mata a sede; a comida mata a fome."
+    },
+    {
+      "id": "pal-30",
+      "difficulty": 3,
+      "statement": "Em um código, cada letra vale a sua posição no alfabeto (A = 1, B = 2, …, Z = 26). Assim, CAB vale 3 + 1 + 2 = 6.",
+      "prompt": "Quanto vale a palavra LUA?",
+      "options": [
+        "36",
+        "33",
+        "35",
+        "34",
+        "24"
+      ],
+      "correct_index": 3,
+      "explanation": "L é a 12ª letra, U é a 21ª e A é a 1ª: 12 + 21 + 1 = 34."
+    },
+    {
+      "id": "pal-31",
+      "difficulty": 1,
+      "statement": "Pão está para padeiro assim como carne está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "cozinheiro",
+        "boi",
+        "açougueiro",
+        "garçom",
+        "churrasco"
+      ],
+      "correct_index": 2,
+      "explanation": "É a relação produto → profissional que o vende ou prepara para venda. O padeiro faz o pão; o açougueiro corta e vende a carne."
+    },
+    {
+      "id": "pal-32",
+      "difficulty": 1,
+      "statement": "Rápido está para lento assim como cheio está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "aberto",
+        "grande",
+        "repleto",
+        "pesado",
+        "vazio"
+      ],
+      "correct_index": 4,
+      "explanation": "É uma relação de opostos. O oposto de rápido é lento; o de cheio é vazio. “Repleto” é sinônimo, não oposto."
+    },
+    {
+      "id": "pal-33",
+      "difficulty": 2,
+      "statement": "Peixe está para cardume assim como lobo está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "rebanho",
+        "manada",
+        "revoada",
+        "enxame",
+        "alcateia"
+      ],
+      "correct_index": 4,
+      "explanation": "É a relação animal → nome do grupo. Peixes formam cardumes; lobos formam alcateias. Manada é de bois ou elefantes, enxame de abelhas e revoada de aves."
+    },
+    {
+      "id": "pal-34",
+      "difficulty": 1,
+      "statement": "Dedo está para mão assim como pétala está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "raiz",
+        "flor",
+        "caule",
+        "jardim",
+        "perfume"
+      ],
+      "correct_index": 1,
+      "explanation": "É a relação parte → todo. O dedo faz parte da mão; a pétala faz parte da flor."
+    },
+    {
+      "id": "pal-35",
+      "difficulty": 2,
+      "statement": "Em um código, cada letra é trocada pela que está duas posições à frente no alfabeto (Y vira A e Z vira B). Assim, CASA vira ECUC.",
+      "prompt": "Como fica a palavra MEL?",
+      "options": [
+        "OGN",
+        "OGM",
+        "NFM",
+        "KCJ",
+        "PHO"
+      ],
+      "correct_index": 0,
+      "explanation": "Cada letra avança duas posições: M → O, E → G, L → N. Resultado: OGN."
+    },
+    {
+      "id": "pal-36",
+      "difficulty": 2,
+      "statement": "Considere a palavra SOMAR.",
+      "prompt": "Qual das palavras abaixo usa exatamente as mesmas letras de SOMAR?",
+      "options": [
+        "MARES",
+        "MORAL",
+        "ROSAS",
+        "RAMOS",
+        "SOMAS"
+      ],
+      "correct_index": 3,
+      "explanation": "SOMAR tem as letras S, O, M, A e R, uma vez cada. RAMOS usa exatamente essas cinco. As outras repetem letras ou usam letras que SOMAR não tem."
+    },
+    {
+      "id": "pal-37",
+      "difficulty": 3,
+      "statement": "Cada palavra é obtida da anterior trocando uma única letra, sem mudar as outras de lugar: GATO → RATO → RAMO → …",
+      "prompt": "Qual palavra pode continuar a sequência?",
+      "options": [
+        "GALO",
+        "REMO",
+        "PRATO",
+        "RAMOS",
+        "MATO"
+      ],
+      "correct_index": 1,
+      "explanation": "De RAMO para REMO, só o A vira E. MATO e GALO mudam mais de uma letra, PRATO tem uma letra a mais e RAMOS acrescenta uma letra em vez de trocar."
+    },
+    {
+      "id": "pal-38",
+      "difficulty": 1,
+      "statement": "Observe: TRISTE, ALEGRE, CONTENTE, FELIZ, RADIANTE.",
+      "prompt": "Qual palavra não pertence ao grupo?",
+      "options": [
+        "ALEGRE",
+        "FELIZ",
+        "RADIANTE",
+        "TRISTE",
+        "CONTENTE"
+      ],
+      "correct_index": 3,
+      "explanation": "Alegre, contente, feliz e radiante têm sentido parecido. Triste tem o sentido oposto."
+    },
+    {
+      "id": "pal-39",
+      "difficulty": 3,
+      "statement": "Arquiteto está para planta assim como maestro está para…",
+      "prompt": "Qual palavra completa a analogia?",
+      "options": [
+        "música",
+        "palco",
+        "partitura",
+        "batuta",
+        "orquestra"
+      ],
+      "correct_index": 2,
+      "explanation": "É a relação profissional → documento que guia o trabalho. O arquiteto segue a planta; o maestro segue a partitura. A batuta é uma ferramenta, e a orquestra é o grupo que ele rege."
+    },
+    {
+      "id": "pal-40",
+      "difficulty": 2,
+      "statement": "Em um código, cada letra é trocada pela sua posição no alfabeto, com hífens entre os números. Assim, BOI vira 2-15-9.",
+      "prompt": "Que palavra é 13-1-18?",
+      "options": [
+        "MAR",
+        "MAS",
+        "LAR",
+        "MAL",
+        "NAR"
+      ],
+      "correct_index": 0,
+      "explanation": "13 é M, 1 é A e 18 é R: MAR."
     }
   ]
 }

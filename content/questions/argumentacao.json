@@ -229,6 +229,381 @@
       ],
       "correct_index": 1,
       "explanation": "Os preguiçosos não são disciplinados e, por isso, não são músicos. Os estudantes preguiçosos, então, não são músicos."
+    },
+    {
+      "id": "arg-16",
+      "difficulty": 1,
+      "statement": "Se o sinal fica vermelho, os carros param. O sinal ficou vermelho.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Nada se pode concluir.",
+        "O sinal não ficou vermelho.",
+        "Os carros pararam.",
+        "O sinal vai ficar verde em seguida.",
+        "Os carros não pararam."
+      ],
+      "correct_index": 2,
+      "explanation": "É o modus ponens: se “p → q” vale e p aconteceu, então q acontece. O sinal ficou vermelho, logo os carros pararam."
+    },
+    {
+      "id": "arg-17",
+      "difficulty": 1,
+      "statement": "Todo mamífero respira. A baleia é um mamífero.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Nada se pode concluir sobre a baleia.",
+        "A baleia não respira.",
+        "Alguns mamíferos não respiram.",
+        "Todo animal que respira é mamífero.",
+        "A baleia respira."
+      ],
+      "correct_index": 4,
+      "explanation": "A baleia está dentro do grupo dos mamíferos, e esse grupo está todo dentro do grupo dos que respiram. Logo, a baleia respira."
+    },
+    {
+      "id": "arg-18",
+      "difficulty": 2,
+      "statement": "Nenhum peixe é mamífero. Alguns animais aquáticos são peixes.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Todos os animais aquáticos são peixes.",
+        "Alguns animais aquáticos não são mamíferos.",
+        "Todo mamífero é aquático.",
+        "Nenhum animal aquático é mamífero.",
+        "Alguns mamíferos são peixes."
+      ],
+      "correct_index": 1,
+      "explanation": "Os aquáticos que são peixes não podem ser mamíferos. Então existem aquáticos que não são mamíferos. Não dá para dizer que nenhum aquático é mamífero: pode haver outros aquáticos, como a baleia."
+    },
+    {
+      "id": "arg-19",
+      "difficulty": 2,
+      "statement": "Lia viaja de ônibus ou de trem. Se viaja de trem, chega cedo. Lia não chegou cedo.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Lia viajou de trem e de ônibus.",
+        "Lia viajou de trem.",
+        "Lia viajou de ônibus.",
+        "Nada se pode concluir.",
+        "Lia não viajou."
+      ],
+      "correct_index": 2,
+      "explanation": "Se tivesse ido de trem, teria chegado cedo; como não chegou cedo, não foi de trem. Como foi de ônibus ou de trem, só sobra o ônibus."
+    },
+    {
+      "id": "arg-20",
+      "difficulty": 2,
+      "statement": "Todos os engenheiros sabem cálculo. Alguns engenheiros são poetas.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Alguns poetas sabem cálculo.",
+        "Nenhum poeta sabe cálculo.",
+        "Todos que sabem cálculo são engenheiros.",
+        "Alguns engenheiros não sabem cálculo.",
+        "Todos os poetas sabem cálculo."
+      ],
+      "correct_index": 0,
+      "explanation": "Os engenheiros que são poetas também sabem cálculo, porque todo engenheiro sabe. Então existem poetas que sabem cálculo. Sobre os outros poetas, nada se sabe."
+    },
+    {
+      "id": "arg-21",
+      "difficulty": 2,
+      "statement": "Nenhum covarde é herói. Todos os soldados são heróis.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Nenhum soldado é covarde.",
+        "Todo herói é covarde.",
+        "Todo herói é soldado.",
+        "Alguns soldados são covardes.",
+        "Alguns covardes são soldados."
+      ],
+      "correct_index": 0,
+      "explanation": "Os soldados estão dentro do grupo dos heróis, e esse grupo não tem nenhum covarde. Logo, nenhum soldado é covarde."
+    },
+    {
+      "id": "arg-22",
+      "difficulty": 3,
+      "statement": "Cada alternativa apresenta um argumento curto.",
+      "prompt": "Qual deles é inválido?",
+      "options": [
+        "Se estudo, aprendo. Aprendi. Logo, estudei.",
+        "Se estudo, aprendo. Não aprendi. Logo, não estudei.",
+        "Se estudo, aprendo. Estudei. Logo, aprendi.",
+        "Estudo ou trabalho. Não estudo. Logo, trabalho.",
+        "Se estudo, aprendo. Se aprendo, passo. Logo, se estudo, passo."
+      ],
+      "correct_index": 0,
+      "explanation": "Afirmar a segunda parte de uma condicional não garante a primeira: é possível aprender sem estudar. Os outros são formas válidas (modus ponens, modus tollens, silogismo disjuntivo e cadeia de condicionais)."
+    },
+    {
+      "id": "arg-23",
+      "difficulty": 2,
+      "statement": "Alguns artistas são tímidos. Nenhum tímido é vendedor.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Todos os vendedores são artistas.",
+        "Alguns artistas não são vendedores.",
+        "Todos os artistas são tímidos.",
+        "Nenhum artista é vendedor.",
+        "Alguns vendedores são tímidos."
+      ],
+      "correct_index": 1,
+      "explanation": "Os artistas tímidos não podem ser vendedores, já que nenhum tímido é vendedor. Então há artistas que não são vendedores. Sobre os artistas não tímidos, nada se sabe."
+    },
+    {
+      "id": "arg-24",
+      "difficulty": 3,
+      "statement": "Se chove, fico em casa. Se faz sol, vou ao parque. Choveu ou fez sol.",
+      "prompt": "O que se conclui com certeza?",
+      "options": [
+        "Fiquei em casa e fui ao parque.",
+        "Nada se pode concluir.",
+        "Fiquei em casa.",
+        "Fui ao parque.",
+        "Fiquei em casa ou fui ao parque."
+      ],
+      "correct_index": 4,
+      "explanation": "É um dilema: se choveu, fiquei em casa; se fez sol, fui ao parque. Como aconteceu um dos dois, pelo menos uma das consequências aconteceu. Não dá para saber qual."
+    },
+    {
+      "id": "arg-25",
+      "difficulty": 1,
+      "statement": "Nenhuma ave tem dentes. O pardal é uma ave.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Todo animal sem dentes é ave.",
+        "Algumas aves têm dentes.",
+        "Nada se pode concluir sobre o pardal.",
+        "O pardal não tem dentes.",
+        "O pardal tem dentes."
+      ],
+      "correct_index": 3,
+      "explanation": "O pardal está no grupo das aves, e nenhuma ave tem dentes. Logo, o pardal não tem dentes."
+    },
+    {
+      "id": "arg-26",
+      "difficulty": 3,
+      "statement": "Todo A é B. Algum C não é B.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Nenhum C é A.",
+        "Algum A não é C.",
+        "Todo B é A.",
+        "Algum C é A.",
+        "Algum C não é A."
+      ],
+      "correct_index": 4,
+      "explanation": "Existe um C fora de B. Como todo A está dentro de B, esse C também está fora de A. Logo, algum C não é A."
+    },
+    {
+      "id": "arg-27",
+      "difficulty": 2,
+      "statement": "Lia sai se, e somente se, Rui fica. Rui não ficou.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Lia saiu.",
+        "Lia saiu e Rui ficou.",
+        "Lia não saiu.",
+        "Nada se pode concluir.",
+        "Lia saiu ou Rui ficou."
+      ],
+      "correct_index": 2,
+      "explanation": "Na bicondicional, as duas partes têm sempre o mesmo valor. Como Rui não ficou, Lia também não saiu."
+    },
+    {
+      "id": "arg-28",
+      "difficulty": 3,
+      "statement": "Todos os juízes são advogados. Alguns advogados são professores. Nenhum professor é corrupto.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Nenhum juiz é corrupto.",
+        "Alguns juízes são professores.",
+        "Alguns corruptos são juízes.",
+        "Alguns advogados não são corruptos.",
+        "Todo advogado é juiz."
+      ],
+      "correct_index": 3,
+      "explanation": "Os advogados que são professores não são corruptos. Logo, alguns advogados não são corruptos. Sobre os juízes nada se garante: eles podem não estar entre os advogados professores."
+    },
+    {
+      "id": "arg-29",
+      "difficulty": 2,
+      "statement": "Marta é engenheira ou arquiteta. Se é arquiteta, desenha plantas. Marta não é engenheira.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Marta é engenheira.",
+        "Nada se pode concluir.",
+        "Marta não desenha plantas.",
+        "Marta desenha plantas.",
+        "Marta não é arquiteta."
+      ],
+      "correct_index": 3,
+      "explanation": "Como Marta não é engenheira, é arquiteta. E, sendo arquiteta, desenha plantas."
+    },
+    {
+      "id": "arg-30",
+      "difficulty": 3,
+      "statement": "Nenhum A é B. Nenhum B é C.",
+      "prompt": "O que se pode concluir sobre A e C?",
+      "options": [
+        "Algum A é C.",
+        "Nada se pode concluir sobre a relação entre A e C.",
+        "Algum A não é C.",
+        "Todo A é C.",
+        "Nenhum A é C."
+      ],
+      "correct_index": 1,
+      "explanation": "As duas premissas só falam de B. A e C podem ser separados, se sobrepor em parte ou até coincidir, sem contrariar nada. Por isso, nada se conclui."
+    },
+    {
+      "id": "arg-31",
+      "difficulty": 1,
+      "statement": "Se Júlio treina, ele vence. Se ele vence, ganha medalha. Júlio treinou.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Júlio ganhou medalha.",
+        "Júlio não ganhou medalha.",
+        "Só quem treina vence.",
+        "Nada se pode concluir.",
+        "Júlio não venceu."
+      ],
+      "correct_index": 0,
+      "explanation": "Júlio treinou, então venceu. Como venceu, ganhou medalha. É uma cadeia de condicionais."
+    },
+    {
+      "id": "arg-32",
+      "difficulty": 2,
+      "statement": "Alguns gatos não são dóceis. Todos os gatos são felinos.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Alguns gatos não são felinos.",
+        "Alguns felinos não são dóceis.",
+        "Todos os felinos são dóceis.",
+        "Nenhum felino é dócil.",
+        "Todos os felinos são gatos."
+      ],
+      "correct_index": 1,
+      "explanation": "Os gatos não dóceis também são felinos. Então existem felinos que não são dóceis."
+    },
+    {
+      "id": "arg-33",
+      "difficulty": 2,
+      "statement": "Nenhum metal é isolante. Todo plástico é isolante.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Algum isolante é metal.",
+        "Algum plástico é metal.",
+        "Nenhum plástico é metal.",
+        "Todo metal é plástico.",
+        "Todo isolante é plástico."
+      ],
+      "correct_index": 2,
+      "explanation": "Todo plástico está no grupo dos isolantes, e nenhum metal está nesse grupo. Logo, nenhum plástico é metal."
+    },
+    {
+      "id": "arg-34",
+      "difficulty": 3,
+      "statement": "Todo pianista é músico. Todo violinista é músico.",
+      "prompt": "O que se pode concluir sobre pianistas e violinistas?",
+      "options": [
+        "Algum pianista é violinista.",
+        "Nenhum pianista é violinista.",
+        "Algum pianista não é violinista.",
+        "Nada se pode concluir sobre pianistas e violinistas.",
+        "Todo pianista é violinista."
+      ],
+      "correct_index": 3,
+      "explanation": "Os dois grupos estão dentro do grupo dos músicos, mas isso não diz se eles se cruzam: podem coincidir, se sobrepor em parte ou ser separados."
+    },
+    {
+      "id": "arg-35",
+      "difficulty": 3,
+      "statement": "Se chover, o jogo é cancelado. Se ventar, o voo atrasa. O jogo não foi cancelado ou o voo não atrasou.",
+      "prompt": "O que se conclui com certeza?",
+      "options": [
+        "Choveu.",
+        "Nada se pode concluir.",
+        "Não choveu e não ventou.",
+        "Não choveu ou não ventou.",
+        "Ventou."
+      ],
+      "correct_index": 3,
+      "explanation": "Se o jogo não foi cancelado, não choveu; se o voo não atrasou, não ventou. Como pelo menos uma das duas coisas aconteceu, pelo menos uma causa não aconteceu: não choveu ou não ventou."
+    },
+    {
+      "id": "arg-36",
+      "difficulty": 1,
+      "statement": "Nenhum aluno da turma A usa óculos. Rafael usa óculos.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Nada se pode concluir sobre Rafael.",
+        "Rafael não é aluno da turma A.",
+        "Rafael é aluno da turma A.",
+        "Alguns alunos da turma A usam óculos.",
+        "Os alunos da turma A não enxergam bem."
+      ],
+      "correct_index": 1,
+      "explanation": "Se Rafael fosse da turma A, não usaria óculos. Como usa, não é da turma A."
+    },
+    {
+      "id": "arg-37",
+      "difficulty": 3,
+      "statement": "Queremos concluir “Alguns atletas são vegetarianos” a partir da premissa “Todos os maratonistas são atletas”.",
+      "prompt": "Qual premissa, se acrescentada, torna o argumento válido?",
+      "options": [
+        "Alguns vegetarianos não são maratonistas.",
+        "Nenhum maratonista é vegetariano.",
+        "Alguns atletas não são maratonistas.",
+        "Todos os atletas são maratonistas.",
+        "Alguns maratonistas são vegetarianos."
+      ],
+      "correct_index": 4,
+      "explanation": "Se alguns maratonistas são vegetarianos, esses maratonistas também são atletas (todo maratonista é). Então existem atletas vegetarianos. As outras premissas não garantem que algum atleta seja vegetariano."
+    },
+    {
+      "id": "arg-38",
+      "difficulty": 2,
+      "statement": "Ou Rui viaja, ou Rui trabalha, mas não as duas coisas. Rui viajou.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Rui trabalhou.",
+        "Rui viajou e trabalhou.",
+        "Nada se pode concluir.",
+        "Rui não viajou.",
+        "Rui não trabalhou."
+      ],
+      "correct_index": 4,
+      "explanation": "No “ou exclusivo”, só uma das duas coisas acontece. Como Rui viajou, ele não trabalhou."
+    },
+    {
+      "id": "arg-39",
+      "difficulty": 3,
+      "statement": "Todo programador sabe lógica. Quem sabe lógica resolve enigmas. Alguns designers não resolvem enigmas.",
+      "prompt": "Qual conclusão é necessariamente verdadeira?",
+      "options": [
+        "Nenhum designer é programador.",
+        "Alguns programadores não resolvem enigmas.",
+        "Alguns designers não são programadores.",
+        "Alguns designers sabem lógica.",
+        "Todos que resolvem enigmas são programadores."
+      ],
+      "correct_index": 2,
+      "explanation": "Todo programador sabe lógica e, por isso, resolve enigmas. Os designers que não resolvem enigmas, então, não podem ser programadores. Não dá para dizer que nenhum designer é programador: os outros designers podem ser."
+    },
+    {
+      "id": "arg-40",
+      "difficulty": 2,
+      "statement": "Só os sócios podem votar na assembleia. Carla votou.",
+      "prompt": "O que se conclui?",
+      "options": [
+        "Carla é sócia.",
+        "Nada se pode concluir sobre Carla.",
+        "Alguns sócios não votaram.",
+        "Carla não é sócia.",
+        "Todo sócio votou."
+      ],
+      "correct_index": 0,
+      "explanation": "“Só os sócios podem votar” quer dizer: todo mundo que vota é sócio. Carla votou, então é sócia. A frase não diz que todo sócio vota."
     }
   ]
 }

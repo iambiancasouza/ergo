@@ -229,6 +229,381 @@
       ],
       "correct_index": 4,
       "explanation": "A teve 3/5 e B, 2/5 dos votos. A diferença, 1/5, vale 1.200 votos. O total é 5 × 1.200 = 6.000."
+    },
+    {
+      "id": "frac-16",
+      "difficulty": 1,
+      "statement": "Paula comeu 2/9 de uma torta, e Rafa comeu 4/9.",
+      "prompt": "Que fração da torta sobrou?",
+      "options": [
+        "2/9",
+        "1/9",
+        "4/9",
+        "2/3",
+        "1/3"
+      ],
+      "correct_index": 4,
+      "explanation": "As duas comeram 2/9 + 4/9 = 6/9. Sobrou 9/9 − 6/9 = 3/9 = 1/3."
+    },
+    {
+      "id": "frac-17",
+      "difficulty": 1,
+      "statement": "Calcule 3/5 + 1/4.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "3/20",
+        "4/9",
+        "1/5",
+        "19/20",
+        "17/20"
+      ],
+      "correct_index": 4,
+      "explanation": "Com denominador comum 20: 3/5 = 12/20 e 1/4 = 5/20. Somando, 17/20. Somar numeradores e denominadores (4/9) é um erro comum."
+    },
+    {
+      "id": "frac-18",
+      "difficulty": 1,
+      "statement": "Um terreno de 1.200 m² teve 3/8 da área usados para construir a casa.",
+      "prompt": "Quantos metros quadrados a casa ocupa?",
+      "options": [
+        "750 m²",
+        "400 m²",
+        "360 m²",
+        "480 m²",
+        "450 m²"
+      ],
+      "correct_index": 4,
+      "explanation": "1.200 ÷ 8 = 150 m² por oitavo. Três oitavos: 3 × 150 = 450 m²."
+    },
+    {
+      "id": "frac-19",
+      "difficulty": 2,
+      "statement": "Calcule 3/4 ÷ 3/8.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "2",
+        "9/32",
+        "3/2",
+        "1/2",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "Para dividir, multiplique pelo inverso da segunda: 3/4 × 8/3 = 24/12 = 2."
+    },
+    {
+      "id": "frac-20",
+      "difficulty": 2,
+      "statement": "Um ciclista percorreu 2/7 de um trajeto pela manhã e 1/3 à tarde. Ainda faltam 24 km.",
+      "prompt": "Qual é o comprimento total do trajeto?",
+      "options": [
+        "63 km",
+        "84 km",
+        "42 km",
+        "56 km",
+        "72 km"
+      ],
+      "correct_index": 0,
+      "explanation": "Ele já fez 2/7 + 1/3 = 6/21 + 7/21 = 13/21. Faltam 8/21, que valem 24 km. Então 1/21 vale 3 km, e o total é 21 × 3 = 63 km."
+    },
+    {
+      "id": "frac-21",
+      "difficulty": 2,
+      "statement": "Em uma escola, 5/8 dos alunos são meninas, e há 90 meninos.",
+      "prompt": "Quantos alunos há na escola?",
+      "options": [
+        "200",
+        "240",
+        "360",
+        "144",
+        "150"
+      ],
+      "correct_index": 1,
+      "explanation": "Os meninos são 3/8 dos alunos. Se 3/8 valem 90, 1/8 vale 30, e o total é 8 × 30 = 240."
+    },
+    {
+      "id": "frac-22",
+      "difficulty": 2,
+      "statement": "Os 2/3 de um número, menos 1/4 desse mesmo número, dão 15.",
+      "prompt": "Que número é esse?",
+      "options": [
+        "40",
+        "24",
+        "30",
+        "36",
+        "45"
+      ],
+      "correct_index": 3,
+      "explanation": "2/3 − 1/4 = 8/12 − 3/12 = 5/12. Se 5/12 do número valem 15, 1/12 vale 3, e o número é 36."
+    },
+    {
+      "id": "frac-23",
+      "difficulty": 2,
+      "statement": "Considere as frações 5/6, 4/5, 7/8, 9/11 e 6/7.",
+      "prompt": "Qual é a menor?",
+      "options": [
+        "7/8",
+        "9/11",
+        "6/7",
+        "4/5",
+        "5/6"
+      ],
+      "correct_index": 3,
+      "explanation": "Todas são “um inteiro menos uma parte”: 1 − 1/6, 1 − 1/5, 1 − 1/8, 1 − 2/11 e 1 − 1/7. A menor é a que perde o maior pedaço: 1/5 (maior que 2/11, 1/6, 1/7 e 1/8). Logo, 4/5."
+    },
+    {
+      "id": "frac-24",
+      "difficulty": 3,
+      "statement": "Uma torneira enche um tanque em 4 horas, e um ralo esvazia o tanque cheio em 6 horas.",
+      "prompt": "Com o tanque vazio e os dois abertos ao mesmo tempo, em quanto tempo o tanque enche?",
+      "options": [
+        "12 horas",
+        "10 horas",
+        "2 horas",
+        "2,4 horas",
+        "5 horas"
+      ],
+      "correct_index": 0,
+      "explanation": "Por hora, a torneira enche 1/4 e o ralo tira 1/6. Juntos, enchem 1/4 − 1/6 = 3/12 − 2/12 = 1/12 por hora: 12 horas."
+    },
+    {
+      "id": "frac-25",
+      "difficulty": 3,
+      "statement": "Lucas gastou 1/4 do seu dinheiro em um livro e 2/3 do que sobrou em uma roupa, ficando com R$ 50.",
+      "prompt": "Quanto Lucas tinha no início?",
+      "options": [
+        "R$ 150",
+        "R$ 200",
+        "R$ 240",
+        "R$ 600",
+        "R$ 300"
+      ],
+      "correct_index": 1,
+      "explanation": "Depois do livro, sobraram 3/4. A roupa levou 2/3 disso, sobrando 1/3 de 3/4 = 1/4 do dinheiro. Se 1/4 vale R$ 50, ele tinha R$ 200."
+    },
+    {
+      "id": "frac-26",
+      "difficulty": 1,
+      "statement": "Calcule 5/6 − 1/3.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "2/3",
+        "4/9",
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Com denominador 6: 1/3 = 2/6. Então 5/6 − 2/6 = 3/6 = 1/2."
+    },
+    {
+      "id": "frac-27",
+      "difficulty": 2,
+      "statement": "Um tanque tinha 120 litros de água. Na segunda, foram usados 3/5 da água; na terça, 1/4 do que restou.",
+      "prompt": "Quantos litros sobraram?",
+      "options": [
+        "30 litros",
+        "48 litros",
+        "36 litros",
+        "12 litros",
+        "18 litros"
+      ],
+      "correct_index": 2,
+      "explanation": "Na segunda, usaram 3/5 de 120 = 72 litros, sobrando 48. Na terça, 1/4 de 48 = 12 litros. Sobraram 48 − 12 = 36 litros."
+    },
+    {
+      "id": "frac-28",
+      "difficulty": 1,
+      "statement": "Uma fração equivalente a 3/5 tem denominador 40.",
+      "prompt": "Qual é o numerador dessa fração?",
+      "options": [
+        "38",
+        "24",
+        "25",
+        "20",
+        "15"
+      ],
+      "correct_index": 1,
+      "explanation": "De 5 para 40, o denominador foi multiplicado por 8. O numerador também: 3 × 8 = 24. Então 3/5 = 24/40."
+    },
+    {
+      "id": "frac-29",
+      "difficulty": 2,
+      "statement": "Os 3/5 dos 2/3 de um número valem 24.",
+      "prompt": "Que número é esse?",
+      "options": [
+        "40",
+        "72",
+        "60",
+        "36",
+        "48"
+      ],
+      "correct_index": 2,
+      "explanation": "3/5 de 2/3 é 3/5 × 2/3 = 6/15 = 2/5. Se 2/5 do número valem 24, 1/5 vale 12, e o número é 60."
+    },
+    {
+      "id": "frac-30",
+      "difficulty": 3,
+      "statement": "Em uma sala, 1/3 das pessoas usam óculos. Se entrarem mais 6 pessoas de óculos, metade da sala passará a usar óculos.",
+      "prompt": "Quantas pessoas há na sala antes de as 6 entrarem?",
+      "options": [
+        "24",
+        "12",
+        "36",
+        "18",
+        "30"
+      ],
+      "correct_index": 3,
+      "explanation": "Com x pessoas, x/3 usam óculos. Depois: x/3 + 6 = (x + 6)/2. Multiplicando por 6: 2x + 36 = 3x + 18, então x = 18. Confere: 6 + 6 = 12 de óculos em 24 pessoas."
+    },
+    {
+      "id": "frac-31",
+      "difficulty": 1,
+      "statement": "Calcule 1/2 + 1/3 + 1/6.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "3/11",
+        "1",
+        "5/6",
+        "2/3",
+        "1/6"
+      ],
+      "correct_index": 1,
+      "explanation": "Com denominador 6: 3/6 + 2/6 + 1/6 = 6/6 = 1."
+    },
+    {
+      "id": "frac-32",
+      "difficulty": 1,
+      "statement": "Calcule 3/4 de 60.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "80",
+        "40",
+        "48",
+        "45",
+        "15"
+      ],
+      "correct_index": 3,
+      "explanation": "60 ÷ 4 = 15, e 3 × 15 = 45."
+    },
+    {
+      "id": "frac-33",
+      "difficulty": 2,
+      "statement": "Simplifique ao máximo a fração 36/48.",
+      "prompt": "Qual é o resultado?",
+      "options": [
+        "3/4",
+        "9/16",
+        "5/6",
+        "4/5",
+        "2/3"
+      ],
+      "correct_index": 0,
+      "explanation": "O maior divisor comum de 36 e 48 é 12. Dividindo os dois por 12: 36/48 = 3/4."
+    },
+    {
+      "id": "frac-34",
+      "difficulty": 2,
+      "statement": "Um carro gastou 1/5 da gasolina do tanque na ida e 1/4 do que restou na volta. Sobraram 24 litros.",
+      "prompt": "Quantos litros havia no tanque no início?",
+      "options": [
+        "40 litros",
+        "48 litros",
+        "30 litros",
+        "32 litros",
+        "60 litros"
+      ],
+      "correct_index": 0,
+      "explanation": "Depois da ida, sobraram 4/5. Na volta, foi 1/4 disso, sobrando 3/4 de 4/5 = 3/5 do tanque. Se 3/5 valem 24 litros, 1/5 vale 8, e o tanque tinha 40 litros."
+    },
+    {
+      "id": "frac-35",
+      "difficulty": 2,
+      "statement": "Uma fita de 3/4 de metro foi cortada em 6 pedaços iguais.",
+      "prompt": "Quanto mede cada pedaço?",
+      "options": [
+        "1/4 de metro",
+        "1/6 de metro",
+        "1/8 de metro",
+        "1/2 metro",
+        "2/9 de metro"
+      ],
+      "correct_index": 2,
+      "explanation": "Dividir por 6 é multiplicar por 1/6: 3/4 × 1/6 = 3/24 = 1/8 de metro."
+    },
+    {
+      "id": "frac-36",
+      "difficulty": 3,
+      "statement": "Em uma corrida, 2/5 dos participantes desistiram na primeira metade, e 1/3 dos que continuaram desistiram na segunda. Terminaram a prova 48 pessoas.",
+      "prompt": "Quantas pessoas começaram a corrida?",
+      "options": [
+        "100",
+        "80",
+        "96",
+        "120",
+        "144"
+      ],
+      "correct_index": 3,
+      "explanation": "Na primeira metade, continuaram 3/5. Na segunda, terminaram 2/3 desses: 2/3 × 3/5 = 2/5 do total. Se 2/5 valem 48, 1/5 vale 24, e começaram 120."
+    },
+    {
+      "id": "frac-37",
+      "difficulty": 1,
+      "statement": "Uma hora tem 60 minutos.",
+      "prompt": "Que fração da hora são 20 minutos?",
+      "options": [
+        "1/4",
+        "1/5",
+        "2/3",
+        "1/20",
+        "1/3"
+      ],
+      "correct_index": 4,
+      "explanation": "20 minutos em 60 é 20/60, que simplifica para 1/3."
+    },
+    {
+      "id": "frac-38",
+      "difficulty": 2,
+      "statement": "Três irmãos dividiram uma conta: o primeiro pagou 1/3, o segundo pagou 1/4 e o terceiro pagou os R$ 75 que faltavam.",
+      "prompt": "Qual era o valor da conta?",
+      "options": [
+        "R$ 150",
+        "R$ 300",
+        "R$ 180",
+        "R$ 120",
+        "R$ 225"
+      ],
+      "correct_index": 2,
+      "explanation": "Os dois primeiros pagaram 1/3 + 1/4 = 7/12. Faltaram 5/12, que valem R$ 75. Então 1/12 vale R$ 15, e a conta era de R$ 180."
+    },
+    {
+      "id": "frac-39",
+      "difficulty": 2,
+      "statement": "Some 1 ao numerador e 1 ao denominador da fração 2/5.",
+      "prompt": "O que acontece com o valor da fração?",
+      "options": [
+        "Diminui 1/10",
+        "Aumenta 1/10",
+        "Não muda",
+        "Aumenta 1/2",
+        "Aumenta 1/5"
+      ],
+      "correct_index": 1,
+      "explanation": "A fração vira 3/6 = 1/2. Comparando com denominador 10: 2/5 = 4/10 e 1/2 = 5/10. Aumentou 1/10."
+    },
+    {
+      "id": "frac-40",
+      "difficulty": 3,
+      "statement": "A torneira A enche um tanque sozinha em 2 horas. As torneiras A e B, juntas, enchem o mesmo tanque em 1 hora e 20 minutos.",
+      "prompt": "Em quanto tempo a torneira B enche o tanque sozinha?",
+      "options": [
+        "2 horas",
+        "1 hora e 20 minutos",
+        "40 minutos",
+        "3 horas",
+        "4 horas"
+      ],
+      "correct_index": 4,
+      "explanation": "1 h 20 min = 4/3 de hora. Juntas, enchem 3/4 do tanque por hora; A sozinha enche 1/2. Então B enche 3/4 − 1/2 = 1/4 por hora: leva 4 horas."
     }
   ]
 }

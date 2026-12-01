@@ -229,6 +229,381 @@
       ],
       "correct_index": 2,
       "explanation": "Copas tem 3 figuras, e há 52 cartas: 3/52."
+    },
+    {
+      "id": "prob-16",
+      "difficulty": 1,
+      "statement": "Uma roleta tem 8 setores iguais, numerados de 1 a 8.",
+      "prompt": "Qual a probabilidade de ela parar em um número maior que 5?",
+      "options": [
+        "3/8",
+        "1/2",
+        "3/5",
+        "5/8",
+        "1/4"
+      ],
+      "correct_index": 0,
+      "explanation": "Os números maiores que 5 são 6, 7 e 8: 3 casos em 8. Probabilidade de 3/8."
+    },
+    {
+      "id": "prob-17",
+      "difficulty": 1,
+      "statement": "Lança-se uma vez um dado comum, com faces de 1 a 6.",
+      "prompt": "Qual a probabilidade de sair um múltiplo de 3?",
+      "options": [
+        "1/3",
+        "1/4",
+        "1/2",
+        "1/6",
+        "2/3"
+      ],
+      "correct_index": 0,
+      "explanation": "Os múltiplos de 3 entre 1 e 6 são 3 e 6: 2 casos em 6, ou 1/3."
+    },
+    {
+      "id": "prob-18",
+      "difficulty": 1,
+      "statement": "Uma caixa tem 6 canetas azuis e 4 pretas.",
+      "prompt": "Tirando uma caneta ao acaso, qual a probabilidade de ela ser preta?",
+      "options": [
+        "2/5",
+        "3/5",
+        "2/3",
+        "1/4",
+        "1/10"
+      ],
+      "correct_index": 0,
+      "explanation": "São 4 pretas em 10 canetas: 4/10 = 2/5. (2/3 compara pretas com azuis, e não com o total.)"
+    },
+    {
+      "id": "prob-19",
+      "difficulty": 2,
+      "statement": "Lançam-se dois dados comuns ao mesmo tempo.",
+      "prompt": "Qual a probabilidade de saírem dois números iguais?",
+      "options": [
+        "1/36",
+        "1/12",
+        "1/6",
+        "5/36",
+        "1/3"
+      ],
+      "correct_index": 2,
+      "explanation": "Há 36 resultados possíveis e 6 com números iguais (1-1, 2-2, …, 6-6): 6/36 = 1/6."
+    },
+    {
+      "id": "prob-20",
+      "difficulty": 2,
+      "statement": "Joga-se um par de dados comuns.",
+      "prompt": "Qual a probabilidade de a soma ser 8?",
+      "options": [
+        "7/36",
+        "1/6",
+        "1/9",
+        "1/8",
+        "5/36"
+      ],
+      "correct_index": 4,
+      "explanation": "As somas 8 são (2,6), (3,5), (4,4), (5,3) e (6,2): 5 dos 36 resultados."
+    },
+    {
+      "id": "prob-21",
+      "difficulty": 2,
+      "statement": "Uma urna tem 4 bolas vermelhas e 6 azuis. Retira-se uma bola, ela é devolvida, e retira-se outra.",
+      "prompt": "Qual a probabilidade de as duas bolas terem cores diferentes?",
+      "options": [
+        "1/2",
+        "8/15",
+        "13/25",
+        "12/25",
+        "6/25"
+      ],
+      "correct_index": 3,
+      "explanation": "Vermelha e depois azul: 4/10 × 6/10 = 24/100. Azul e depois vermelha: também 24/100. Somando, 48/100 = 12/25."
+    },
+    {
+      "id": "prob-22",
+      "difficulty": 1,
+      "statement": "Sorteia-se um número inteiro de 1 a 50.",
+      "prompt": "Qual a probabilidade de ele terminar em 7?",
+      "options": [
+        "1/5",
+        "7/50",
+        "1/10",
+        "1/7",
+        "1/50"
+      ],
+      "correct_index": 2,
+      "explanation": "Terminam em 7: 7, 17, 27, 37 e 47. São 5 casos em 50, ou 1/10."
+    },
+    {
+      "id": "prob-23",
+      "difficulty": 2,
+      "statement": "Três moedas honestas são lançadas.",
+      "prompt": "Qual a probabilidade de saírem exatamente duas coroas?",
+      "options": [
+        "1/8",
+        "1/4",
+        "2/3",
+        "3/8",
+        "1/2"
+      ],
+      "correct_index": 3,
+      "explanation": "São 8 resultados possíveis. Com exatamente duas coroas: KCC, CKC e CCK (K = cara). São 3 em 8."
+    },
+    {
+      "id": "prob-24",
+      "difficulty": 3,
+      "statement": "Uma família tem 3 filhos. Sabe-se que pelo menos um deles é menino.",
+      "prompt": "Qual a probabilidade de os três serem meninos?",
+      "options": [
+        "1/4",
+        "1/6",
+        "1/7",
+        "1/3",
+        "1/8"
+      ],
+      "correct_index": 2,
+      "explanation": "Das 8 combinações de sexo, só uma (três meninas) não tem menino. Restam 7 casos igualmente prováveis, e só 1 tem três meninos: 1/7."
+    },
+    {
+      "id": "prob-25",
+      "difficulty": 2,
+      "statement": "Em um grupo de 5 pessoas, sorteiam-se um presidente e um vice, que precisam ser pessoas diferentes.",
+      "prompt": "Qual a probabilidade de Ana ser a presidente e Beto, o vice?",
+      "options": [
+        "1/25",
+        "1/20",
+        "2/5",
+        "1/5",
+        "1/10"
+      ],
+      "correct_index": 1,
+      "explanation": "Há 5 × 4 = 20 duplas (presidente, vice) possíveis, e só uma é (Ana, Beto). A ordem importa, por isso não é 1/10."
+    },
+    {
+      "id": "prob-26",
+      "difficulty": 3,
+      "statement": "Um teste tem 3 questões, cada uma com 5 alternativas e só uma correta. Um aluno chuta todas.",
+      "prompt": "Qual a probabilidade de ele acertar pelo menos uma?",
+      "options": [
+        "3/5",
+        "61/125",
+        "48/125",
+        "64/125",
+        "1/125"
+      ],
+      "correct_index": 1,
+      "explanation": "É mais fácil calcular o contrário: errar as três tem probabilidade (4/5)³ = 64/125. Então acertar pelo menos uma é 1 − 64/125 = 61/125."
+    },
+    {
+      "id": "prob-27",
+      "difficulty": 1,
+      "statement": "Uma senha tem 2 dígitos, de 0 a 9, que podem se repetir.",
+      "prompt": "Qual a probabilidade de acertar a senha chutando uma única vez?",
+      "options": [
+        "1/50",
+        "1/20",
+        "1/90",
+        "1/100",
+        "1/10"
+      ],
+      "correct_index": 3,
+      "explanation": "São 10 × 10 = 100 senhas possíveis, de 00 a 99. Um chute acerta com probabilidade 1/100."
+    },
+    {
+      "id": "prob-28",
+      "difficulty": 3,
+      "statement": "Dois dados comuns são lançados, e a soma dá 8.",
+      "prompt": "Sabendo disso, qual a probabilidade de um dos dados ter dado 2?",
+      "options": [
+        "1/5",
+        "1/3",
+        "1/6",
+        "5/36",
+        "2/5"
+      ],
+      "correct_index": 4,
+      "explanation": "Com soma 8, os resultados possíveis são (2,6), (3,5), (4,4), (5,3) e (6,2). Em 2 desses 5 aparece um 2: 2/5."
+    },
+    {
+      "id": "prob-29",
+      "difficulty": 3,
+      "statement": "Em uma sala com 10 homens e 15 mulheres, metade dos homens e um terço das mulheres usam óculos.",
+      "prompt": "Sorteando uma pessoa entre as que usam óculos, qual a probabilidade de ser mulher?",
+      "options": [
+        "2/5",
+        "1/2",
+        "1/5",
+        "3/5",
+        "1/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Usam óculos 5 homens (metade de 10) e 5 mulheres (um terço de 15). Entre essas 10 pessoas, 5 são mulheres: 1/2."
+    },
+    {
+      "id": "prob-30",
+      "difficulty": 2,
+      "statement": "As letras da palavra PATO são embaralhadas ao acaso.",
+      "prompt": "Qual a probabilidade de se formar a sequência TOPA?",
+      "options": [
+        "1/16",
+        "1/4",
+        "1/12",
+        "1/256",
+        "1/24"
+      ],
+      "correct_index": 4,
+      "explanation": "As 4 letras são diferentes e podem ser ordenadas de 4! = 4 × 3 × 2 × 1 = 24 formas. Só uma delas é TOPA."
+    },
+    {
+      "id": "prob-31",
+      "difficulty": 1,
+      "statement": "Uma moeda honesta é lançada duas vezes.",
+      "prompt": "Qual a probabilidade de sair cara nas duas vezes?",
+      "options": [
+        "3/4",
+        "1/8",
+        "1/4",
+        "1/2",
+        "1/3"
+      ],
+      "correct_index": 2,
+      "explanation": "Os resultados possíveis são KK, KC, CK e CC (K = cara). Só um tem duas caras: 1/4."
+    },
+    {
+      "id": "prob-32",
+      "difficulty": 1,
+      "statement": "Uma urna tem 10 bolas numeradas de 1 a 10.",
+      "prompt": "Sorteando uma bola, qual a probabilidade de o número ser maior que 7?",
+      "options": [
+        "1/5",
+        "7/10",
+        "1/10",
+        "3/10",
+        "2/5"
+      ],
+      "correct_index": 3,
+      "explanation": "Os números maiores que 7 são 8, 9 e 10: 3 casos em 10."
+    },
+    {
+      "id": "prob-33",
+      "difficulty": 2,
+      "statement": "São lançados dois dados honestos.",
+      "prompt": "Qual a probabilidade de a soma ser no máximo 4?",
+      "options": [
+        "1/9",
+        "1/6",
+        "1/4",
+        "1/12",
+        "5/36"
+      ],
+      "correct_index": 1,
+      "explanation": "Soma 2: um caso; soma 3: dois casos; soma 4: três casos. São 6 dos 36 resultados: 1/6."
+    },
+    {
+      "id": "prob-34",
+      "difficulty": 2,
+      "statement": "Tira-se uma carta de um baralho de 52 cartas (4 naipes com 13 cartas cada, cada naipe com um ás).",
+      "prompt": "Qual a probabilidade de ela ser um ás ou uma carta de espadas?",
+      "options": [
+        "1/13",
+        "17/52",
+        "1/4",
+        "5/13",
+        "4/13"
+      ],
+      "correct_index": 4,
+      "explanation": "Há 13 espadas e 4 ases, mas o ás de espadas está nos dois grupos. São 13 + 4 − 1 = 16 cartas: 16/52 = 4/13."
+    },
+    {
+      "id": "prob-35",
+      "difficulty": 2,
+      "statement": "Uma urna tem 4 bolas brancas e 2 pretas. Retiram-se 2 bolas ao mesmo tempo.",
+      "prompt": "Qual a probabilidade de as duas serem pretas?",
+      "options": [
+        "1/6",
+        "1/9",
+        "1/3",
+        "1/15",
+        "2/15"
+      ],
+      "correct_index": 3,
+      "explanation": "Há C(6,2) = 15 pares possíveis de bolas, e só 1 é formado pelas duas pretas: 1/15."
+    },
+    {
+      "id": "prob-36",
+      "difficulty": 3,
+      "statement": "Três pessoas escolhem, cada uma ao acaso e sem combinar, um número de 1 a 3.",
+      "prompt": "Qual a probabilidade de as três escolherem números diferentes?",
+      "options": [
+        "1/3",
+        "2/9",
+        "1/6",
+        "1/9",
+        "1/27"
+      ],
+      "correct_index": 1,
+      "explanation": "São 3 × 3 × 3 = 27 combinações. Com os três números diferentes, há 3 × 2 × 1 = 6. A probabilidade é 6/27 = 2/9."
+    },
+    {
+      "id": "prob-37",
+      "difficulty": 2,
+      "statement": "Um atirador acerta o alvo com probabilidade de 80%. Ele atira duas vezes, e um tiro não influencia o outro.",
+      "prompt": "Qual a probabilidade de ele errar os dois tiros?",
+      "options": [
+        "4%",
+        "40%",
+        "16%",
+        "20%",
+        "64%"
+      ],
+      "correct_index": 0,
+      "explanation": "Ele erra cada tiro com probabilidade de 20%. Errar os dois: 0,2 × 0,2 = 0,04, ou 4%."
+    },
+    {
+      "id": "prob-38",
+      "difficulty": 3,
+      "statement": "Uma caixa tem 3 moedas: duas normais e uma com cara dos dois lados. Escolhe-se uma ao acaso e ela é lançada.",
+      "prompt": "Qual a probabilidade de sair cara?",
+      "options": [
+        "3/4",
+        "1/2",
+        "2/3",
+        "1/3",
+        "5/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Cada moeda tem 2 faces, e as 6 faces são igualmente prováveis. Das 6, 4 são cara (uma em cada moeda normal e duas na especial): 4/6 = 2/3."
+    },
+    {
+      "id": "prob-39",
+      "difficulty": 3,
+      "statement": "Uma caixa tem 3 moedas: duas normais e uma com cara dos dois lados. Escolhe-se uma ao acaso, ela é lançada, e sai cara.",
+      "prompt": "Qual a probabilidade de a moeda escolhida ser a de duas caras?",
+      "options": [
+        "3/4",
+        "1/3",
+        "1/4",
+        "2/3",
+        "1/2"
+      ],
+      "correct_index": 4,
+      "explanation": "Das 6 faces igualmente prováveis, 4 são cara. Duas delas pertencem à moeda especial. Sabendo que saiu cara, a chance de ser a especial é 2/4 = 1/2."
+    },
+    {
+      "id": "prob-40",
+      "difficulty": 2,
+      "statement": "Sorteia-se um número de dois algarismos, de 10 a 99.",
+      "prompt": "Qual a probabilidade de os dois algarismos serem iguais?",
+      "options": [
+        "1/10",
+        "1/90",
+        "1/9",
+        "1/11",
+        "9/100"
+      ],
+      "correct_index": 0,
+      "explanation": "São 90 números de 10 a 99, e 9 têm algarismos iguais (11, 22, …, 99): 9/90 = 1/10."
     }
   ]
 }
