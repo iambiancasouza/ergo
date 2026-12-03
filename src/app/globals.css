@@ -66,6 +66,12 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+
+  /* O Tailwind 4 tirou a mãozinha dos botões; volta para todos, menos os desativados. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Espaço da navegação só quando ela está na página; :has() evita depender do JS dela. */

@@ -3,9 +3,9 @@ import { Suspense } from "react"
 
 import { PageHeader } from "@/components/layout/PageHeader"
 import { AccuracyCard } from "@/components/scoreboard/AccuracyCard"
-import { FocusCard } from "@/components/scoreboard/FocusCard"
+import { FocusTip } from "@/components/scoreboard/FocusTip"
 import { ScoreboardSkeleton } from "@/components/scoreboard/ScoreboardSkeleton"
-import { TopicMosaic } from "@/components/scoreboard/TopicMosaic"
+import { TopicRings } from "@/components/scoreboard/TopicRings"
 import { getProfile } from "@/services/profile.service"
 import { getScoreboardStats } from "@/services/stats.service"
 
@@ -26,16 +26,16 @@ export default function ScoreboardPage() {
 async function ScoreboardContent() {
   const profile = await getProfile()
   const stats = await getScoreboardStats(profile.timezone)
-  // O tema do "Onde focar" não se repete no mosaico.
+  // O tema do "Onde focar" não se repete nos anéis.
   const otherTopics = stats.topics.filter((topic) => topic.topicId !== stats.weakest?.topicId)
 
   return (
     <div className="grid gap-5 md:grid-cols-2 md:items-start md:gap-6">
       <div className="flex flex-col gap-5">
         <AccuracyCard accuracy={stats.recentAccuracy} weeks={stats.weeks} change={stats.change} />
-        {stats.weakest ? <FocusCard topic={stats.weakest} targetSeconds={profile.targetSeconds} /> : null}
+        {stats.weakest ? <FocusTip topic={stats.weakest} targetSeconds={profile.targetSeconds} /> : null}
       </div>
-      {otherTopics.length > 0 ? <TopicMosaic topics={otherTopics} targetSeconds={profile.targetSeconds} /> : null}
+      {otherTopics.length > 0 ? <TopicRings topics={otherTopics} targetSeconds={profile.targetSeconds} /> : null}
     </div>
   )
 }

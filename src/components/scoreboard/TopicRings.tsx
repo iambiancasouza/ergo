@@ -1,24 +1,33 @@
 import Link from "next/link"
 
+import { TopicHint } from "@/components/scoreboard/TopicHint"
 import { ProgressRing } from "@/components/ui/ProgressRing"
 import { formatDuration } from "@/lib/formatDuration"
-import { mosaicSpans } from "@/lib/topicMosaic"
 import type { ScoreboardTopic } from "@/services/stats.service"
 
-type TopicMosaicProps = {
+type TopicRingsProps = {
   /** Do maior acerto para o menor, sem o tema do "Onde focar". */
   topics: ScoreboardTopic[]
   targetSeconds: number
 }
 
-// Lilás misturado ao fundo, de 6% (0% de acerto) a 30% (100%). Opaco, como o .glass: as estrelas
-// do fundo não atravessam o bloco. Acima de 30%, o tempo em cinza-claro ficaria abaixo de 4,5:1.
-function tint(accuracy: number): string {
-  const percent = Math.round(6 + (accuracy / 100) * 24)
+// Lilás misturado ao fundo, de 35% (0% de acerto) a 100% (100%): abaixo de 35% o arco some no fundo.
+function ringColor(accuracy: number): string {
+  const percent = Math.round(35 + (accuracy / 100) * 65)
   return `color-mix(in srgb, var(--color-accent) ${percent}%, var(--color-bg))`
 }
 
+// O halo também segue o acerto: de 18% a 58% de lilás, por fora e no miolo do anel.
+function halo(accuracy: number): string {
+  const percent = Math.round(18 + (accuracy / 100) * 40)
+  const glow = `color-mix(in srgb, var(--color-accent) ${percent}%, transparent)`
+  return `0 0 28px 2px ${glow}, inset 0 0 16px ${glow}`
+}
+
 const legendSteps = [10, 40, 70, 100]
+
+// A lâmpada ocupa as colunas que sobram na última linha; com a grade cheia, ganha uma linha só dela.
+const hintSpan = ["col-span-3", "col-span-2", "col-span-1"]
 
 function accessibleText(topic: ScoreboardTopic, overTarget: boolean): string {
   if (topic.accuracy === null || topic.averageMs === null) return `${topic.name}: poucas respostas ainda`
@@ -27,52 +36,62 @@ function accessibleText(topic: ScoreboardTopic, overTarget: boolean): string {
   }`
 }
 
-export function TopicMosaic({ topics, targetSeconds }: TopicMosaicProps) {
-  const spans = mosaicSpans(topics.length)
-
+export function TopicRings({ topics, targetSeconds }: TopicRingsProps) {
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3 px-1">
         <h2 className="text-lg font-semibold">Seus temas</h2>
         <span aria-hidden="true" className="flex items-center gap-1.5 text-xs text-fg-subtle">
           menos
           {legendSteps.map((step) => (
-            <span key={step} className="size-3.5 rounded-sm border border-glass-border" style={{ backgroundColor: tint(step) }} />
+            <span key={step} className="size-2.5 rounded-full" style={{ backgroundColor: ringColor(step) }} />
           ))}
           mais acerto
         </span>
       </div>
 
-      <ul className="grid auto-rows-28 grid-flow-row-dense grid-cols-3 gap-2">
-        {topics.map((topic, index) => {
+      <ul className="grid grid-cols-3 gap-2">
+        {topics.map((topic) => {
           const overTarget = topic.averageMs !== null && topic.averageMs > targetSeconds * 1000
           return (
-            <li key={topic.topicId} className={spans[index] === 2 ? "col-span-2" : undefined}>
+            <li key={topic.topicId}>
               <Link
                 href={`/training/${topic.slug}`}
                 aria-label={accessibleText(topic, overTarget)}
-                className="glass flex size-full flex-col justify-between rounded-[20px] p-3 transition-transform duration-150 active:scale-[0.97]"
-                style={topic.accuracy === null ? undefined : { background: tint(topic.accuracy) }}
+                className="flex flex-col items-center gap-2.5 rounded-[20px] px-1 py-3"
               >
-                <span className="text-xs leading-snug text-fg/90">{topic.name}</span>
-                {/* % e tempo empilhados ao lado do anel: lado a lado não cabem num bloco estreito do celular. */}
-                <span className="flex items-center gap-2">
-                  <ProgressRing percent={topic.accuracy} size={30} strokeWidth={3} colorClass="text-fg" />
-                  <span className="flex flex-col leading-tight">
-                    <span className="text-base font-medium tracking-[-0.01em] text-fg tabular-nums">
+                {/* O arco usa currentColor: a cor vem deste span, que também leva o halo. O fundo opaco
+                    esconde as estrelas no miolo; o halo de dentro fica por cima dele. */}
+                <span
+                  className="rounded-full bg-bg"
+                  style={
+                    topic.accuracy === null
+                      ? undefined
+                      : { color: ringColor(topic.accuracy), boxShadow: halo(topic.accuracy) }
+                  }
+                >
+                  <ProgressRing percent={topic.accuracy} size={64} strokeWidth={4} colorClass="" glow>
+                    <span className="text-[15px] leading-tight font-medium text-fg tabular-nums">
                       {topic.accuracy === null ? "—" : `${topic.accuracy}%`}
                     </span>
                     {topic.averageMs === null ? null : (
-                      <span className={`text-[11px] tabular-nums ${overTarget ? "text-danger" : "text-fg-muted"}`}>
+                      <span className={`text-[11px] leading-tight tabular-nums ${overTarget ? "text-danger" : "text-fg-subtle"}`}>
                         {formatDuration(topic.averageMs)}
                       </span>
                     )}
-                  </span>
+                  </ProgressRing>
+                </span>
+                <span className="text-center text-xs leading-snug text-fg-muted">
+                  {topic.name}
                 </span>
               </Link>
             </li>
           )
         })}
+        {/* O centro da lâmpada fica 8 px abaixo do centro dos anéis (py-3 + 32 px = 44 px). */}
+        <li className={`${hintSpan[topics.length % 3]} mt-4 flex h-18 items-center justify-center`}>
+          <TopicHint bubbleAlign={topics.length % 3 === 2 ? "end" : "center"} />
+        </li>
       </ul>
     </section>
   )
