@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest"
 
 import { pickErgoTip, type ErgoTip } from "./ergoTip"
 
-const base = { totalAnswered: 40, trainedToday: false, streak: 3, reviewCount: 0, focusTopicName: null }
+const base = {
+  totalAnswered: 40,
+  trainedToday: false,
+  answeredToday: false,
+  dailyInProgress: false,
+  streak: 3,
+  reviewCount: 0,
+  focusTopicName: null,
+}
 
 function tipText(tip: ErgoTip) {
   return tip.parts.map((part) => part.text).join("")
@@ -24,6 +32,36 @@ describe("pickErgoTip", () => {
     const tip = pickErgoTip({ ...base, trainedToday: true, streak: 1 })
     expect(tipText(tip)).toBe("Treino de hoje feito! Sua sequência começou: 1 dia.")
     expect(highlighted(tip)).toEqual(["1 dia"])
+  })
+
+  it("comemora quem concluiu um treino, mesmo com o treino do dia pela metade", () => {
+    const tip = pickErgoTip({ ...base, trainedToday: true, answeredToday: true, dailyInProgress: true })
+    expect(tip.expression).toBe("comemorando")
+  })
+
+  it("com o treino do dia pela metade, chama para continuar e lembra dos dias", () => {
+    const tip = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true })
+    expect(tip.expression).toBe("pensando")
+    expect(tipText(tip)).toBe(
+      "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter os 3 dias seguidos.",
+    )
+    expect(highlighted(tip)).toEqual(["3 dias seguidos"])
+  })
+
+  it("com outro treino largado no meio, pede para terminar um", () => {
+    const tip = pickErgoTip({ ...base, answeredToday: true })
+    expect(tip.expression).toBe("pensando")
+    expect(tipText(tip)).toBe("Você começou um treino hoje. Termine um para manter os 3 dias seguidos.")
+  })
+
+  it("sem sequência longa, fala de constância em vez de dias", () => {
+    for (const streak of [0, 1]) {
+      const tip = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true, streak })
+      expect(tipText(tip)).toBe(
+        "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter a constância.",
+      )
+      expect(highlighted(tip)).toEqual([])
+    }
   })
 
   it("convida para o primeiro treino quem nunca respondeu", () => {

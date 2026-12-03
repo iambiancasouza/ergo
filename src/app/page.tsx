@@ -9,6 +9,7 @@ import { WheelSheet } from "@/components/home/WheelSheet"
 import { describeDailyMix } from "@/lib/dailyDescription"
 import { dayKeyIn, formatLongDate } from "@/lib/dayKey"
 import { pickErgoTip } from "@/lib/ergoTip"
+import { streakDays } from "@/lib/stats"
 import { getDailyTraining } from "@/services/daily.service"
 import { getProfile } from "@/services/profile.service"
 import { getHomeStats } from "@/services/stats.service"
@@ -35,10 +36,16 @@ async function HomeContent() {
   const firstName = profile.displayName?.split(" ")[0]
   const today = dayKeyIn(new Date(), profile.timezone)
   const mix = describeDailyMix({ ...plan, weakestTopicName })
+  // Um treino do dia completo pode não ter o fim gravado (ver getDailyTraining): ele também conta.
+  const trainedDays = progress.status === "done" ? new Set([...stats.trainedDays, today]) : stats.trainedDays
+  const trainedToday = trainedDays.has(today)
+  const streak = streakDays(trainedDays, today)
   const tip = pickErgoTip({
     totalAnswered: stats.totalAnswered,
-    trainedToday: stats.trainedToday,
-    streak: stats.streak,
+    trainedToday,
+    answeredToday: stats.answeredToday,
+    dailyInProgress: progress.status === "inProgress",
+    streak,
     reviewCount: plan.reviewCount,
     focusTopicName: mix.focusTopicName,
   })
@@ -50,7 +57,7 @@ async function HomeContent() {
           <p className="text-fg-muted">{formatLongDate(new Date(), profile.timezone)}</p>
           <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{firstName ? `Olá, ${firstName}` : "Olá!"}</h1>
         </div>
-        <StreakFlame streak={stats.streak} trainedToday={stats.trainedToday} today={today} />
+        <StreakFlame streak={streak} trainedToday={trainedToday} today={today} />
       </header>
 
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">

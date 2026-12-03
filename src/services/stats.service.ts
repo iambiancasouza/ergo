@@ -2,7 +2,6 @@ import { dayKeyIn } from "@/lib/dayKey"
 import {
   accuracyChange,
   recentSummary,
-  streakDays,
   topicStats,
   weeklyAccuracy,
   type AccuracyChange,
@@ -16,13 +15,16 @@ import { createClient } from "@/lib/supabase/server"
 import { rankTopicsByWeakness } from "@/lib/weakestTopic"
 
 // O PostgREST devolve no máximo 1000 linhas por consulta. As mais recentes bastam para
-// os 7 dias; a sequência só deixa de crescer depois de ~100 dias seguidos de treinos completos.
+// os 7 dias e para a sequência: são 1000 treinos concluídos, então ela só para de crescer
+// depois de ~333 dias seguidos com 3 treinos por dia (~1000 dias com 1 por dia).
 // No Placar, as 8 semanas só ficam incompletas com mais de ~18 questões por dia.
-const attemptsLimit = 1000
+const rowsLimit = 1000
 
 type HomeStats = RecentSummary & {
-  streak: number
-  trainedToday: boolean
+  /** Dias (yyyy-MM-dd) com pelo menos um treino concluído. */
+  trainedDays: Set<string>
+  /** Respondeu alguma questão hoje, mesmo sem concluir o treino. */
+  answeredToday: boolean
   totalAnswered: number
 }
 
@@ -30,18 +32,24 @@ export async function getHomeStats(timezone: string): Promise<HomeStats> {
   const supabase = await createClient()
   const today = dayKeyIn(new Date(), timezone)
 
-  // O RLS só devolve as respostas da própria pessoa.
-  const [attemptsResult, countResult] = await Promise.all([
+  // O RLS só devolve as respostas e sessões da própria pessoa.
+  const [attemptsResult, countResult, sessionsResult] = await Promise.all([
     supabase
       .from("attempts")
       .select("is_correct, time_ms, answered_at")
       .order("answered_at", { ascending: false })
-      .limit(attemptsLimit),
+      .limit(rowsLimit),
     // Só a contagem, sem linhas: o total passa do limite de 1000 com o tempo.
     supabase.from("attempts").select("id", { count: "exact", head: true }),
+    supabase
+      .from("sessions")
+      .select("finished_at")
+      .not("finished_at", "is", null)
+      .order("finished_at", { ascending: false })
+      .limit(rowsLimit),
   ])
 
-  const error = attemptsResult.error ?? countResult.error
+  const error = attemptsResult.error ?? countResult.error ?? sessionsResult.error
   if (error) throw new Error(`Não foi possível carregar o desempenho: ${error.message}`)
 
   const attempts: AttemptStat[] = (attemptsResult.data ?? []).map((row) => ({
@@ -49,13 +57,15 @@ export async function getHomeStats(timezone: string): Promise<HomeStats> {
     isCorrect: row.is_correct,
     timeMs: row.time_ms,
   }))
-  // Dia de treino = pelo menos uma questão respondida nele.
-  const trainedDays = new Set(attempts.map((attempt) => attempt.dayKey))
+  // Um treino largado no meio não conta: a sequência é feita de treinos concluídos.
+  const trainedDays = new Set(
+    (sessionsResult.data ?? []).flatMap((row) => (row.finished_at ? [dayKeyIn(new Date(row.finished_at), timezone)] : [])),
+  )
 
   return {
     ...recentSummary(attempts, today),
-    streak: streakDays(trainedDays, today),
-    trainedToday: trainedDays.has(today),
+    trainedDays,
+    answeredToday: attempts.some((attempt) => attempt.dayKey === today),
     totalAnswered: countResult.count ?? 0,
   }
 }
@@ -84,7 +94,7 @@ export async function getScoreboardStats(timezone: string): Promise<ScoreboardSt
       .from("attempts")
       .select("is_correct, time_ms, answered_at, questions(topic_id)")
       .order("answered_at", { ascending: false })
-      .limit(attemptsLimit),
+      .limit(rowsLimit),
   ])
 
   const error = topicsResult.error ?? attemptsResult.error

@@ -19,7 +19,11 @@ export type ErgoTip = {
 
 type TipInput = {
   totalAnswered: number
+  /** Concluiu pelo menos um treino hoje. */
   trainedToday: boolean
+  /** Respondeu alguma questão hoje, mesmo sem concluir. */
+  answeredToday: boolean
+  dailyInProgress: boolean
   /** Dias seguidos com treino, contando a partir de hoje ou de ontem (0 = não treinou ontem nem hoje). */
   streak: number
   reviewCount: number
@@ -32,7 +36,15 @@ function streakPart(streak: number): TipPart {
 }
 
 /** O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha. Com sequência, ele sempre fala dos dias. */
-export function pickErgoTip({ totalAnswered, trainedToday, streak, reviewCount, focusTopicName }: TipInput): ErgoTip {
+export function pickErgoTip({
+  totalAnswered,
+  trainedToday,
+  answeredToday,
+  dailyInProgress,
+  streak,
+  reviewCount,
+  focusTopicName,
+}: TipInput): ErgoTip {
   if (trainedToday) {
     return {
       expression: "comemorando",
@@ -40,6 +52,19 @@ export function pickErgoTip({ totalAnswered, trainedToday, streak, reviewCount, 
         streak > 1
           ? [{ text: "Treino de hoje feito! São " }, streakPart(streak), { text: "." }]
           : [{ text: "Treino de hoje feito! Sua sequência começou: " }, { text: "1 dia", highlight: true }, { text: "." }],
+    }
+  }
+
+  if (answeredToday) {
+    const opening = dailyInProgress
+      ? "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter "
+      : "Você começou um treino hoje. Termine um para manter "
+    return {
+      expression: "pensando",
+      parts:
+        streak > 1
+          ? [{ text: `${opening}os ` }, streakPart(streak), { text: "." }]
+          : [{ text: `${opening}a constância.` }],
     }
   }
 
