@@ -5,11 +5,13 @@ import { ErgoGreeting } from "@/components/home/ErgoGreeting"
 import { HomeSkeleton } from "@/components/home/HomeSkeleton"
 import { StatTiles } from "@/components/home/StatTiles"
 import { StreakFlame } from "@/components/home/StreakFlame"
+import { WeekStrip } from "@/components/home/WeekStrip"
 import { WheelSheet } from "@/components/home/WheelSheet"
 import { describeDailyMix } from "@/lib/dailyDescription"
 import { dayKeyIn, formatLongDate } from "@/lib/dayKey"
 import { pickErgoTip } from "@/lib/ergoTip"
 import { streakDays } from "@/lib/stats"
+import { weekStrip } from "@/lib/weekStrip"
 import { getDailyTraining } from "@/services/daily.service"
 import { getProfile } from "@/services/profile.service"
 import { getHomeStats } from "@/services/stats.service"
@@ -40,11 +42,14 @@ async function HomeContent() {
   const trainedDays = progress.status === "done" ? new Set([...stats.trainedDays, today]) : stats.trainedDays
   const trainedToday = trainedDays.has(today)
   const streak = streakDays(trainedDays, today)
+  const showDailyCard = progress.status === "done" || questions.length > 0
   const tip = pickErgoTip({
     totalAnswered: stats.totalAnswered,
     trainedToday,
     answeredToday: stats.answeredToday,
     dailyInProgress: progress.status === "inProgress",
+    dailyDone: progress.status === "done",
+    dailyAvailable: showDailyCard,
     streak,
     reviewCount: plan.reviewCount,
     focusTopicName: mix.focusTopicName,
@@ -61,11 +66,10 @@ async function HomeContent() {
       </header>
 
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        <div className="md:col-span-2 md:max-w-[calc(50%-0.75rem)]">
-          <ErgoGreeting tip={tip} />
-        </div>
+        <ErgoGreeting tip={tip} />
+        <WeekStrip {...weekStrip(today, trainedDays, profile.createdDay)} />
 
-        {progress.status === "done" || questions.length > 0 ? (
+        {showDailyCard ? (
           <DailyCard
             progress={progress}
             questionCount={questions.length}

@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
-const guestOnlyPaths = ["/auth", "/auth/login", "/auth/signUp"]
+// O resetPassword fica fora: quem chega nele já entrou pelo link do e-mail.
+const guestOnlyPaths = ["/auth", "/auth/login", "/auth/signUp", "/auth/forgotPassword"]
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request })

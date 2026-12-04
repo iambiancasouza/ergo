@@ -9,7 +9,7 @@ export type ErgoExpression =
   | "pensando"
   | "surpreso"
 
-/** A frase em pedaços: os marcados com highlight aparecem em destaque (os dias da sequência). */
+/** A frase em pedaços: os marcados com highlight aparecem em destaque. */
 type TipPart = { text: string; highlight?: boolean }
 
 export type ErgoTip = {
@@ -24,6 +24,9 @@ type TipInput = {
   /** Respondeu alguma questão hoje, mesmo sem concluir. */
   answeredToday: boolean
   dailyInProgress: boolean
+  dailyDone: boolean
+  /** O card do treino do dia aparece (há questões para montar o treino). */
+  dailyAvailable: boolean
   /** Dias seguidos com treino, contando a partir de hoje ou de ontem (0 = não treinou ontem nem hoje). */
   streak: number
   reviewCount: number
@@ -31,28 +34,34 @@ type TipInput = {
   focusTopicName: string | null
 }
 
-function streakPart(streak: number): TipPart {
-  return { text: streak === 1 ? "1 dia seguido" : `${streak} dias seguidos`, highlight: true }
-}
-
-/** O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha. */
+/**
+ * O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha.
+ * Sem o número de dias: ele fica ao lado da chama.
+ */
 export function pickErgoTip({
   totalAnswered,
   trainedToday,
   answeredToday,
   dailyInProgress,
+  dailyDone,
+  dailyAvailable,
   streak,
   reviewCount,
   focusTopicName,
 }: TipInput): ErgoTip {
-  if (trainedToday) {
+  // Treino por tema ou revisão também contam para a sequência, mas não são o treino do dia do card.
+  if (trainedToday && !dailyDone) {
+    const streakText = streak > 1 ? "manteve sua sequência" : "começou sua sequência"
+    const invite = dailyAvailable ? " Que tal fazer também o treino do dia?" : ""
     return {
       expression: "comemorando",
-      parts:
-        streak > 1
-          ? [{ text: "Treino de hoje feito! São " }, streakPart(streak), { text: "." }]
-          : [{ text: "Treino de hoje feito! Sua sequência começou: " }, { text: "1 dia", highlight: true }, { text: "." }],
+      parts: [{ text: `Legal, você concluiu um treino hoje e ${streakText}.${invite}` }],
     }
+  }
+
+  if (trainedToday) {
+    const streakText = streak > 1 ? "Sua sequência está garantida." : "Sua sequência começou."
+    return { expression: "comemorando", parts: [{ text: `Treino de hoje feito! ${streakText}` }] }
   }
 
   if (answeredToday) {
@@ -60,16 +69,8 @@ export function pickErgoTip({
       ? "Você começou o treino do dia. Continue de onde parou ou faça outro para "
       : "Você começou um treino hoje. Termine um para "
     // Sem sequência não há o que manter: a sequência só conta treinos concluídos.
-    if (streak === 0) {
-      return { expression: "pensando", parts: [{ text: `${opening}começar sua sequência.` }] }
-    }
-    return {
-      expression: "pensando",
-      parts:
-        streak > 1
-          ? [{ text: `${opening}manter os ` }, streakPart(streak), { text: "." }]
-          : [{ text: `${opening}manter a constância.` }],
-    }
+    const goal = streak === 0 ? "começar sua sequência." : "manter sua sequência."
+    return { expression: "pensando", parts: [{ text: `${opening}${goal}` }] }
   }
 
   if (totalAnswered === 0) {
@@ -84,21 +85,12 @@ export function pickErgoTip({
   // Daqui em diante, treinou ontem e ainda não hoje: a sequência está esperando.
   if (reviewCount > 0) {
     const errors = reviewCount === 1 ? "1 erro seu volta" : `${reviewCount} erros seus voltam`
-    return {
-      expression: "acenando",
-      parts: [{ text: "Oi de novo! " }, streakPart(streak), { text: ` até aqui. Hoje ${errors}, bora?` }],
-    }
+    return { expression: "acenando", parts: [{ text: `Oi de novo! Hoje ${errors}, bora?` }] }
   }
 
   if (focusTopicName) {
-    return {
-      expression: "focado",
-      parts: [streakPart(streak), { text: `! Hoje o foco é ${focusTopicName}, seu tema mais fraco.` }],
-    }
+    return { expression: "focado", parts: [{ text: `Hoje o foco é ${focusTopicName}, seu tema mais fraco.` }] }
   }
 
-  return {
-    expression: "acenando",
-    parts: [{ text: "Oi de novo! " }, streakPart(streak), { text: " até aqui. Bora manter?" }],
-  }
+  return { expression: "acenando", parts: [{ text: "Oi de novo! Sua sequência está esperando o treino de hoje." }] }
 }

@@ -9,9 +9,17 @@ export function HomeSkeleton() {
         <span className="size-11 animate-pulse rounded-full bg-white/10" />
       </div>
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        <div className="flex items-center gap-3.5 md:col-span-2 md:max-w-[calc(50%-0.75rem)]">
+        <div className="flex items-center gap-3.5">
           <span className="h-22.5 w-21 shrink-0 animate-pulse rounded-full bg-white/10" />
           <span className="h-16 flex-1 rounded-[20px] border border-white/10" />
+        </div>
+        <div className="glass flex flex-col gap-3.5 rounded-3xl p-4 md:self-center">
+          <span className="h-5 w-28 animate-pulse rounded-full bg-white/10" />
+          <div className="grid grid-cols-7 justify-items-center gap-1">
+            {Array.from({ length: 7 }, (_, index) => (
+              <span key={index} className="mt-5 size-9 animate-pulse rounded-full bg-white/10" />
+            ))}
+          </div>
         </div>
         <div className="glass flex flex-col gap-3 rounded-3xl p-5">
           <span className="h-6 w-40 animate-pulse rounded-full bg-white/10" />

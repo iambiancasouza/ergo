@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 
 import { AuthCard, AuthDivider } from "@/components/auth/AuthCard"
 import { GoogleButton } from "@/components/auth/GoogleButton"
-import { AuthErrorNotice, LoginForm } from "@/components/auth/LoginForm"
+import { AuthErrorNotice } from "@/components/auth/AuthErrorNotice"
+import { LoginForm } from "@/components/auth/LoginForm"
 
 export const metadata: Metadata = { title: "Entrar" }
 

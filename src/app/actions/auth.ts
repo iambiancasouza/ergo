@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server"
 export type AuthFormState = {
   error?: string
   fieldErrors?: Partial<Record<"name" | "email" | "password", string>>
+  emailSent?: boolean
 }
 
 const loginSchema = z.object({
@@ -27,6 +28,14 @@ const signUpSchema = z.object({
   timezone: z.string().max(64).optional(),
 })
 
+const forgotPasswordSchema = z.object({
+  email: z.email({ error: "Informe um e-mail válido." }),
+})
+
+const newPasswordSchema = z.object({
+  password: z.string().min(8, { error: "A senha precisa de pelo menos 8 caracteres." }),
+})
+
 function authErrorMessage(code: string | undefined): string {
   switch (code) {
     case "invalid_credentials":
@@ -36,7 +45,10 @@ function authErrorMessage(code: string | undefined): string {
     case "weak_password":
       return "Essa senha é fraca demais. Tente uma mais longa."
     case "over_request_rate_limit":
+    case "over_email_send_rate_limit":
       return "Muitas tentativas seguidas. Espere um pouco e tente de novo."
+    case "same_password":
+      return "A nova senha precisa ser diferente da atual."
     default:
       return "Não foi possível continuar agora. Tente de novo."
   }
@@ -85,6 +97,38 @@ export async function signUp(_previous: AuthFormState, formData: FormData): Prom
     // Lidos pelo gatilho handle_new_user, que cria o perfil.
     options: { data: { display_name: name, timezone } },
   })
+  if (error) return { error: authErrorMessage(error.code) }
+
+  redirect("/")
+}
+
+export async function requestPasswordReset(
+  _previous: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const parsed = forgotPasswordSchema.safeParse({ email: formData.get("email") })
+  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) }
+
+  const origin = (await headers()).get("origin") ?? ""
+
+  const supabase = await createClient()
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: `${origin}/auth/callback?next=/auth/resetPassword`,
+  })
+  if (error) return { error: authErrorMessage(error.code) }
+
+  return { emailSent: true }
+}
+
+export async function updatePassword(_previous: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const parsed = newPasswordSchema.safeParse({ password: formData.get("password") })
+  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) }
+
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getClaims()
+  if (!data?.claims) return { error: "O link expirou. Peça um novo em “Esqueci minha senha”." }
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password })
   if (error) return { error: authErrorMessage(error.code) }
 
   redirect("/")

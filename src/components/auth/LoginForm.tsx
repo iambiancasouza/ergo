@@ -2,7 +2,6 @@
 
 import { useActionState } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
 
 import { signIn, type AuthFormState } from "@/app/actions/auth"
 import { AuthField } from "@/components/auth/AuthField"
@@ -30,6 +29,12 @@ export function LoginForm() {
         required
         error={state.fieldErrors?.password}
       />
+      <Link
+        href="/auth/forgotPassword"
+        className="-mt-2 inline-flex min-h-11 items-center self-end text-sm font-semibold text-accent"
+      >
+        Esqueci minha senha
+      </Link>
 
       {state.error ? (
         <p role="alert" className="text-sm text-danger">
@@ -48,21 +53,5 @@ export function LoginForm() {
         </Link>
       </p>
     </form>
-  )
-}
-
-const errorMessages: Record<string, string> = {
-  google: "Não foi possível entrar com o Google. Tente de novo.",
-}
-
-export function AuthErrorNotice() {
-  const searchParams = useSearchParams()
-  const message = errorMessages[searchParams.get("erro") ?? ""]
-  if (!message) return null
-
-  return (
-    <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
-      {message}
-    </p>
   )
 }
