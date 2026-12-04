@@ -207,8 +207,9 @@ html[data-splash-seen] .splash-screen {
   animation: wheel-pulse 1.8s ease-out infinite;
 }
 
+/* Dentro do modal o anel pulsa sempre, como o giro: faz parte da roleta. */
 @media (prefers-reduced-motion: reduce) {
-  .wheel-pulse {
+  .wheel-pulse:not(.wheel-sheet .wheel-pulse) {
     animation: none;
     opacity: 0.6;
   }

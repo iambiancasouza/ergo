@@ -6,7 +6,6 @@ import { useLayoutEffect, useRef, useState } from "react"
 
 import { primaryButton } from "@/components/auth/authStyles"
 import { TopicIcon } from "@/components/home/TopicIcon"
-import { markWheelSpun, useWheelSpun } from "@/hooks/useWheelSpun"
 import { pickSlice, sliceCenter, spinTarget } from "@/lib/topicWheel"
 
 type WheelTopic = { slug: string; name: string }
@@ -62,8 +61,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
   const [winner, setWinner] = useState<number | null>(null)
   const picked = useRef(0)
 
-  const showHint = !useWheelSpun() && !isSpinning
-
   // Com cacheComponents, o Next esconde o Início ao sair (Activity) em vez de desmontá-lo. A limpeza
   // roda ao esconder: quem volta encontra a roleta sem sorteio. A posição da roda fica (voltar a zero
   // a faria girar de ré).
@@ -76,7 +73,6 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
 
   function spin() {
     if (isSpinning) return
-    markWheelSpun()
     picked.current = pickSlice(topics.length)
     setWinner(null)
     setIsSpinning(true)
@@ -105,7 +101,7 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
           aria-hidden="true"
           className="w-full drop-shadow-[0_8px_36px_rgb(184_166_240/0.32)]"
         >
-          {/* Base opaca sob as fatias (semitransparentes): sem ela, as estrelas da folha apareceriam
+          {/* Base opaca sob as fatias (semitransparentes): sem ela, as estrelas do modal apareceriam
               através da roda. */}
           <circle cx={center} cy={center} r={radius} className="fill-bg" />
 
@@ -129,7 +125,7 @@ export function TopicWheel({ topics }: { topics: WheelTopic[] }) {
             ))}
           </motion.g>
 
-          {!showHint ? null : (
+          {isSpinning ? null : (
             <circle
               cx={center}
               cy={center}

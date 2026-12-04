@@ -43,7 +43,7 @@ describe("pickErgoTip", () => {
     const tip = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true })
     expect(tip.expression).toBe("pensando")
     expect(tipText(tip)).toBe(
-      "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter os 3 dias seguidos.",
+      "Você começou o treino do dia. Continue de onde parou ou faça outro para manter os 3 dias seguidos.",
     )
     expect(highlighted(tip)).toEqual(["3 dias seguidos"])
   })
@@ -54,14 +54,24 @@ describe("pickErgoTip", () => {
     expect(tipText(tip)).toBe("Você começou um treino hoje. Termine um para manter os 3 dias seguidos.")
   })
 
-  it("sem sequência longa, fala de constância em vez de dias", () => {
-    for (const streak of [0, 1]) {
-      const tip = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true, streak })
-      expect(tipText(tip)).toBe(
-        "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter a constância.",
-      )
-      expect(highlighted(tip)).toEqual([])
-    }
+  it("com 1 dia seguido, fala de constância em vez de dias", () => {
+    const tip = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true, streak: 1 })
+    expect(tipText(tip)).toBe(
+      "Você começou o treino do dia. Continue de onde parou ou faça outro para manter a constância.",
+    )
+    expect(highlighted(tip)).toEqual([])
+  })
+
+  it("sem sequência, chama para começar uma em vez de manter", () => {
+    const daily = pickErgoTip({ ...base, answeredToday: true, dailyInProgress: true, streak: 0 })
+    expect(daily.expression).toBe("pensando")
+    expect(tipText(daily)).toBe(
+      "Você começou o treino do dia. Continue de onde parou ou faça outro para começar sua sequência.",
+    )
+    expect(highlighted(daily)).toEqual([])
+
+    const other = pickErgoTip({ ...base, answeredToday: true, streak: 0, totalAnswered: 3 })
+    expect(tipText(other)).toBe("Você começou um treino hoje. Termine um para começar sua sequência.")
   })
 
   it("convida para o primeiro treino quem nunca respondeu", () => {

@@ -103,7 +103,7 @@ function StackCard({ children, depth, pull, canGoNext, canGoPrevious, onNext, on
       {/* O lugar na pilha fica numa camada de dentro: o x/rotate do arraste é do card de fora. */}
       <motion.div
         style={{ transform, filter }}
-        className="relative size-full origin-bottom overflow-hidden rounded-[28px] border border-white/10 bg-surface-card text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_18px_40px_rgb(0_0_0/0.35)]"
+        className="relative size-full origin-bottom overflow-hidden rounded-[28px] border border-white/10 bg-surface-card text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_18px_40px_rgb(0_0_0/0.35),0_0_26px_rgb(184_166_240/0.42)]"
       >
         {children}
       </motion.div>

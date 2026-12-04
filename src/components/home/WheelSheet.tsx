@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { TopicWheel } from "@/components/home/TopicWheel"
 import { Sparkles } from "@/components/layout/Sparkles"
-import { useWheelSpun } from "@/hooks/useWheelSpun"
+import { markWheelOpened, useWheelOpened } from "@/hooks/useWheelOpened"
 
 type WheelTopic = { slug: string; name: string }
 
@@ -26,12 +26,12 @@ function isWideScreen() {
 export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [state, setState] = useState<SheetState>("closed")
-  const showHint = !useWheelSpun()
-  // No servidor a folha está fechada, então o valor dele não aparece na tela.
+  const showHint = !useWheelOpened()
+  // No servidor o modal está fechado, então o valor dele não aparece na tela.
   const wide = useSyncExternalStore(subscribeToWidth, isWideScreen, () => false)
 
-  // Como a roleta: quando o Next esconde o Início (Activity), a limpeza fecha a folha. Quem volta
-  // (ou saiu por "Treinar {tema}") não a encontra aberta.
+  // Como a roleta: quando o Next esconde o Início (Activity), a limpeza fecha o modal. Quem volta
+  // (ou saiu por "Treinar {tema}") não o encontra aberto.
   useLayoutEffect(() => {
     const dialog = dialogRef.current
     return () => {
@@ -41,11 +41,12 @@ export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
   }, [])
 
   function open() {
+    markWheelOpened()
     dialogRef.current?.showModal()
     setState("open")
   }
 
-  // No celular, fecha em duas etapas: a folha desce e só então o <dialog> sai da tela.
+  // No celular, fecha em duas etapas: o modal desce e só então o <dialog> sai da tela.
   // Do tablet em diante, some na hora.
   function close() {
     if (wide) {
@@ -131,7 +132,7 @@ export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
               onAnimationComplete={handleAnimationComplete}
               className="relative isolate flex h-full flex-col items-center justify-center bg-bg px-6 pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:h-auto md:rounded-4xl md:border md:border-glass-border md:px-8 md:pt-14 md:pb-8"
             >
-              {/* As mesmas estrelas do fundo do app: o fundo opaco da folha cobriria as de trás. */}
+              {/* As mesmas estrelas do fundo do app: o fundo opaco do modal cobriria as de trás. */}
               <Sparkles contained />
               <button
                 type="button"
@@ -152,7 +153,7 @@ export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>
-              {/* O giro é o próprio sorteio: fica de fora do movimento reduzido da folha (senão a
+              {/* O giro é o próprio sorteio: fica de fora do movimento reduzido do modal (senão a
                   roleta pularia direto para o resultado, sem girar). */}
               <MotionConfig reducedMotion="never">
                 <TopicWheel topics={topics} />

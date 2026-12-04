@@ -35,7 +35,7 @@ function streakPart(streak: number): TipPart {
   return { text: streak === 1 ? "1 dia seguido" : `${streak} dias seguidos`, highlight: true }
 }
 
-/** O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha. Com sequência, ele sempre fala dos dias. */
+/** O que o Ergo diz no Início para quem já viu a apresentação. A primeira regra que valer ganha. */
 export function pickErgoTip({
   totalAnswered,
   trainedToday,
@@ -57,14 +57,18 @@ export function pickErgoTip({
 
   if (answeredToday) {
     const opening = dailyInProgress
-      ? "Seu treino do dia ficou pela metade. Continue de onde parou ou faça outro para manter "
-      : "Você começou um treino hoje. Termine um para manter "
+      ? "Você começou o treino do dia. Continue de onde parou ou faça outro para "
+      : "Você começou um treino hoje. Termine um para "
+    // Sem sequência não há o que manter: a sequência só conta treinos concluídos.
+    if (streak === 0) {
+      return { expression: "pensando", parts: [{ text: `${opening}começar sua sequência.` }] }
+    }
     return {
       expression: "pensando",
       parts:
         streak > 1
-          ? [{ text: `${opening}os ` }, streakPart(streak), { text: "." }]
-          : [{ text: `${opening}a constância.` }],
+          ? [{ text: `${opening}manter os ` }, streakPart(streak), { text: "." }]
+          : [{ text: `${opening}manter a constância.` }],
     }
   }
 

@@ -74,7 +74,7 @@ function ThinkCard() {
     <>
       <div className="absolute inset-x-5 top-[22px] rounded-[46%_54%_50%_50%/58%_52%_48%_42%] border border-dashed border-white/24 bg-bubble-neutral px-[30px] pt-[26px] pb-7 text-center">
         <p className="text-sm leading-normal">
-          Depois que você responde, eu mostro o caminho <b className="font-semibold text-accent">passo a passo</b>. Acertando ou errando,
+          Depois que você responde, eu mostro o caminho. Acertando ou errando,
           você entende o porquê.
         </p>
       </div>

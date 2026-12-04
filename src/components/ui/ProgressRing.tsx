@@ -43,7 +43,7 @@ export function ProgressRing({ percent, size, strokeWidth, colorClass, glow = fa
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={`${((length * percent) / 100).toFixed(2)} ${length.toFixed(2)}`}
-            className={glow ? `${colorClass} drop-shadow-[0_0_5px_currentColor]` : colorClass}
+            className={glow ? `${colorClass} drop-shadow-[0_0_2px_currentColor]` : colorClass}
           />
         ) : null}
       </svg>

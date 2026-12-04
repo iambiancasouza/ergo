@@ -69,8 +69,7 @@ export function TopicHint({ bubbleAlign }: TopicHintProps) {
           className="relative flex size-18 items-end justify-center"
         >
           <motion.span className="relative block size-18" {...hop}>
-            {/* Brilho atrás da lâmpada, como o da chama: aparece quando ela acende. Irmão do desenho,
-                então o opacity animado não afeta mais nada. */}
+            {/* Brilho atrás da lâmpada, como o da chama: aparece quando ela acende. */}
             {reduceMotion ? null : (
               <motion.span
                 aria-hidden="true"
@@ -132,7 +131,7 @@ export function TopicHint({ bubbleAlign }: TopicHintProps) {
                 exit={{ opacity: 0, y: 4, scale: 0.97 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
               >
-                <b className="font-semibold text-accent">Dica:</b> clique em um tema para começar um treino só dele.
+                <b className="font-semibold text-accent">Dica:</b> Toque em um tema para começar um treino só dele.
                 {/* Mesma ponta do balão do Ergo, virada para baixo. */}
                 <svg
                   aria-hidden="true"

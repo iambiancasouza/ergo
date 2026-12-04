@@ -6,7 +6,7 @@ import { formatDuration } from "@/lib/formatDuration"
 import type { ScoreboardTopic } from "@/services/stats.service"
 
 type TopicRingsProps = {
-  /** Do maior acerto para o menor, sem o tema do "Onde focar". */
+  /** Do maior acerto para o menor, sem o tema mais fraco (o do balão do Ergo). */
   topics: ScoreboardTopic[]
   targetSeconds: number
 }
@@ -17,11 +17,11 @@ function ringColor(accuracy: number): string {
   return `color-mix(in srgb, var(--color-accent) ${percent}%, var(--color-bg))`
 }
 
-// O halo também segue o acerto: de 18% a 58% de lilás, por fora e no miolo do anel.
+// O halo também segue o acerto: de 12% a 40% de lilás, por fora e no miolo do anel.
 function halo(accuracy: number): string {
-  const percent = Math.round(18 + (accuracy / 100) * 40)
+  const percent = Math.round(12 + (accuracy / 100) * 28)
   const glow = `color-mix(in srgb, var(--color-accent) ${percent}%, transparent)`
-  return `0 0 28px 2px ${glow}, inset 0 0 16px ${glow}`
+  return `0 0 16px ${glow}, inset 0 0 16px ${glow}`
 }
 
 const legendSteps = [10, 40, 70, 100]

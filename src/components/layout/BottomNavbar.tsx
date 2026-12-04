@@ -194,74 +194,81 @@ export function BottomNavbar() {
   if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null
 
   return (
-    <div
-      ref={barScope}
-      className="pointer-events-none fixed inset-x-3 bottom-[calc(0.25rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-120 rounded-full bg-[rgb(40_38_50/0.5)] shadow-[0_12px_32px_rgb(0_0_0/0.4)] backdrop-blur-[22px] backdrop-saturate-150 min-[360px]:inset-x-6 xl:hidden"
-    >
-      <nav
-        aria-label="Principal"
-        data-app-nav
-        className="pointer-events-auto flex items-center justify-around rounded-full border border-white/15 px-2 py-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] min-[360px]:px-4"
+    <>
+      {/* Irmão da barra, não pai: o degradê nunca entra no ancestral do backdrop-filter dela. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[calc(8rem+env(safe-area-inset-bottom))] bg-[linear-gradient(to_top,var(--color-bg)_0%,rgb(18_17_22/0.88)_30%,rgb(18_17_22/0.5)_62%,rgb(18_17_22/0.15)_85%,transparent)] xl:hidden"
+      />
+      <div
+        ref={barScope}
+        className="pointer-events-none fixed inset-x-3 bottom-[calc(1px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-120 rounded-full bg-[rgb(40_38_50/0.5)] shadow-[0_12px_32px_rgb(0_0_0/0.4)] backdrop-blur-[22px] backdrop-saturate-150 min-[360px]:inset-x-6 xl:hidden"
       >
-        {routes.map(({ href, label, Icon }) => {
-          const active = isActive(currentPath, href)
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={(event) => handleClick(event, href)}
-              aria-current={active ? "page" : undefined}
-              className="group relative flex h-15 max-w-14.5 min-w-0 flex-1 touch-manipulation flex-col items-center justify-center rounded-3xl py-1"
-            >
-              {active ? (
-                <motion.span
-                  layoutId="bottomNavActive"
-                  transition={travelTransition}
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                >
+        <nav
+          aria-label="Principal"
+          data-app-nav
+          className="pointer-events-auto flex items-center justify-around rounded-full border border-white/15 px-2 py-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] min-[360px]:px-4"
+        >
+          {routes.map(({ href, label, Icon }) => {
+            const active = isActive(currentPath, href)
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={(event) => handleClick(event, href)}
+                aria-current={active ? "page" : undefined}
+                className="group relative flex h-15 max-w-14.5 min-w-0 flex-1 touch-manipulation flex-col items-center justify-center rounded-3xl py-1"
+              >
+                {active ? (
                   <motion.span
-                    initial={lensEnabled ? undefined : false}
-                    animate={lensEnabled ? lensKeyframes : pillState}
-                    transition={lensTiming}
-                    className="absolute inset-0 rounded-3xl border backdrop-blur-md"
+                    layoutId="bottomNavActive"
+                    transition={travelTransition}
+                    aria-hidden="true"
+                    className="absolute inset-0"
                   >
-                    <span className="pointer-events-none absolute inset-x-2 top-0 h-1/2 rounded-t-3xl bg-linear-to-b from-white/14 to-transparent" />
+                    <motion.span
+                      initial={lensEnabled ? undefined : false}
+                      animate={lensEnabled ? lensKeyframes : pillState}
+                      transition={lensTiming}
+                      className="absolute inset-0 rounded-3xl border backdrop-blur-md"
+                    >
+                      <span className="pointer-events-none absolute inset-x-2 top-0 h-1/2 rounded-t-3xl bg-linear-to-b from-white/14 to-transparent" />
+                    </motion.span>
                   </motion.span>
-                </motion.span>
-              ) : null}
+                ) : null}
 
-              <motion.span
-                initial={false}
-                animate={
-                  active
-                    ? lensEnabled
-                      ? { scale: [1.35, 1.3, 1.08], y: [0, 0, -1] }
-                      : { scale: 1.08, y: -1 }
-                    : { scale: 1, y: 0 }
-                }
-                transition={active && lensEnabled ? lensTiming : { duration: 0.25 }}
-                className="relative flex"
-              >
-                <Icon
-                  play={active && lensEnabled}
-                  strokeWidth={active ? 1.9 : 1.5}
-                  className={`transition-colors duration-300 ${
-                    active ? "text-accent" : "text-fg group-hover:text-white"
+                <motion.span
+                  initial={false}
+                  animate={
+                    active
+                      ? lensEnabled
+                        ? { scale: [1.35, 1.3, 1.08], y: [0, 0, -1] }
+                        : { scale: 1.08, y: -1 }
+                      : { scale: 1, y: 0 }
+                  }
+                  transition={active && lensEnabled ? lensTiming : { duration: 0.25 }}
+                  className="relative flex"
+                >
+                  <Icon
+                    play={active && lensEnabled}
+                    strokeWidth={active ? 1.9 : 1.5}
+                    className={`transition-colors duration-300 ${
+                      active ? "text-accent" : "text-fg group-hover:text-white"
+                    }`}
+                  />
+                </motion.span>
+                <span
+                  className={`relative mt-1 text-[10px] tracking-tight transition-colors duration-300 ${
+                    active ? "font-semibold text-accent" : "font-medium text-fg-muted group-hover:text-fg"
                   }`}
-                />
-              </motion.span>
-              <span
-                className={`relative mt-1 text-[10px] tracking-tight transition-colors duration-300 ${
-                  active ? "font-semibold text-accent" : "font-medium text-fg-muted group-hover:text-fg"
-                }`}
-              >
-                {label}
-              </span>
-            </Link>
-          )
-        })}
-      </nav>
-    </div>
+                >
+                  {label}
+                </span>
+              </Link>
+            )
+          })}
+        </nav>
+      </div>
+    </>
   )
 }
