@@ -33,7 +33,15 @@ export function HomeSkeleton() {
               <span key={index} className="glass h-20 rounded-[20px] md:h-auto" />
             ))}
           </div>
-          <span className="glass order-first mb-2 h-14 w-56 self-center rounded-full md:order-0 md:mb-0 md:h-16 md:w-full md:self-auto" />
+          <span className="glass order-first mb-2 h-14 w-full rounded-full md:order-0 md:mb-0 md:h-16" />
+        </div>
+        <div className="glass flex flex-col gap-2.5 rounded-3xl p-4 md:col-span-2">
+          <div className="flex items-center gap-3">
+            <span className="size-9 shrink-0 animate-pulse rounded-full bg-white/10" />
+            <span className="h-3 w-24 animate-pulse rounded-full bg-white/10" />
+          </div>
+          <span className="h-4 w-full animate-pulse rounded-full bg-white/10" />
+          <span className="h-4 w-2/3 animate-pulse rounded-full bg-white/10" />
         </div>
       </div>
     </div>

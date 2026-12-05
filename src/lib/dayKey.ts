@@ -29,3 +29,11 @@ export function addDays(dayKey: string, days: number): string {
   const pad = (value: number) => String(value).padStart(2, "0")
   return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`
 }
+
+// Ex.: "26 de novembro de 2026". A chave já é o dia da pessoa, então formata em UTC, sem mudar o dia.
+export function formatDayKey(dayKey: string): string {
+  const [year, month, day] = dayKey.split("-").map(Number)
+  return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(
+    new Date(Date.UTC(year, month - 1, day)),
+  )
+}

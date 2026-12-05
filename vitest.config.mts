@@ -5,7 +5,10 @@ import { defineConfig } from "vitest/config"
 // ambiente é Node puro, sem jsdom.
 export default defineConfig({
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@content": fileURLToPath(new URL("./content", import.meta.url)),
+    },
   },
   test: {
     environment: "node",

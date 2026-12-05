@@ -215,21 +215,26 @@ html[data-splash-seen] .splash-screen {
   }
 }
 
-/* Pode animar a transparência: o ::backdrop não é ancestral de nenhum vidro. */
+/* Pode animar a transparência: o ::backdrop não é ancestral de nenhum vidro. O painel sai pela
+   direita, sem deixar faixa escura, então o fundo pode clarear junto com ele. */
 @media (prefers-reduced-motion: no-preference) {
-  .wheel-sheet[open]::backdrop {
-    animation: wheel-sheet-backdrop-in 0.6s ease-out both;
+  .side-drawer[open]::backdrop {
+    animation: side-drawer-backdrop-in 0.45s ease-out both;
+  }
+
+  .side-drawer[open][data-closing]::backdrop {
+    animation: side-drawer-backdrop-out 0.3s ease-in both;
   }
 }
 
-/* Ao fechar, o fundo sai na hora: senão aparece uma faixa escura no topo enquanto o modal desce. */
-.wheel-sheet[open][data-closing]::backdrop {
-  animation: none;
-  background-color: transparent;
-  backdrop-filter: none;
+@keyframes side-drawer-backdrop-out {
+  to {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+  }
 }
 
-@keyframes wheel-sheet-backdrop-in {
+@keyframes side-drawer-backdrop-in {
   from {
     background-color: transparent;
     backdrop-filter: blur(0);

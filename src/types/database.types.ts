@@ -25,6 +25,7 @@ export type Database = {
           time_ms: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string
           chosen_index: number
@@ -64,13 +65,16 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_path: string | null
           created_at: string
           display_name: string | null
           id: string
           target_seconds: number
           timezone: string
         }
+        ComputedFields: never
         Insert: {
+          avatar_path?: string | null
           created_at?: string
           display_name?: string | null
           id: string
@@ -78,6 +82,7 @@ export type Database = {
           timezone?: string
         }
         Update: {
+          avatar_path?: string | null
           created_at?: string
           display_name?: string | null
           id?: string
@@ -99,6 +104,7 @@ export type Database = {
           statement: string
           topic_id: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           correct_index: number
@@ -141,6 +147,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           box?: number
           due_date: string
@@ -165,6 +172,28 @@ export type Database = {
           },
         ]
       }
+      saved_tips: {
+        Row: {
+          saved_at: string
+          saved_on: string
+          tip_id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          saved_at?: string
+          saved_on: string
+          tip_id: number
+          user_id?: string
+        }
+        Update: {
+          saved_at?: string
+          saved_on?: string
+          tip_id?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       sessions: {
         Row: {
           finished_at: string | null
@@ -174,6 +203,7 @@ export type Database = {
           topic_id: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           finished_at?: string | null
           id?: string
@@ -207,6 +237,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: never
           name: string
@@ -226,7 +257,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      keep_alive: { Args: never; Returns: string }
+      keep_alive: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never

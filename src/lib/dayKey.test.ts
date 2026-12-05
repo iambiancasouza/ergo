@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { addDays, dayKeyIn, formatLongDate } from "./dayKey"
+import { addDays, dayKeyIn, formatDayKey, formatLongDate } from "./dayKey"
 
 describe("formatLongDate", () => {
   it.each([
@@ -45,5 +45,15 @@ describe("addDays", () => {
     ["2026-11-28", 0, "2026-11-28"],
   ])("%s + %i dia(s) = %s", (day, days, expected) => {
     expect(addDays(day, days)).toBe(expected)
+  })
+})
+
+describe("formatDayKey", () => {
+  it.each([
+    ["2026-11-26", "26 de novembro de 2026"],
+    ["2027-01-01", "1 de janeiro de 2027"],
+    ["2026-12-31", "31 de dezembro de 2026"],
+  ])("%s → %s", (dayKey, expected) => {
+    expect(formatDayKey(dayKey)).toBe(expected)
   })
 })

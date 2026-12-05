@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { DailyCard } from "@/components/home/DailyCard"
+import { DailyTipCard } from "@/components/home/DailyTipCard"
 import { ErgoGreeting } from "@/components/home/ErgoGreeting"
 import { HomeSkeleton } from "@/components/home/HomeSkeleton"
 import { StatTiles } from "@/components/home/StatTiles"
@@ -8,12 +9,16 @@ import { StreakFlame } from "@/components/home/StreakFlame"
 import { WeekStrip } from "@/components/home/WeekStrip"
 import { WheelSheet } from "@/components/home/WheelSheet"
 import { describeDailyMix } from "@/lib/dailyDescription"
+import { pickDailyTip } from "@/lib/dailyTip"
 import { dayKeyIn, formatLongDate } from "@/lib/dayKey"
 import { pickErgoTip } from "@/lib/ergoTip"
 import { streakDays } from "@/lib/stats"
+import { estimatedMinutes } from "@/lib/targetTime"
+import { dailyTips } from "@/lib/tipsContent"
 import { weekStrip } from "@/lib/weekStrip"
 import { getDailyTraining } from "@/services/daily.service"
 import { getProfile } from "@/services/profile.service"
+import { isTipSaved } from "@/services/savedTips.service"
 import { getHomeStats } from "@/services/stats.service"
 import { getTopics } from "@/services/topics.service"
 
@@ -30,13 +35,15 @@ export default function Home() {
 
 async function HomeContent() {
   const profile = await getProfile()
-  const [{ questions, plan, weakestTopicName, progress }, topics, stats] = await Promise.all([
+  const today = dayKeyIn(new Date(), profile.timezone)
+  const dailyTip = pickDailyTip(dailyTips, today)
+  const [{ questions, plan, weakestTopicName, progress }, topics, stats, dailyTipSaved] = await Promise.all([
     getDailyTraining(profile.timezone),
     getTopics(),
     getHomeStats(profile.timezone),
+    isTipSaved(dailyTip.id),
   ])
   const firstName = profile.displayName?.split(" ")[0]
-  const today = dayKeyIn(new Date(), profile.timezone)
   const mix = describeDailyMix({ ...plan, weakestTopicName })
   // Um treino do dia completo pode não ter o fim gravado (ver getDailyTraining): ele também conta.
   const trainedDays = progress.status === "done" ? new Set([...stats.trainedDays, today]) : stats.trainedDays
@@ -74,7 +81,7 @@ async function HomeContent() {
             progress={progress}
             questionCount={questions.length}
             mix={mix}
-            minutes={Math.max(1, Math.round((questions.length * profile.targetSeconds) / 60))}
+            minutes={estimatedMinutes(questions.length, profile.targetSeconds)}
           />
         ) : null}
 
@@ -82,6 +89,8 @@ async function HomeContent() {
           <StatTiles accuracy={stats.accuracy} averageMs={stats.averageMs} totalAnswered={stats.totalAnswered} />
           {topics.length > 0 ? <WheelSheet topics={topics} /> : null}
         </div>
+
+        <DailyTipCard tip={dailyTip} saved={dailyTipSaved} />
       </div>
     </div>
   )

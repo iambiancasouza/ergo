@@ -1,75 +1,30 @@
 "use client"
 
 import { MotionConfig, motion } from "framer-motion"
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { TopicWheel } from "@/components/home/TopicWheel"
 import { Sparkles } from "@/components/layout/Sparkles"
+import { useSideDrawer } from "@/hooks/useSideDrawer"
 import { markWheelOpened, useWheelOpened } from "@/hooks/useWheelOpened"
 
 type WheelTopic = { slug: string; name: string }
 
-type SheetState = "closed" | "open" | "closing"
-
-const wideScreenQuery = "(min-width: 768px)"
-
-function subscribeToWidth(onChange: () => void) {
-  const media = window.matchMedia(wideScreenQuery)
-  media.addEventListener("change", onChange)
-  return () => media.removeEventListener("change", onChange)
-}
-
-function isWideScreen() {
-  return window.matchMedia(wideScreenQuery).matches
-}
-
 export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [state, setState] = useState<SheetState>("closed")
+  const { state, open, close, dialogProps, panelProps } = useSideDrawer()
   const showHint = !useWheelOpened()
-  // No servidor o modal está fechado, então o valor dele não aparece na tela.
-  const wide = useSyncExternalStore(subscribeToWidth, isWideScreen, () => false)
 
-  // Como a roleta: quando o Next esconde o Início (Activity), a limpeza fecha o modal. Quem volta
-  // (ou saiu por "Treinar {tema}") não o encontra aberto.
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
-    return () => {
-      dialog?.close()
-      setState("closed")
-    }
-  }, [])
-
-  function open() {
+  function openWheel() {
     markWheelOpened()
-    dialogRef.current?.showModal()
-    setState("open")
-  }
-
-  // No celular, fecha em duas etapas: o modal desce e só então o <dialog> sai da tela.
-  // Do tablet em diante, some na hora.
-  function close() {
-    if (wide) {
-      dialogRef.current?.close()
-      setState("closed")
-      return
-    }
-    setState((current) => (current === "open" ? "closing" : current))
-  }
-
-  function handleAnimationComplete() {
-    if (state !== "closing") return
-    dialogRef.current?.close()
-    setState("closed")
+    open()
   }
 
   return (
     <>
       <button
         type="button"
-        onClick={open}
+        onClick={openWheel}
         aria-haspopup="dialog"
-        className="order-first mb-2 flex h-14 items-center gap-3.5 self-center rounded-full border border-accent/35 bg-surface bg-linear-to-r from-accent/16 to-transparent pr-5 pl-3 text-left shadow-[0_10px_36px_rgb(184_166_240/0.32),inset_0_1px_0_rgb(255_255_255/0.2)] transition-transform duration-150 active:scale-[0.98] md:order-0 md:mb-0 md:w-full md:self-auto md:h-16 md:px-4"
+        className="order-first mb-2 flex h-14 w-full items-center gap-3.5 rounded-full border border-accent/35 bg-surface bg-linear-to-r from-accent/16 to-transparent pr-5 pl-3 text-left shadow-[0_10px_36px_rgb(184_166_240/0.32),inset_0_1px_0_rgb(255_255_255/0.2)] transition-transform duration-150 active:scale-[0.98] md:order-0 md:mb-0 md:h-16 md:px-4"
       >
         <span className="relative flex size-8 shrink-0 items-center justify-center text-accent">
           {showHint ? (
@@ -109,28 +64,17 @@ export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
         </svg>
       </button>
 
-      {/* md:h-fit: com altura automática, o <dialog> esticaria até a altura da tela e prenderia o painel no topo. */}
+      {/* m-0 ml-auto: encosta o painel na direita da tela (o <dialog> centraliza por padrão). */}
       <dialog
-        ref={dialogRef}
+        {...dialogProps}
         aria-label="Sortear um tema"
-        data-closing={state === "closing" ? "" : undefined}
-        onCancel={(event) => {
-          event.preventDefault()
-          close()
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close()
-        }}
-        className="wheel-sheet m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm md:m-auto md:h-fit md:max-w-md"
+        className="wheel-sheet side-drawer m-0 ml-auto h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm md:max-w-md"
       >
         {state === "closed" ? null : (
           <MotionConfig reducedMotion="user">
             <motion.div
-              initial={wide ? false : { y: "100%" }}
-              animate={{ y: state === "closing" ? "100%" : 0 }}
-              transition={{ duration: state === "closing" ? 0.32 : 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-              onAnimationComplete={handleAnimationComplete}
-              className="relative isolate flex h-full flex-col items-center justify-center bg-bg px-6 pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:h-auto md:rounded-4xl md:border md:border-glass-border md:px-8 md:pt-14 md:pb-8"
+              {...panelProps}
+              className="relative isolate flex h-full flex-col items-center justify-center bg-bg px-6 pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] md:border-l md:border-glass-border md:px-8"
             >
               {/* As mesmas estrelas do fundo do app: o fundo opaco do modal cobriria as de trás. */}
               <Sparkles contained />
@@ -138,7 +82,7 @@ export function WheelSheet({ topics }: { topics: WheelTopic[] }) {
                 type="button"
                 onClick={close}
                 aria-label="Fechar"
-                className="absolute top-[calc(0.5rem+env(safe-area-inset-top))] right-2 flex size-11 items-center justify-center rounded-full text-fg-muted md:top-2"
+                className="absolute top-[calc(0.5rem+env(safe-area-inset-top))] right-2 flex size-11 items-center justify-center rounded-full text-fg-muted"
               >
                 <svg
                   width="20"

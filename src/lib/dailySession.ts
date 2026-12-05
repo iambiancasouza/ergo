@@ -1,6 +1,6 @@
 import { rankTopicsByWeakness, topicAccuracy, type TopicAttempt } from "@/lib/weakestTopic"
 
-const sessionSize = 10
+export const sessionSize = 10
 const maxReviews = 6
 const maxFromWeakest = 4
 

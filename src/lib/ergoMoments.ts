@@ -49,14 +49,6 @@ export function focusErgoTip(topic: FocusTopic, targetSeconds: number): ErgoTip 
   }
 }
 
-/** No Perfil, enquanto a página não tem os ajustes. */
-export const profileInProgressTip: ErgoTip = {
-  expression: "pensando",
-  parts: [
-    { text: "Esta página ainda está em desenvolvimento." },
-  ],
-}
-
 /** No Resultado, pela % de acerto: as mesmas faixas do título (resultHeadline). */
 export function resultErgoTip(percent: number): ErgoTip {
   if (percent === 100) return { expression: "surpreso", parts: [{ text: "Todas certas! Nem eu esperava tanto." }] }
