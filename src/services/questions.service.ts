@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { compareAnswerOrder } from "@/lib/answerOrder"
 import { dayKeyIn } from "@/lib/dayKey"
 import { createClient } from "@/lib/supabase/server"
 import { planTopicSession } from "@/lib/topicSession"
@@ -81,21 +82,24 @@ export async function getTopicTraining(slug: string, timezone: string): Promise<
   return { topic, questions: questions.filter((question) => chosen.has(question.id)).map(toTrainingQuestion) }
 }
 
-// As questões que a pessoa errou numa sessão (o RLS só devolve as respostas dela), na ordem do treino.
+// As questões que a pessoa errou numa sessão (o RLS só devolve as respostas dela), na mesma ordem
+// da tela de Resultado.
 export async function getReviewTraining(sessionId: string): Promise<TrainingQuestion[]> {
   if (!z.uuid().safeParse(sessionId).success) return []
 
   const supabase = await createClient()
   const { data, error } = await supabase
     .from("attempts")
-    .select(`questions(${questionColumns}, active)`)
+    .select(`answered_at, questions(${questionColumns}, active)`)
     .eq("session_id", sessionId)
     .eq("is_correct", false)
 
   if (error) throw new Error(`Não foi possível carregar os erros: ${error.message}`)
 
   return data
-    .flatMap(({ questions: question }) => (question?.active ? [question] : []))
-    .sort((a, b) => a.difficulty - b.difficulty || a.id.localeCompare(b.id))
-    .map(toTrainingQuestion)
+    .flatMap(({ answered_at, questions: question }) =>
+      question?.active ? [{ questionId: question.id, answeredAt: answered_at, question }] : [],
+    )
+    .sort(compareAnswerOrder)
+    .map(({ question }) => toTrainingQuestion(question))
 }

@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { compareAnswerOrder } from "@/lib/answerOrder"
 import { createClient } from "@/lib/supabase/server"
 
 export type ResultAttempt = {
@@ -38,30 +39,41 @@ export async function getSessionResult(sessionId: string): Promise<SessionResult
   const { data: attempts, error } = await supabase
     .from("attempts")
     .select(
-      "question_id, chosen_index, is_correct, time_ms, questions(prompt, options, correct_index, explanation, difficulty, topics(name))",
+      "question_id, chosen_index, is_correct, time_ms, answered_at, questions(prompt, options, correct_index, explanation, topics(name))",
     )
     .eq("session_id", sessionId)
 
   if (error) throw new Error(`Não foi possível carregar as respostas: ${error.message}`)
 
-  // Mesma ordem do treino (mais fácil primeiro): respostas reenviadas chegam fora de ordem.
+  // Ordem em que foram respondidas: o treino do dia não segue a dificuldade. Uma resposta
+  // reenviada depois de uma falha de rede fica uma posição atrasada.
   const ordered = attempts
-    .flatMap(({ questions: question, ...attempt }) => (question ? [{ ...attempt, question }] : []))
-    .sort((a, b) => a.question.difficulty - b.question.difficulty || a.question_id.localeCompare(b.question_id))
+    .flatMap(({ questions: question, ...attempt }) =>
+      question
+        ? [
+            {
+              questionId: attempt.question_id,
+              answeredAt: attempt.answered_at,
+              result: {
+                questionId: attempt.question_id,
+                topicName: question.topics?.name ?? "",
+                prompt: question.prompt,
+                options: question.options,
+                correctIndex: question.correct_index,
+                chosenIndex: attempt.chosen_index,
+                isCorrect: attempt.is_correct,
+                timeMs: attempt.time_ms,
+                explanation: question.explanation,
+              },
+            },
+          ]
+        : [],
+    )
+    .sort(compareAnswerOrder)
 
   return {
     kind: session.kind,
     topic: session.topics,
-    attempts: ordered.map(({ question, ...attempt }) => ({
-      questionId: attempt.question_id,
-      topicName: question.topics?.name ?? "",
-      prompt: question.prompt,
-      options: question.options,
-      correctIndex: question.correct_index,
-      chosenIndex: attempt.chosen_index,
-      isCorrect: attempt.is_correct,
-      timeMs: attempt.time_ms,
-      explanation: question.explanation,
-    })),
+    attempts: ordered.map(({ result }) => result),
   }
 }
