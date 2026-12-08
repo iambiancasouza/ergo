@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { motion, type Transition } from "framer-motion"
 
 // Sem fade no conteúdo: opacity/filter acima dos cartões de vidro desliga o desfoque deles (Safari).
@@ -13,7 +13,8 @@ const slideTransition: Transition = { type: "spring", stiffness: 320, damping: 3
 const veilTransition: Transition = { duration: 0.28, ease: "easeOut" }
 
 export function PageTransition({ children }: { children: ReactNode }) {
-  const animateEntry = hasMountedOnce
+  // Lido só na montagem: um revalidatePath re-renderiza o template sem remontá-lo e não deve mostrar a camada.
+  const [animateEntry] = useState(() => hasMountedOnce)
 
   useEffect(() => {
     hasMountedOnce = true
