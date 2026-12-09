@@ -4,6 +4,8 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 
+import { avatarBucket } from "@/lib/avatarImage"
+import { isDeleteConfirmed } from "@/lib/deleteConfirmation"
 import { createClient } from "@/lib/supabase/server"
 
 export type AuthFormState = {
@@ -150,5 +152,35 @@ export async function signInWithGoogle() {
 export async function signOut() {
   const supabase = await createClient()
   await supabase.auth.signOut()
+  redirect("/auth")
+}
+
+export type DeleteAccountState = { error?: string }
+
+const deleteAccountSchema = z.string().refine(isDeleteConfirmed)
+
+export async function deleteAccount(_previous: DeleteAccountState, formData: FormData): Promise<DeleteAccountState> {
+  const parsed = deleteAccountSchema.safeParse(formData.get("confirmation"))
+  if (!parsed.success) return { error: "Digite excluir para confirmar." }
+
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getClaims()
+  if (!data?.claims) return { error: "Sua sessão expirou. Entre de novo." }
+  const userId = data.claims.sub
+
+  // Fotos primeiro: se a conta sumisse antes, ninguém mais teria permissão de apagá-las.
+  const avatars = supabase.storage.from(avatarBucket)
+  const { data: files, error: listError } = await avatars.list(userId)
+  if (listError) return { error: "Não foi possível excluir a conta. Tente de novo." }
+  if (files.length > 0) {
+    const { error } = await avatars.remove(files.map((file) => `${userId}/${file.name}`))
+    if (error) return { error: "Não foi possível excluir a conta. Tente de novo." }
+  }
+
+  const { error } = await supabase.rpc("delete_own_account")
+  if (error) return { error: "Não foi possível excluir a conta. Tente de novo." }
+
+  // "local": a sessão já não existe no servidor; só falta apagar os cookies deste navegador.
+  await supabase.auth.signOut({ scope: "local" })
   redirect("/auth")
 }

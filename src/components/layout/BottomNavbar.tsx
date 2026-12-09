@@ -10,6 +10,8 @@ import {
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { hidesNavigation } from "@/lib/routes"
+
 type AnimatedIconProps = {
   play: boolean
   strokeWidth: number
@@ -191,7 +193,7 @@ export function BottomNavbar() {
     )
   }
 
-  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null
+  if (hidesNavigation(pathname)) return null
 
   return (
     <>

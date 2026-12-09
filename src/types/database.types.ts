@@ -257,6 +257,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_own_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       keep_alive: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {

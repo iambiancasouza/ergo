@@ -3,7 +3,9 @@ import { Suspense } from "react"
 
 import { signOut } from "@/app/actions/auth"
 import { secondaryButton } from "@/components/auth/authStyles"
+import { LegalFooter } from "@/components/layout/LegalFooter"
 import { PageHeader } from "@/components/layout/PageHeader"
+import { DeleteAccountButton } from "@/components/profile/DeleteAccountButton"
 import { ProfileCard } from "@/components/profile/ProfileCard"
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton"
 import { SavedTipsDrawer } from "@/components/profile/SavedTipsDrawer"
@@ -26,11 +28,16 @@ export default function ProfilePage() {
         </Suspense>
       </div>
 
-      <form action={signOut} className="max-w-sm">
-        <button type="submit" className={secondaryButton}>
-          Sair da conta
-        </button>
-      </form>
+      <div className="flex max-w-sm flex-col items-center gap-5">
+        <form action={signOut} className="w-full">
+          <button type="submit" className={secondaryButton}>
+            Sair da conta
+          </button>
+        </form>
+        <DeleteAccountButton />
+      </div>
+
+      <LegalFooter />
     </main>
   )
 }

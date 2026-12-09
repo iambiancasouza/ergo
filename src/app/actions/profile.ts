@@ -2,13 +2,12 @@
 
 import { refresh, revalidatePath } from "next/cache"
 
-import { avatarFileSchema, avatarPath, isJpeg } from "@/lib/avatarImage"
+import { avatarBucket, avatarFileSchema, avatarPath, isJpeg } from "@/lib/avatarImage"
 import { createClient } from "@/lib/supabase/server"
 import { targetSecondsSchema } from "@/lib/targetTime"
 
 type ActionResult = { ok: true } | { ok: false; error: string }
 
-const bucket = "avatars"
 const sessionExpired: ActionResult = { ok: false, error: "Sua sessão expirou. Entre de novo." }
 
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>
@@ -20,7 +19,7 @@ async function currentAvatarPath(supabase: SupabaseClient): Promise<string | nul
 
 // A foto antiga que sobrar não quebra nada (ninguém mais aponta para ela): só fica registrado.
 async function removeFile(supabase: SupabaseClient, path: string) {
-  const { error } = await supabase.storage.from(bucket).remove([path])
+  const { error } = await supabase.storage.from(avatarBucket).remove([path])
   if (error) console.error(`Foto ${path} não apagada: ${error.message}`)
 }
 
@@ -38,7 +37,7 @@ export async function updateAvatar(formData: FormData): Promise<ActionResult> {
   const path = avatarPath(claims.claims.sub, Date.now())
   // O nome muda a cada envio, então o arquivo nunca muda depois de enviado: pode ficar um ano em cache.
   const { error: uploadError } = await supabase.storage
-    .from(bucket)
+    .from(avatarBucket)
     .upload(path, bytes, { contentType: "image/jpeg", cacheControl: "31536000" })
   if (uploadError) return { ok: false, error: "Não foi possível enviar a foto." }
 

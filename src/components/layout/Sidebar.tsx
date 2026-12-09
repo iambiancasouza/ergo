@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { ChartIcon, HomeIcon, TrainIcon, UserIcon } from "@/components/layout/NavIcons"
+import { hidesNavigation } from "@/lib/routes"
 
 const routes = [
   { href: "/", label: "Início", Icon: HomeIcon },
@@ -20,7 +21,7 @@ function isActive(pathname: string, href: string) {
 export function Sidebar() {
   const pathname = usePathname()
 
-  if (pathname === "/auth" || pathname.startsWith("/auth/") || pathname.startsWith("/training/") || pathname.startsWith("/result/")) return null
+  if (hidesNavigation(pathname)) return null
 
   return (
     <nav

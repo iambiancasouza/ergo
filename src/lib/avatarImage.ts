@@ -2,6 +2,7 @@ import { z } from "zod"
 
 /** Lado, em px, da foto que o navegador envia: o dobro do maior tamanho em que ela aparece. */
 export const avatarSize = 256
+export const avatarBucket = "avatars"
 const maxBytes = 1024 * 1024
 
 // Os mesmos limites da pasta "avatars" no Storage (migração profileAvatars).

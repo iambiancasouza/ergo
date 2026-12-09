@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
+import { isAuthPath, isPublicPath } from "@/lib/routes"
+
 // O resetPassword fica fora: quem chega nele já entrou pelo link do e-mail.
 const guestOnlyPaths = ["/auth", "/auth/login", "/auth/signUp", "/auth/forgotPassword"]
 
@@ -33,9 +35,7 @@ export async function updateSession(request: NextRequest) {
   const isLoggedIn = Boolean(data?.claims)
 
   const { pathname } = request.nextUrl
-  const isAuthArea = pathname === "/auth" || pathname.startsWith("/auth/")
-
-  if (!isLoggedIn && !isAuthArea) {
+  if (!isLoggedIn && !isAuthPath(pathname) && !isPublicPath(pathname)) {
     return redirectTo(request, response, "/auth")
   }
 

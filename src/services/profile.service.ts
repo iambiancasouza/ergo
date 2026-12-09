@@ -1,3 +1,4 @@
+import { avatarBucket } from "@/lib/avatarImage"
 import { dayKeyIn } from "@/lib/dayKey"
 import { createClient } from "@/lib/supabase/server"
 
@@ -30,7 +31,7 @@ export async function getProfile(): Promise<Profile> {
     targetSeconds: data?.target_seconds ?? defaults.targetSeconds,
     createdDay: data?.created_at ? dayKeyIn(new Date(data.created_at), timezone) : null,
     // Só monta o link (a pasta é pública), sem ir ao Storage.
-    avatarUrl: data?.avatar_path ? supabase.storage.from("avatars").getPublicUrl(data.avatar_path).data.publicUrl : null,
+    avatarUrl: data?.avatar_path ? supabase.storage.from(avatarBucket).getPublicUrl(data.avatar_path).data.publicUrl : null,
   }
 }
 
